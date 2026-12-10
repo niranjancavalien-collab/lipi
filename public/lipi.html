@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>lipi prototype</title>
+<meta name="claude:search" content="A bright yellow, playful mobile web app prototype for making Kannada greeting posters and wish pages. Pick an occasion such as a birthday, Deepavali or Rajyotsava, type names, choose a design, add a vachana or Dasa keertane, then save the image or copy a wish link. Poets appear as colourful avatar tiles, verses sit on sticky notes with emoji reactions, and a library browses public-domain Kannada literature. A first-run picker sorts people into poetry lover, filmy or meme styles, and the wish flow recommends lines to match.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600&family=Baloo+Tamma+2:wght@600;800&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Serif+Kannada:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful and energetic, like a lively workshop board: the person's chosen look
+   IDEA a pin-board of poets: colourful avatar tiles, sticky notes with verses, emoji reactions
+   PICTURE the 4x2 wall of poet avatars with today's verse note pinned over it; in Create, the live poster
+   COLOUR lemon yellow #fbf35a ground in both themes, black ink, white outlined boxes, sticky-note pastels
+   TYPE Archivo 900 + Baloo Tamma 2 800 headlines, Inter + Noto Sans Kannada body, Noto Serif Kannada verses
+   LAYOUT one phone column with bottom tabs; on wide screens hero text beside the wall, create in two columns */
+:root{color-scheme:light;--bg:#fbf35a;--ink:#111;--mut:#3d3a1e;--pa:#fff;--line:#111;--sh:6px 7px 0 rgba(0,0,0,.18)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans Kannada",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.top{background:var(--bg);padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;border-bottom:1.5px solid var(--ink)}
+.logo{display:flex;align-items:center;gap:8px;font:900 26px/1 Archivo,"Baloo Tamma 2",sans-serif;letter-spacing:-.02em}
+.logo i{width:30px;height:30px;border:3px solid var(--ink);border-radius:9px;display:grid;place-items:center;font:800 17px/1 "Baloo Tamma 2";font-style:normal;background:#fff}
+.seg{display:flex;border:1.5px solid var(--ink);background:#fff}
+.seg button{border:0;border-left:1.5px solid var(--ink);background:#fff;padding:0 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.top .seg{margin-left:auto}
+main{max-width:1100px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(100px + env(safe-area-inset-bottom,0px))}
+h1,h2{font-family:Archivo,"Baloo Tamma 2",sans-serif;font-weight:900;line-height:1.05;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(34px,9vw,54px)}
+h2{font-size:clamp(24px,6vw,30px);margin:34px 0 12px}
+.lead{font-size:17px;margin:10px 0 0;max-width:34em}
+.hero{display:grid;gap:20px}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:center}}
+.stage{position:relative;padding:0 6px 40px 0}
+.bar{display:flex;align-items:center;height:40px;border:1.5px solid var(--ink);background:#fff;box-shadow:var(--sh);margin-bottom:10px;font-weight:600;padding-left:12px;background:linear-gradient(90deg,#b4f5e4 0 var(--p,60%),#fff var(--p,60%))}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tile{border:1.5px solid var(--ink);aspect-ratio:1.15;overflow:hidden;cursor:pointer;padding:0;background:none;position:relative}
+.tile svg,.tile img{display:block;width:100%;height:100%;object-fit:cover}
+.wcol img{display:block;width:100%;aspect-ratio:1.1;object-fit:cover;border:1.5px solid var(--ink);border-radius:4px}
+.bub img{width:40px;height:40px;flex:none;border:1.5px solid var(--ink);object-fit:cover}
+.chat .hd img{width:30px;height:30px;border-radius:6px;object-fit:cover}
+.chat .rp img{width:20px;height:20px;border-radius:4px;object-fit:cover}
+.i3 .rnd img{display:block;width:100%;height:100%;object-fit:cover}
+.tile.on{outline:4px solid var(--ink);outline-offset:-4px}
+.pop{position:absolute;right:-4px;top:26px;font-size:clamp(46px,13vw,72px);line-height:1;filter:drop-shadow(3px 5px 0 rgba(0,0,0,.15));animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+.bub{position:absolute;left:10px;right:22%;bottom:0;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--ink);box-shadow:var(--sh);padding:6px 12px 6px 6px}
+.bub svg{width:40px;height:40px;flex:none;border:1.5px solid var(--ink)}
+.note{position:relative;padding:22px 20px 18px;border:0;box-shadow:var(--sh);transform:rotate(-1deg)}
+.note:nth-child(even){transform:rotate(.8deg)}
+.k-vachana{background:#c9ec7a}.k-dasa{background:#ffb15c}.k-tripadi{background:#c7b8ff}.k-classic{background:#8ee8d6}
+.note .k{font-weight:600;font-size:13px;margin:0 0 8px}
+.verse{font:500 clamp(19px,4.8vw,23px)/1.7 "Noto Serif Kannada",serif;margin:0}
+.verse span{display:block}
+.who{display:flex;align-items:center;gap:8px;font:700 16px/1.3 "Noto Serif Kannada",serif;margin-top:12px}
+.who svg{width:30px;height:30px;border:1.5px solid var(--ink)}
+details{margin-top:12px;border-top:1.5px dashed rgba(0,0,0,.35);padding-top:8px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.reacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.reacts button{min-height:38px;min-width:46px;border:1.5px solid var(--ink);background:rgba(255,255,255,.75);border-radius:999px;cursor:pointer;font-size:18px;padding:0 10px}
+.reacts button[aria-pressed=true]{background:var(--ink);transform:scale(1.06)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translate(2px,2px)}
+.btn:focus-visible,.seg button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tile:focus-visible,.occ button:focus-visible,.tabs a:focus-visible,.reacts button:focus-visible{outline:3px solid #2e46d6;outline-offset:2px}
+.occ{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:10px}
+.occ button{display:flex;align-items:center;gap:10px;min-height:60px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;text-align:start;padding:8px 12px;line-height:1.2}
+.occ em{font-style:normal;font-size:26px;flex:none}
+.occ b{display:block;font:800 18px/1.15 "Baloo Tamma 2",sans-serif}
+.occ small{font-size:13px;color:var(--mut)}
+.occ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.occ button[aria-pressed=true] small{color:#e9e39a}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.list a{display:flex;gap:12px;align-items:center;padding:8px;border:1.5px solid var(--ink);background:#fff;color:inherit;text-decoration:none}
+.list img{width:52px;height:65px;object-fit:cover;flex:none}
+.create{display:grid;gap:22px;margin-top:16px}
+@media(min-width:820px){.create{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.pv{position:sticky;top:80px}}
+.pv{background:#fff;border:1.5px solid var(--ink);box-shadow:var(--sh);padding:12px;transform:rotate(-.6deg)}
+.pv img{display:block;width:100%;max-height:60vh;object-fit:contain;aspect-ratio:4/5;background:#eee}
+@media(max-width:819px){.pv img{max-height:46vh}}
+.pv .row{justify-content:center;margin-top:10px}
+.hint{text-align:center;margin:8px 0 0;font-size:13px;color:var(--mut)}
+.fld{display:grid;gap:6px;margin-bottom:18px}
+.fld>span{font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+input,select,textarea{font-size:16px;min-height:46px;padding:10px 12px;border:1.5px solid var(--ink);border-radius:0;background:#fff;width:100%}
+textarea{min-height:76px;resize:vertical}
+.sws{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sw{border:1.5px solid var(--ink);padding:4px 4px 6px;background:#fff;cursor:pointer;text-align:center;font-size:12px;line-height:1.2}
+.sw i{display:block;aspect-ratio:4/5;margin-bottom:4px;border:1px solid rgba(0,0,0,.25)}
+.sw[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.vopt{display:grid;gap:8px;margin-bottom:10px}
+.vopt button{display:flex;gap:10px;align-items:center;text-align:start;padding:8px 10px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;line-height:1.35}
+.vopt svg{width:38px;height:38px;flex:none;border:1.5px solid var(--ink)}
+.vopt button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink);background:#fffbe0}
+.vopt b{font-family:"Noto Serif Kannada",serif;font-weight:500;display:block}
+.vopt small{color:var(--mut)}
+.poets{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 12px;scroll-snap-type:x mandatory}
+.poet{flex:none;scroll-snap-align:start;width:112px;border:1.5px solid var(--ink);background:#fff;padding:0;text-align:start;cursor:pointer}
+.poet svg{display:block;width:100%;aspect-ratio:1;border-bottom:1.5px solid var(--ink)}
+.poet b{display:block;font:800 15px/1.2 "Baloo Tamma 2",sans-serif;padding:6px 8px 0}
+.poet small{display:block;color:var(--mut);font-size:12px;padding:0 8px 6px}
+.poet[aria-pressed=true]{background:var(--ink);color:var(--bg)}.poet[aria-pressed=true] small{color:#e9e39a}
+.kinds{overflow-x:auto;margin:10px 0 6px}
+.kinds .seg{width:max-content}
+.lit{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));margin-top:16px;padding:0 4px}
+.lit .note{display:flex;flex-direction:column}
+.lit .verse{font-size:18px}
+.lit .row{margin-top:auto;padding-top:12px}
+.fine{font-size:13px;color:var(--mut);border-top:1.5px solid var(--ink);margin-top:28px;padding-top:12px}
+.wish{max-width:540px;margin:0 auto}
+.wish>img{display:block;width:100%;border:1.5px solid var(--ink);box-shadow:var(--sh);transform:rotate(-.8deg)}
+.wish .note{margin-top:26px}
+.wish .row{justify-content:center}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1.5px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs a{display:grid;justify-items:center;gap:2px;padding:8px 0 10px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;min-height:58px;border-left:1.5px solid var(--ink)}
+.tabs a:first-child{border-left:0}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;border:1.5px solid var(--ink)}
+.toast.on{opacity:1}
+.sharebox{margin-top:12px;border-top:1.5px dashed var(--ink);padding-top:12px}
+.sharebox input{font-size:14px}
+.sharebox .row{margin-top:8px;justify-content:center}
+.reacts b{font-size:13px;margin-left:4px;font-weight:600}
+.mch{display:flex;align-items:flex-end;gap:10px;margin:0 0 18px}
+.mch svg{flex:none;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--ink);background:#fff}
+.mch p{position:relative;margin:0;background:#fff;border:1.5px solid var(--ink);padding:10px 14px;font-weight:600;line-height:1.45;box-shadow:4px 5px 0 rgba(0,0,0,.15);border-radius:14px 14px 14px 2px}
+.mch.sm svg{width:44px;height:44px}.mch.sm p{font-size:15px}
+.calls{display:flex;flex-wrap:wrap;gap:8px}
+.calls button{min-height:42px;padding:0 14px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;font-weight:600}
+.card.q0{display:flex;flex-direction:column;justify-content:center;gap:26px;max-width:640px}
+.card.q0 h1{font-size:clamp(40px,11vw,60px)}
+.mch.big svg{width:84px;height:84px}.mch.big p{font-size:18px}
+.calls.big button{min-height:56px;font-size:19px;padding:0 20px;box-shadow:4px 5px 0 rgba(0,0,0,.15)}
+.calls button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.k-filmy{background:#ff9eb5}.k-meme{background:#9fd8ff}.k-slang{background:#c7b8ff}
+.pbtn{min-height:40px;min-width:44px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;font-size:20px;margin-left:auto}
+.top .seg{margin-left:0}
+.ob{position:fixed;inset:0;z-index:20;background:#fff;display:flex;flex-direction:column}
+.obtop{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.obtop .seg{margin-left:auto}
+.skip{border:0;background:none;font-weight:600;min-height:40px;padding:0 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.car{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;padding:4px 14px;overflow-y:auto;display:flex}
+.card{flex:1;background:var(--bg);border-radius:28px;padding:22px 18px 24px;display:flex;flex-direction:column;gap:20px;max-width:1040px;margin:0 auto;width:100%}
+.card h1{font-size:clamp(34px,9.5vw,52px)}
+.card .lead{color:#222}
+.ill{position:relative;flex:1;min-height:300px;max-height:440px}
+@media(min-width:760px){.card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;padding:44px;gap:40px}.card.rev .ill{order:2}.ill{height:420px}.card.pk{display:block;max-width:640px}}
+.obnav{display:flex;align-items:center;gap:6px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.dot{width:26px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dot::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);transition:width .2s}
+.dot[aria-current=step]::before{width:26px;border-radius:6px;background:var(--ink)}
+.obnav .btn{margin-left:auto;min-width:120px}
+.i1{display:flex;flex-direction:column;justify-content:center}
+.i1 .bub{position:relative;left:auto;right:auto;bottom:auto;margin:-14px 18% 0 6%;z-index:2}
+.i1 .bar{margin-right:14%}
+.i1 .wall{margin-right:8%}
+.i1 .pop{right:0;top:-6px}
+.clap{position:absolute;font-size:clamp(36px,10vw,54px);line-height:1;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.15))}
+.i1 .clap{right:2%;top:46%;transform:rotate(-12deg)}
+.win{position:absolute;inset:0;background:#fff;border:1.5px solid var(--ink);border-radius:12px;box-shadow:var(--sh);display:flex;flex-direction:column;overflow:hidden}
+.wtop{display:flex;gap:8px;align-items:center;padding:8px;border-bottom:1.5px solid var(--ink)}
+.wtop .lg{width:30px;height:30px;border:2.5px solid var(--ink);border-radius:8px;display:grid;place-items:center;font:800 14px/1 "Baloo Tamma 2";font-style:normal}
+.wtab{flex:1;height:30px;border:1.5px solid var(--ink);display:flex;align-items:center;padding-left:10px;font-weight:600;font-size:14px;background:linear-gradient(90deg,#b4f5e4 0 45%,#fff 45%)}
+.wbody{flex:1;display:flex;gap:8px;padding:8px;min-height:0}
+.wcol{display:grid;gap:6px;width:22%;align-content:start}
+.wcol svg{display:block;width:100%;aspect-ratio:1.1;border:1.5px solid var(--ink);border-radius:4px}
+.board{position:relative;flex:1;border:1.5px solid #cfcfcf;border-radius:8px;background:#f3f3f3 radial-gradient(#d6d6d6 1px,transparent 1.5px) 0 0/14px 14px}
+.board svg{position:absolute;inset:0;width:100%;height:100%}
+.st{position:absolute;width:46%;padding:10px 8px;font:500 clamp(12px,3.4vw,15px)/1.4 "Noto Serif Kannada",serif;box-shadow:3px 4px 0 rgba(0,0,0,.14);transition:transform .25s,box-shadow .25s}
+.st1{left:5%;top:36%;transform:rotate(-2deg)}.st2{right:4%;top:6%;transform:rotate(1.5deg)}.st3{right:4%;bottom:7%;transform:rotate(-1deg)}
+.st.hl{transform:scale(1.08) rotate(0);box-shadow:0 0 0 2.5px var(--ink),6px 8px 0 rgba(0,0,0,.2);z-index:2}
+.you{position:absolute;left:12%;bottom:12%;background:#8a2bd1;color:#fff;font-weight:600;font-size:14px;padding:4px 12px;border-radius:6px}
+.you::after{content:"";position:absolute;right:-10px;top:-12px;border:9px solid transparent;border-bottom-color:#8a2bd1;transform:rotate(45deg)}
+.i3 .chat{position:absolute;left:0;top:4%;width:64%;background:#fff;border:1.5px solid var(--ink);padding:12px 14px;transform:rotate(-4deg);box-shadow:var(--sh);z-index:2}
+.chat .hd{display:flex;align-items:center;gap:8px}
+.chat .hd svg{width:30px;height:30px;border-radius:6px}
+.chat time{color:#777;font-size:13px}
+.chat p{margin:6px 0;font:500 16px/1.4 "Noto Sans Kannada",sans-serif}
+.chat .rp{display:flex;align-items:center;gap:4px;color:#2e46d6;font-size:13px;font-weight:600}
+.chat .rp svg{width:20px;height:20px;border-radius:4px}
+.i3 img{position:absolute;right:0;bottom:2%;width:54%;border:1.5px solid var(--ink);border-radius:10px;transform:rotate(4deg);box-shadow:var(--sh);background:#eee;aspect-ratio:4/5;object-fit:cover}
+.i3 .rnd{position:absolute;left:28%;bottom:0;width:26%;max-width:110px;aspect-ratio:1;border-radius:50%;overflow:hidden;border:1.5px solid var(--ink);z-index:3}
+.i3 .rnd svg{display:block;width:100%;height:100%}
+.i3 .clap{left:6%;top:44%;transform:rotate(10deg)}
+.pers{display:grid;gap:12px;margin:18px 0}
+.pers button{display:flex;gap:14px;align-items:center;text-align:start;border:1.5px solid var(--ink);background:#fff;padding:10px;cursor:pointer;box-shadow:var(--sh)}
+.pers i{flex:none;width:64px;height:64px;display:grid;place-items:center;font-size:34px;font-style:normal;border:1.5px solid var(--ink)}
+.pers b{display:block;font:900 20px/1.15 Archivo,"Baloo Tamma 2",sans-serif}
+.pers small{display:block;color:var(--mut);font-size:14px}
+.pers q{display:block;font:500 14px/1.45 "Noto Serif Kannada",serif;margin-top:4px;quotes:none}
+.pers button[aria-pressed=true]{background:var(--ink);color:var(--bg);transform:rotate(-.6deg)}.pers button[aria-pressed=true] small{color:#e9e39a}
+.badge{display:inline-block;font-size:12px;font-weight:600;border:1.5px solid var(--ink);padding:0 6px;margin-left:6px;background:var(--bg);color:var(--ink)}
+.who .ava{width:30px;height:30px;display:grid;place-items:center;font-style:normal;font-size:18px;border:1.5px solid var(--ink)}
+.vopt i{flex:none;width:38px;height:38px;display:grid;place-items:center;font-style:normal;font-size:22px;border:1.5px solid var(--ink)}
+</style>
+</head>
+<body>
+<header class="top"><span class="logo"><i>ಲಿ</i>lipi</span><button class="pbtn" id="pbtn" aria-label="Change your style">📜</button>
+<div class="seg" role="group" aria-label="Language"><button id="l-kn" data-lang="kn" aria-pressed="true">ಕನ್ನಡ</button><button id="l-en" data-lang="en" aria-pressed="false">EN</button></div></header>
+<main>
+<section id="v-home">
+<div class="mch" id="homeMch"></div>
+<div class="hero">
+<div><h1 data-t="heroH">ಶುಭಾಶಯ ಹೇಳಿ, ಕನ್ನಡದಲ್ಲಿ</h1><p class="lead" data-t="heroP"></p>
+<div class="row"><a class="btn p" href="#create" data-t="start">ಶುಭಾಶಯ ರಚಿಸಿ</a><a class="btn" href="#read" data-t="tRead">ಸಾಹಿತ್ಯ</a></div></div>
+<div class="stage"><div class="bar" data-t="todayH">ಇಂದಿನ ನುಡಿ</div><div class="wall" id="wall"></div><div class="pop" aria-hidden="true">😍</div><div class="bub" id="bub"></div></div>
+</div>
+<h2 data-t="todayH">ಇಂದಿನ ನುಡಿ</h2>
+<div id="today"></div>
+<h2 data-t="quick">ಯಾರಿಗಾದರೂ ಶುಭಾಶಯ ಕಳುಹಿಸಿ</h2>
+<div class="occ" id="homeOcc"></div>
+<h2 data-t="recent">ನೀವು ಮಾಡಿದ ಶುಭಾಶಯಗಳು</h2>
+<ul class="list" id="recent"></ul>
+</section>
+
+<section id="v-create" hidden>
+<h1 data-t="createH">ಶುಭಾಶಯ ಪೋಸ್ಟರ್ ರಚಿಸಿ</h1>
+<div class="create">
+<div class="pv"><img id="pimg" alt="Poster preview">
+<div class="row"><button class="btn p" id="bCopy" data-t="copy">ಲಿಂಕ್ ನಕಲಿಸಿ</button><button class="btn" id="bSave" hidden data-t="save">ಚಿತ್ರ ಉಳಿಸಿ</button><a class="btn" id="bOpen" data-t="open">ಶುಭಾಶಯ ಪುಟ</a></div>
+<p class="hint" id="hold" data-t="hold"></p>
+<div class="sharebox" id="sharebox" hidden><input id="shareUrl" readonly aria-label="Wish link"><div class="row"><a class="btn p" id="waBtn" target="_blank" rel="noopener">WhatsApp</a><button class="btn" id="cpBtn" data-t="copy2"></button><button class="btn" id="shBtn" hidden data-t="share"></button></div></div></div>
+<form id="f" autocomplete="off">
+<div class="fld"><span data-t="occ">ಸಂದರ್ಭ</span><div class="occ" id="cOcc"></div></div>
+<div class="two"><label class="fld"><span data-t="to">ಯಾರಿಗೆ</span><input id="iTo" maxlength="40"></label><label class="fld"><span data-t="fr">ಯಾರಿಂದ</span><input id="iFr" maxlength="40"></label></div>
+<div class="fld"><span data-t="verse">ನುಡಿ</span><div class="mch sm" id="cMch" style="margin:4px 0 6px"></div><div class="vopt" id="vopt"></div>
+<label class="fld"><span class="hint" style="text-align:start" data-t="more"></span><select id="vsel"></select></label></div>
+<label class="fld"><span data-t="msg"></span><textarea id="iMsg" maxlength="110"></textarea></label>
+<div class="fld"><span data-t="tpl">ವಿನ್ಯಾಸ</span><div class="sws" id="sws"></div></div>
+</form></div>
+</section>
+
+<section id="v-read" hidden>
+<h1 data-t="readH">ಕನ್ನಡ ಸಾಹಿತ್ಯ</h1>
+<p class="lead" data-t="readSub"></p>
+<h2 data-t="poets" style="margin-top:22px">ಕವಿಗಳು</h2>
+<div class="poets" id="poets"></div>
+<input id="q" type="search">
+<div class="kinds"><div class="seg" id="kinds"></div></div>
+<div class="lit" id="lit"></div>
+<p class="fine" id="lic"></p>
+</section>
+
+<section id="v-wish" hidden class="wish">
+<img id="wimg" alt="Wish poster">
+<div id="wverse"></div>
+<div class="row"><button class="btn" id="wSave" hidden data-t="save">ಚಿತ್ರ ಉಳಿಸಿ</button><a class="btn p" href="#create" data-t="make">ನೀವೂ ಶುಭಾಶಯ ರಚಿಸಿ</a></div>
+</section>
+</main>
+<nav class="tabs">
+<a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="tHome">ಮನೆ</span></a>
+<a href="#create" data-v="create"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg><span data-t="tCreate">ರಚಿಸು</span></a>
+<a href="#read" data-v="read"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg><span data-t="tRead">ಸಾಹಿತ್ಯ</span></a>
+</nav>
+<div class="ob" id="ob" hidden role="dialog" aria-modal="true" aria-label="lipi">
+<div class="obtop"><span class="logo"><i>ಲಿ</i>lipi</span><div class="seg" role="group" aria-label="Language"><button data-lang="kn" aria-pressed="true">ಕನ್ನಡ</button><button data-lang="en" aria-pressed="false">EN</button></div><button class="skip" id="obSkip" data-t="skip">ಬಿಡಿ</button></div>
+<div class="car" id="car" tabindex="0">
+<section class="slide"><div class="card q0"><h1 data-t="callQ"></h1>
+<div class="calls big" id="calls"></div>
+<label class="fld" id="nameFld" hidden><span data-t="obName"></span><input id="obName" maxlength="40"></label></div></section>
+<section class="slide"><div class="card q0"><h1 data-t="whoQ"></h1>
+<div class="calls big" id="whos"></div>
+<label class="fld" id="whoFld" hidden><span data-t="whoName"></span><input id="whoName" maxlength="40"></label></div></section>
+<section class="slide"><div class="card"><div class="ill i1"><div class="bar" style="--p:40%" data-t="s1bar"></div><div class="wall" id="obWall"></div><div class="pop" aria-hidden="true">😍</div><div class="clap" aria-hidden="true">👏</div><div class="bub" id="obBub"></div></div>
+<div><h1 data-t="s1h"></h1><p class="lead" data-t="s1p"></p></div></div></section>
+<section class="slide"><div class="card rev"><div class="ill"><div class="win"><div class="wtop"><i class="lg">ಲಿ</i><span class="wtab" data-t="s2tab"></span></div><div class="wbody"><div class="wcol" id="obCol"></div><div class="board"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 46 C58 46 54 22 56 20" fill="none" stroke="#111" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="M50 50 C60 50 52 76 56 78" fill="none" stroke="#111" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+<div class="st st1 k-vachana" data-st="classic">ಇವ ನಮ್ಮವ ಇವ ನಮ್ಮವ</div><div class="st st2 k-filmy" data-st="filmy">ಸ್ನೇಹಕ್ಕೆ ಸ್ಕ್ರಿಪ್ಟ್ ಬೇಕಿಲ್ಲ</div><div class="st st3 k-meme" data-st="meme">ಪಾರ್ಟಿ ಎಲ್ಲಿ ಮಗಾ? 🎂</div><span class="you" data-t="you"></span></div></div></div></div>
+<div><h1 data-t="s2h"></h1><p class="lead" data-t="s2p"></p><div class="seg" id="obTabs" style="width:max-content;margin-top:16px"></div></div></div></section>
+<section class="slide"><div class="card"><div class="ill i3"><div class="chat"><div class="hd" id="obChatHd"></div><p>ಪಾರ್ಟಿ ಎಲ್ಲಿ ಮಗಾ? ವಿಶ್ ಫ್ರೀ, ಟ್ರೀಟ್ ಕಡ್ಡಾಯ! 🎂</p><div class="rp" id="obRp"></div></div><img id="obPoster" alt=""><div class="rnd" id="obRnd"></div><div class="clap" aria-hidden="true">🙌</div></div>
+<div><h1 data-t="s3h"></h1><p class="lead" data-t="s3p"></p></div></div></section>
+<section class="slide"><div class="card pk"><div class="mch" id="obMch"></div><h1 id="obH" data-t="obH"></h1><p class="lead" data-t="obP"></p>
+<div class="pers" id="pers"></div>
+
+<button class="btn p" id="obGo" style="width:100%" data-t="obGo"></button></div></section>
+</div>
+<div class="obnav"><div id="dots" style="display:flex"></div><button class="btn p" id="obNext" data-t="next2"></button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const IN_CLAUDE=!!window.claude;const BASE=IN_CLAUDE?'https://claude.ai/artifact/JRBDVk4yBP6awcrrqiyvi3':location.origin+'/';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const AU={basava:['ಬಸವಣ್ಣ','Basavanna','12ನೇ ಶತಮಾನ','12th century'],akka:['ಅಕ್ಕಮಹಾದೇವಿ','Akka Mahadevi','12ನೇ ಶತಮಾನ','12th century'],allama:['ಅಲ್ಲಮಪ್ರಭು','Allama Prabhu','12ನೇ ಶತಮಾನ','12th century'],purandara:['ಪುರಂದರದಾಸರು','Purandara Dasa','1484–1564','1484–1564'],kanaka:['ಕನಕದಾಸರು','Kanaka Dasa','1509–1609','1509–1609'],sarvajna:['ಸರ್ವಜ್ಞ','Sarvajna','16ನೇ ಶತಮಾನ','16th century'],pampa:['ಪಂಪ','Pampa','10ನೇ ಶತಮಾನ','10th century'],srivijaya:['ಶ್ರೀವಿಜಯ','Srivijaya','9ನೇ ಶತಮಾನ','9th century']};
+const KI={vachana:['ವಚನ','Vachana'],dasa:['ದಾಸ ಕೀರ್ತನೆ','Dasa keertane'],tripadi:['ತ್ರಿಪದಿ','Tripadi'],classic:['ಹಳಗನ್ನಡ ಕಾವ್ಯ','Old Kannada poetry']};
+const V=[
+{id:'ivanarava',a:'basava',k:'vachana',l:['ಇವನಾರವ ಇವನಾರವ ಇವನಾರವನೆಂದೆನಿಸದಿರಯ್ಯಾ','ಇವ ನಮ್ಮವ ಇವ ನಮ್ಮವ ಇವ ನಮ್ಮವನೆಂದೆನಿಸಯ್ಯಾ','ಕೂಡಲಸಂಗಮದೇವಾ','ನಿಮ್ಮ ಮನೆಯ ಮಗನೆಂದೆನಿಸಯ್ಯಾ'],en:'Let me not ask "Who is he, who is he?" Let me say "He is ours, he is ours." Lord Kudalasangama, let me be known as a son of your house.'},
+{id:'kalabeda',a:'basava',k:'vachana',l:['ಕಳಬೇಡ ಕೊಲಬೇಡ ಹುಸಿಯ ನುಡಿಯಲು ಬೇಡ','ಮುನಿಯಬೇಡ ಅನ್ಯರಿಗೆ ಅಸಹ್ಯಪಡಬೇಡ','ತನ್ನ ಬಣ್ಣಿಸಬೇಡ ಇದಿರ ಹಳಿಯಲು ಬೇಡ','ಇದೇ ಅಂತರಂಗಶುದ್ಧಿ ಇದೇ ಬಹಿರಂಗಶುದ್ಧಿ','ಇದೇ ನಮ್ಮ ಕೂಡಲಸಂಗಮದೇವರನೊಲಿಸುವ ಪರಿ'],en:'Do not steal, do not kill, do not lie. Do not rage, do not look down on others. Do not praise yourself, do not belittle others. This is purity within, this is purity without. This is how to win Lord Kudalasangama.'},
+{id:'ulla',a:'basava',k:'vachana',l:['ಉಳ್ಳವರು ಶಿವಾಲಯವ ಮಾಡುವರು','ನಾನೇನ ಮಾಡುವೆ ಬಡವನಯ್ಯಾ','ಎನ್ನ ಕಾಲೇ ಕಂಬ ದೇಹವೇ ದೇಗುಲ','ಶಿರ ಹೊನ್ನ ಕಳಸವಯ್ಯಾ','ಕೂಡಲಸಂಗಮದೇವಾ ಕೇಳಯ್ಯಾ','ಸ್ಥಾವರಕ್ಕಳಿವುಂಟು ಜಂಗಮಕ್ಕಳಿವಿಲ್ಲ'],en:'The rich build temples for Shiva. What can I, a poor man, do? My legs are the pillars, my body the shrine, my head the golden dome. Listen, Lord Kudalasangama: what stands still will fall, what moves will live on.'},
+{id:'daya',a:'basava',k:'vachana',l:['ದಯವಿಲ್ಲದ ಧರ್ಮವದೇವುದಯ್ಯಾ','ದಯವೇ ಬೇಕು ಸಕಲಪ್ರಾಣಿಗಳೆಲ್ಲರಲ್ಲಿ','ದಯವೇ ಧರ್ಮದ ಮೂಲವಯ್ಯಾ','ಕೂಡಲಸಂಗಯ್ಯನಂತಲ್ಲದೊಲ್ಲನಯ್ಯಾ'],en:'What is a faith without compassion? Compassion is owed to every living being. Compassion is the root of dharma. Kudalasangayya will accept nothing less.'},
+{id:'betta',a:'akka',k:'vachana',l:['ಬೆಟ್ಟದ ಮೇಲೊಂದು ಮನೆಯ ಮಾಡಿ ಮೃಗಗಳಿಗಂಜಿದೊಡೆಂತಯ್ಯಾ','ಸಮುದ್ರದ ತಡಿಯಲೊಂದು ಮನೆಯ ಮಾಡಿ ನೊರೆತೆರೆಗಳಿಗಂಜಿದೊಡೆಂತಯ್ಯಾ','ಸಂತೆಯೊಳಗೊಂದು ಮನೆಯ ಮಾಡಿ ಶಬ್ದಕ್ಕೆ ನಾಚಿದೊಡೆಂತಯ್ಯಾ','ಚೆನ್ನಮಲ್ಲಿಕಾರ್ಜುನದೇವಾ ಕೇಳಯ್ಯಾ','ಲೋಕದಲ್ಲಿ ಹುಟ್ಟಿದ ಬಳಿಕ ಸ್ತುತಿನಿಂದೆಗಳು ಬಂದಡೆ','ಮನದಲ್ಲಿ ಕೋಪವ ತಾಳದೆ ಸಮಾಧಾನಿಯಾಗಿರಬೇಕು'],p:['ಲೋಕದಲ್ಲಿ ಹುಟ್ಟಿದ ಬಳಿಕ','ಸ್ತುತಿನಿಂದೆಗಳು ಬಂದಡೆ','ಮನದಲ್ಲಿ ಕೋಪವ ತಾಳದೆ','ಸಮಾಧಾನಿಯಾಗಿರಬೇಕು'],en:'Having built a house on the hill, why fear the wild beasts? Having built a house by the sea, why fear the foaming waves? Having built a house in the market, why shrink from the noise? Listen, Chennamallikarjuna: once born into the world, when praise and blame come, hold no anger in the mind and stay at peace.'},
+{id:'ettana',a:'allama',k:'vachana',l:['ಎತ್ತಣ ಮಾಮರ ಎತ್ತಣ ಕೋಗಿಲೆ','ಎತ್ತಣಿಂದೆತ್ತ ಸಂಬಂಧವಯ್ಯಾ','ಬೆಟ್ಟದ ನೆಲ್ಲಿಕಾಯಿ ಸಮುದ್ರದೊಳಗಣ ಉಪ್ಪು','ಎತ್ತಣಿಂದೆತ್ತ ಸಂಬಂಧವಯ್ಯಾ','ಗುಹೇಶ್ವರಲಿಂಗಕ್ಕೆಯೂ ಎನಗೆಯೂ','ಎತ್ತಣಿಂದೆತ್ತ ಸಂಬಂಧವಯ್ಯಾ'],en:'Where is the mango tree, where the cuckoo? From where to where runs the bond between them? The gooseberry on the hill, the salt in the sea: from where to where runs that bond? Between Guheshvara and me: from where to where runs this bond?'},
+{id:'bhagyada',a:'purandara',k:'dasa',l:['ಭಾಗ್ಯದ ಲಕ್ಷ್ಮೀ ಬಾರಮ್ಮ','ನಮ್ಮಮ್ಮ ನೀ ಸೌಭಾಗ್ಯದ ಲಕ್ಷ್ಮೀ ಬಾರಮ್ಮ','ಹೆಜ್ಜೆಯ ಮೇಲೊಂದು ಹೆಜ್ಜೆಯನಿಕ್ಕುತ','ಗೆಜ್ಜೆ ಕಾಲ್ಗಳ ಧ್ವನಿಯ ತೋರುತ'],en:'Come, Lakshmi of good fortune. Our mother, Lakshmi of all blessings, come. Setting one step upon another, letting your anklet bells be heard, come.'},
+{id:'manava',a:'purandara',k:'dasa',l:['ಮಾನವ ಜನ್ಮ ದೊಡ್ಡದು','ಇದ ಹಾನಿ ಮಾಡಲು ಬೇಡಿ ಹುಚ್ಚಪ್ಪಗಳಿರಾ'],en:'A human life is a great thing. Do not waste it, you foolish ones.'},
+{id:'kallu',a:'purandara',k:'dasa',l:['ಕಲ್ಲು ಸಕ್ಕರೆ ಕೊಳ್ಳಿರೋ','ನೀವೆಲ್ಲರು ಕಲ್ಲು ಸಕ್ಕರೆ ಕೊಳ್ಳಿರೋ'],en:'Take rock sugar, all of you, take rock sugar. (The sweetness Purandara Dasa sells is the name of the Lord, which never spoils.)'},
+{id:'kula',a:'kanaka',k:'dasa',l:['ಕುಲ ಕುಲ ಕುಲವೆಂದು ಹೊಡೆದಾಡದಿರಿ','ನಿಮ್ಮ ಕುಲದ ನೆಲೆಯನೇನಾದರು ಬಲ್ಲಿರಾ'],en:'Do not fight over caste, caste, caste. Do you even know where your caste comes from?'},
+{id:'meti',a:'sarvajna',k:'tripadi',l:['ಕೋಟಿ ವಿದ್ಯೆಗಳಲ್ಲಿ ಮೇಟಿ ವಿದ್ಯೆಯೇ ಮೇಲು','ಮೇಟಿಯಿಂ ರಾಟಿ ನಡೆದುದಲ್ಲದೆ ದೇಶ','ದಾಟವೇ ಕೆಡಕು ಸರ್ವಜ್ಞ'],en:'Of a crore of skills, farming stands highest. The wheel of the land turns on the plough; without it the whole country falls apart, says Sarvajna.'},
+{id:'sarva',a:'sarvajna',k:'tripadi',l:['ಸರ್ವಜ್ಞನೆಂಬುವನು ಗರ್ವದಿಂದಾದವನೆ','ಸರ್ವರೊಳು ಒಂದೊಂದು ನುಡಿಗಲಿತು ವಿದ್ಯೆಯ','ಪರ್ವತವೇ ಆದ ಸರ್ವಜ್ಞ'],en:'Did Sarvajna become "the all-knowing" through pride? He learned one word from each person, and so became a mountain of learning.'},
+{id:'pampa',a:'pampa',k:'classic',l:['ಮನುಷ್ಯ ಜಾತಿ ತಾನೊಂದೆ ವಲಂ'],en:'Humankind is one, surely. (From Pampa\'s Adipurana, 941 CE.)'},
+{id:'kaveri',a:'srivijaya',k:'classic',l:['ಕಾವೇರಿಯಿಂದಮಾ ಗೋದಾವರಿವರಮಿರ್ದ ನಾಡದಾ','ಕನ್ನಡದೊಳ್ ಭಾವಿಸಿದ ಜನಪದಂ','ವಸುಧಾವಲಯ ವಿಲೀನ ವಿಶದ ವಿಷಯ ವಿಶೇಷಂ'],en:'From the Kaveri to the Godavari lies the land of Kannada, a people renowned and distinct within the circle of the earth. (Kavirajamarga, 9th century.)'}
+];
+const VI=Object.fromEntries(V.map(v=>[v.id,v]));
+const OC=[
+{id:'birthday',kn:'ಹುಟ್ಟುಹಬ್ಬ',en:'Birthday',g:'ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯಗಳು',ge:'Happy birthday',v:['ivanarava','manava','daya'],t:'rangoli'},
+{id:'deepavali',kn:'ದೀಪಾವಳಿ',en:'Deepavali',g:'ದೀಪಾವಳಿ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು',ge:'Happy Deepavali',v:['bhagyada','kalabeda'],t:'deepa'},
+{id:'ugadi',kn:'ಯುಗಾದಿ',en:'Ugadi',g:'ಯುಗಾದಿ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು',ge:'Happy Ugadi',v:['ettana','meti'],t:'tale'},
+{id:'sankranti',kn:'ಸಂಕ್ರಾಂತಿ',en:'Sankranti',g:'ಮಕರ ಸಂಕ್ರಾಂತಿಯ ಶುಭಾಶಯಗಳು',ge:'Happy Makara Sankranti',v:['kallu','meti'],t:'rangoli'},
+{id:'rajyotsava',kn:'ರಾಜ್ಯೋತ್ಸವ',en:'Rajyotsava',g:'ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವದ ಶುಭಾಶಯಗಳು',ge:'Happy Kannada Rajyotsava',v:['kaveri','pampa'],t:'dhwaja'},
+{id:'wedding',kn:'ಮದುವೆ',en:'Wedding',g:'ವಿವಾಹದ ಶುಭಾಶಯಗಳು',ge:'Best wishes on your wedding',v:['ettana','ivanarava'],t:'deepa'},
+{id:'thanks',kn:'ಧನ್ಯವಾದ',en:'Thank you',g:'ಹೃತ್ಪೂರ್ವಕ ಧನ್ಯವಾದಗಳು',ge:'Heartfelt thanks',v:['daya','ulla'],t:'tale'}
+];
+const OI=Object.fromEntries(OC.map(o=>[o.id,o]));
+const TP=[{id:'rangoli',kn:'ರಂಗೋಲಿ',en:'Rangoli',sw:'radial-gradient(circle,#ffffff55 2px,transparent 3px) 0 0/10px 10px,#1b2a6b'},{id:'deepa',kn:'ದೀಪ',en:'Lamp',sw:'radial-gradient(circle at 50% 62%,#ffb84d 0 8%,transparent 30%),linear-gradient(#1a0b2e,#4a0f24)'},{id:'tale',kn:'ತಾಳೆಗರಿ',en:'Palm leaf',sw:'linear-gradient(170deg,#ecd29a,#d8b067)'},{id:'dhwaja',kn:'ಹಳದಿ ಕೆಂಪು',en:'Flag',sw:'linear-gradient(#ffcc00 0 55%,#c8102e 55%)'}];
+
+const TX={kn:{todayH:'ಇಂದಿನ ನುಡಿ',quick:'ಯಾರಿಗಾದರೂ ಶುಭಾಶಯ ಕಳುಹಿಸಿ',recent:'ನೀವು ಮಾಡಿದ ಶುಭಾಶಯಗಳು',none:'ಇನ್ನೂ ಯಾವುದೂ ಇಲ್ಲ. ಮೇಲೆ ಒಂದು ಸಂದರ್ಭವನ್ನು ಆರಿಸಿ.',createH:'ಶುಭಾಶಯ ಪೋಸ್ಟರ್ ರಚಿಸಿ',copy:'ಲಿಂಕ್ ನಕಲಿಸಿ',save:'ಚಿತ್ರ ಉಳಿಸಿ',open:'ಶುಭಾಶಯ ಪುಟ',hold:'ಚಿತ್ರವನ್ನು ಒತ್ತಿ ಹಿಡಿದು ಫೋನಿನಲ್ಲಿ ಉಳಿಸಿ',occ:'ಸಂದರ್ಭ',to:'ಯಾರಿಗೆ',fr:'ಯಾರಿಂದ',msg:'ನಿಮ್ಮ ಮಾತು (ಬೇಕಾದರೆ)',tpl:'ವಿನ್ಯಾಸ',verse:'ನುಡಿ',more:'ಇನ್ನಷ್ಟು ನುಡಿಗಳಿಂದ ಆರಿಸಿ',readH:'ಕನ್ನಡ ಸಾಹಿತ್ಯ',readSub:'ಹನ್ನೆರಡನೇ ಶತಮಾನದ ವಚನಗಳಿಂದ ದಾಸರ ಕೀರ್ತನೆಗಳವರೆಗೆ',make:'ನೀವೂ ಶುಭಾಶಯ ರಚಿಸಿ',tHome:'ಮನೆ',tCreate:'ರಚಿಸು',tRead:'ಸಾಹಿತ್ಯ',meaning:'ಅರ್ಥ (ಇಂಗ್ಲಿಷ್)',use:'ಈ ನುಡಿಯಿಂದ ಶುಭಾಶಯ',next:'ಇನ್ನೊಂದು',all:'ಎಲ್ಲಾ',search:'ಹುಡುಕಿ: ಕವಿ, ಪದ ಅಥವಾ ಅರ್ಥ',empty:'ಏನೂ ಸಿಗಲಿಲ್ಲ.',copied:'ಲಿಂಕ್ ನಕಲಾಯಿತು',saved:'ಚಿತ್ರ ಉಳಿಸಲಾಯಿತು',fail:'ಆಗಲಿಲ್ಲ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',dear:'ಪ್ರೀತಿಯ',from:'ಇಂತಿ',lic:'ಎಲ್ಲಾ ಪಠ್ಯಗಳು ಸಾರ್ವಜನಿಕ ಸ್ವತ್ತು ಅಥವಾ ಕರ್ನಾಟಕ ಸರ್ಕಾರದ 2014ರ ಮುಕ್ತ ಪರವಾನಗಿಯ ಸಮಗ್ರ ವಚನ ಸಂಪುಟ ಮತ್ತು ದಾಸ ಸಾಹಿತ್ಯದಿಂದ. ಇಂಗ್ಲಿಷ್ ಅರ್ಥಗಳು ಲಿಪಿಯವು. ಮೂಲಮಾದರಿ: ಪಠ್ಯಗಳನ್ನು ಬಿಡುಗಡೆಗೆ ಮೊದಲು ಸಂಪುಟದೊಂದಿಗೆ ಹೋಲಿಸಬೇಕು.',sample:'ಉದಾಹರಣೆ ಹೆಸರುಗಳು'},
+en:{todayH:'Verse of the day',quick:'Send someone a wish',recent:'Wishes you made',none:'Nothing yet. Pick an occasion above to start.',createH:'Make a wish poster',copy:'Copy link',save:'Save image',open:'Wish page',hold:'Long-press the image to save it on your phone',occ:'Occasion',to:'To',fr:'From',msg:'Your message (optional)',tpl:'Design',verse:'Verse',more:'Or choose from more verses',readH:'Kannada literature',readSub:'From 12th-century vachanas to the songs of the Dasas',make:'Make your own wish',tHome:'Home',tCreate:'Create',tRead:'Read',meaning:'Meaning',use:'Make a wish with this',next:'Another',all:'All',search:'Search poet, word or meaning',empty:'Nothing found.',copied:'Link copied',saved:'Image saved',fail:'That did not work, try again',dear:'ಪ್ರೀತಿಯ',from:'ಇಂತಿ',lic:'All texts are public domain or from the Samagra Vachana Samputa and Dasa Sahitya released openly by the Government of Karnataka in 2014. English meanings are lipi\'s own. Prototype: texts must be checked against the Samputa before launch.',sample:'sample names'}};
+let lang=store('lipi-lang')||'kn';
+const t=k=>String(TX[lang][k]??TX.kn[k]??'').replace(/\{c\}/g,cl());
+const an=a=>lang==='kn'?AU[a][0]:AU[a][1];
+
+const S=Object.assign({o:'birthday',t:'rangoli',v:'ivanarava',to:'ಅನು',fr:'ರವಿ',m:''},store('lipi-draft')||{});
+let dl=null,shown='home';
+
+
+TP.unshift({id:'pop',kn:'ಹಳದಿ ಹಾಳೆ',en:'Sticky',sw:'linear-gradient(#fbf35a 0 38%,#fff 38% 80%,#fbf35a 80%)'});
+const EM={birthday:'🎂',deepavali:'🪔',ugadi:'🌿',sankranti:'🪁',rajyotsava:'💛',wedding:'💍',thanks:'🙏'};
+OI.birthday.t='pop';OI.thanks.t='pop';if(!store('lipi-draft'))S.t='pop';
+Object.assign(TX.kn,{heroH:'ಶುಭಾಶಯ ಹೇಳಿ, ಕನ್ನಡದಲ್ಲಿ',heroP:'ಹುಟ್ಟುಹಬ್ಬ, ಹಬ್ಬ, ಮದುವೆ. ನಿಮ್ಮವರಿಗೆ ಪೋಸ್ಟರ್ ಮಾಡಿ, ಜೊತೆಗೆ ಬಸವಣ್ಣ, ಅಕ್ಕ, ಪುರಂದರದಾಸರ ಒಂದು ಸುಂದರ ನುಡಿ.',start:'ಶುಭಾಶಯ ರಚಿಸಿ',says:'ಹೇಳುತ್ತಾರೆ…',poets:'ಕವಿಗಳು',react:'ನಿಮ್ಮ ಪ್ರತಿಕ್ರಿಯೆ'});
+const PERS=[{id:'classic',e:'📜',bg:'#c9ec7a',kn:'ಕಾವ್ಯಪ್ರೇಮಿ',en:'Poetry lover',dk:'ವಚನ, ದಾಸರ ಪದ, ತ್ರಿಪದಿ',de:'Vachanas, Dasa songs, tripadis',ex:'ಇವ ನಮ್ಮವ ಇವ ನಮ್ಮವ…'},{id:'filmy',e:'🎬',bg:'#ff9eb5',kn:'ಫಿಲ್ಮಿ',en:'Filmy',dk:'ಮಾಸ್ ಹೀರೋ ಸ್ಟೈಲ್ ಪಂಚ್ ಡೈಲಾಗ್',de:'Mass-hero style punch lines',ex:'ಸ್ನೇಹಕ್ಕೆ ಸ್ಕ್ರಿಪ್ಟ್ ಬೇಕಿಲ್ಲ…'},{id:'meme',e:'😂',bg:'#9fd8ff',kn:'ಮೀಮ್ ಮಸ್ತಿ',en:'Meme & fun',dk:'ತಮಾಷೆ, ಕಾಲೆಳೆಯೋದು, ಎಮೋಜಿ',de:'Jokes, leg-pulling, emoji',ex:'ಪಾರ್ಟಿ ಎಲ್ಲಿ ಮಗಾ?'},{id:'slang',e:'🤳',bg:'#c7b8ff',kn:'ವ್ಲಾಗರ್ ಸ್ಲ್ಯಾಂಗ್',en:'Vlogger slang',dk:'ಹಾಯ್ ಗೈಸ್, ಸಖತ್, ಬೊಂಬಾಟ್, ಗುರು',de:'Hi guys, sakkath, bombaat, guru',ex:'ಹಾಯ್ ಗೈಸ್! ಇವತ್ತು ಸ್ಪೆಷಲ್ ವ್ಲಾಗ್…'}];
+const PI=Object.fromEntries(PERS.map(p=>[p.id,p]));
+const LK={filmy:['ಫಿಲ್ಮಿ ಸ್ಟೈಲ್','Filmy style'],meme:['ಮೀಮ್ ಮಸ್ತಿ','Meme & fun'],slang:['ವ್ಲಾಗರ್ ಸ್ಲ್ಯಾಂಗ್','Vlogger slang']};
+const LN=[
+{id:'f-bd1',k:'filmy',o:['birthday'],l:['ಕ್ಯಾಲೆಂಡರ್‌ನಲ್ಲಿ ಇವತ್ತು ಒಂದೇ ದಿನ,','ಆದರೆ ನನ್ನ ಗೆಳೆಯನ ಹವಾ ವರ್ಷಪೂರ್ತಿ!'],en:'It is just one day on the calendar, but my friend rules the whole year!'},
+{id:'f-bd2',k:'filmy',o:['birthday'],l:['ಕೇಕ್ ಕಟ್ ಮಾಡೋದು ನೀನು,','ಆದರೆ ಎಂಟ್ರಿ ಮಾತ್ರ ಮಾಸ್ ಹೀರೋ ಸ್ಟೈಲ್‌ನಲ್ಲಿ!'],en:'You cut the cake, but the entry is pure mass-hero style!'},
+{id:'f-fr',k:'filmy',o:['birthday','thanks'],l:['ಸ್ನೇಹಕ್ಕೆ ಸ್ಕ್ರಿಪ್ಟ್ ಬೇಕಿಲ್ಲ,','ನೀನು ಜೊತೆಗಿದ್ರೆ ಪ್ರತಿ ದಿನವೂ ಬ್ಲಾಕ್‌ಬಸ್ಟರ್!'],en:'Friendship needs no script. With you around, every day is a blockbuster!'},
+{id:'f-dp',k:'filmy',o:['deepavali'],l:['ಪಟಾಕಿ ಸದ್ದು ಒಂದು ರಾತ್ರಿ,','ನಮ್ಮ ಸ್ನೇಹದ ಬೆಳಕು ಜೀವನಪೂರ್ತಿ!'],en:'The crackers roar for one night; the light of our friendship lasts a lifetime!'},
+{id:'f-ug',k:'filmy',o:['ugadi'],l:['ಬೇವು ಬರಲಿ, ಬೆಲ್ಲ ಬರಲಿ,','ಹೀರೋ ತರ ಎದುರಿಸೋಣ. ಈ ವರ್ಷ ನಮ್ದೇ!'],en:'Let the bitter neem come, let the sweet jaggery come. We face it like heroes. This year is ours!'},
+{id:'f-sk',k:'filmy',o:['sankranti'],l:['ಎಳ್ಳು ಬೆಲ್ಲ ತಿಂದು ಒಳ್ಳೆ ಮಾತಾಡು,','ನಿನ್ನ ಗಾಳಿಪಟ ಹಾರಲಿ ಆಕಾಶದ ತನಕ!'],en:'Eat sesame and jaggery, speak sweet words, and may your kite fly all the way to the sky!'},
+{id:'f-rj',k:'filmy',o:['rajyotsava'],l:['ಹೆಸರು ಕೇಳಿದ್ರೆ ಕನ್ನಡಿಗ,','ಮನಸ್ಸು ಮುಟ್ಟಿದ್ರೆ ಕನ್ನಡ. ಅದೇ ನಮ್ಮ ಪವರ್!'],en:'Ask my name: Kannadiga. Touch my heart: Kannada. That is our power!'},
+{id:'f-wd',k:'filmy',o:['wedding'],l:['ಇದು ಲವ್ ಸ್ಟೋರಿ ಅಲ್ಲ, ಲೈಫ್ ಸ್ಟೋರಿ.','ಹ್ಯಾಪಿ ಎಂಡಿಂಗ್ ಅಲ್ಲ, ಹ್ಯಾಪಿ ಬಿಗಿನಿಂಗ್!'],en:'This is not a love story, it is a life story. Not a happy ending, a happy beginning!'},
+{id:'f-th',k:'filmy',o:['thanks'],l:['ಕಷ್ಟದಲ್ಲಿ ಜೊತೆ ನಿಂತೆ,','ರಿಯಲ್ ಹೀರೋ ಅಂದ್ರೆ ನೀನೇ!'],en:'You stood by me in hard times. You are the real hero!'},
+{id:'m-bd1',k:'meme',o:['birthday'],l:['ವಯಸ್ಸು ಒಂದು ಜಾಸ್ತಿ ಆಯ್ತು,','ಬುದ್ಧಿ? ಅದು ಇನ್ನೂ ಲೋಡಿಂಗ್… 😜'],en:'Age went up by one. Wisdom? Still loading… 😜'},
+{id:'m-bd2',k:'meme',o:['birthday'],l:['ಪಾರ್ಟಿ ಎಲ್ಲಿ ಮಗಾ?','ವಿಶ್ ಫ್ರೀ, ಟ್ರೀಟ್ ಕಡ್ಡಾಯ! 🎂'],en:'Where is the party, buddy? Wishes are free, the treat is compulsory! 🎂'},
+{id:'m-dp',k:'meme',o:['deepavali'],l:['ಪಟಾಕಿ ಕಡಿಮೆ, ಹೋಳಿಗೆ ಜಾಸ್ತಿ.','ಡಯಟ್ ನಾಳೆಯಿಂದ! 🪔'],en:'Fewer crackers, more holige. The diet starts tomorrow! 🪔'},
+{id:'m-ug',k:'meme',o:['ugadi'],l:['ಹೊಸ ವರ್ಷ, ಹೊಸ ಗುರಿ.','ಹಳೇ ಸೋಮಾರಿತನಕ್ಕೆ ಮಾತ್ರ ಅಪ್‌ಡೇಟ್ ಇಲ್ಲ 😅'],en:'New year, new goals. Only the old laziness gets no update 😅'},
+{id:'m-sk',k:'meme',o:['sankranti'],l:['ಎಳ್ಳು ಬೆಲ್ಲ ಕೊಡ್ತೀನಿ,','ಆದ್ರೆ ಕಬ್ಬು ಮಾತ್ರ ಶೇರ್ ಮಾಡಲ್ಲ 😌'],en:'I will give you ellu-bella, but I am not sharing the sugarcane 😌'},
+{id:'m-rj',k:'meme',o:['rajyotsava'],l:['ಸ್ಟೇಟಸ್: ಹಳದಿ ಕೆಂಪು 💛❤️','ಮೂಡ್: ಫುಲ್ ಕನ್ನಡ ಮೋಡ್ ಆನ್!'],en:'Status: yellow and red 💛❤️ Mood: full Kannada mode on!'},
+{id:'m-wd',k:'meme',o:['wedding'],l:['ಬ್ಯಾಚುಲರ್ ಲೈಫ್‌ಗೆ ಶ್ರದ್ಧಾಂಜಲಿ 🕊️','ಊಟಕ್ಕೆ ಹೋಳಿಗೆ ಇದೆ ತಾನೇ? 😋'],en:'RIP bachelor life 🕊️ There is holige at the lunch, right? 😋'},
+{id:'m-th',k:'meme',o:['thanks'],l:['ಥ್ಯಾಂಕ್ಸ್ ಹೇಳೋಕೆ ಪದ ಸಾಲಲ್ಲ,','ಅದಕ್ಕೇ ಈ ಪೋಸ್ಟರ್! 🙏'],en:'Words are not enough to say thanks, so here is a poster! 🙏'}];
+
+OC.push(
+{id:'newjob',kn:'ಹೊಸ ಕೆಲಸ',en:'New job',g:'ಹೊಸ ಕೆಲಸಕ್ಕೆ ಶುಭಾಶಯಗಳು',ge:'Congrats on the new job',v:['kalabeda','meti'],t:'pop'},
+{id:'exam',kn:'ಪರೀಕ್ಷೆ ಫಲಿತಾಂಶ',en:'Exam results',g:'ಪರೀಕ್ಷೆಯ ಗೆಲುವಿಗೆ ಅಭಿನಂದನೆಗಳು',ge:'Congrats on your results',v:['sarva','manava'],t:'pop'},
+{id:'gruha',kn:'ಗೃಹಪ್ರವೇಶ',en:'Housewarming',g:'ಗೃಹಪ್ರವೇಶದ ಶುಭಾಶಯಗಳು',ge:'Happy housewarming',v:['ulla','bhagyada'],t:'tale'},
+{id:'anniv',kn:'ವಾರ್ಷಿಕೋತ್ಸವ',en:'Anniversary',g:'ವಿವಾಹ ವಾರ್ಷಿಕೋತ್ಸವದ ಶುಭಾಶಯಗಳು',ge:'Happy anniversary',v:['ettana','ivanarava'],t:'deepa'},
+{id:'getwell',kn:'ಬೇಗ ಹುಷಾರಾಗಿ',en:'Get well',g:'ಬೇಗ ಹುಷಾರಾಗಿ',ge:'Get well soon',v:['betta','daya'],t:'tale'},
+{id:'baby',kn:'ನಾಮಕರಣ',en:'New baby',g:'ಪುಟ್ಟ ಕಂದನಿಗೆ ಸ್ವಾಗತ',ge:'Welcome, little one',v:['manava','ivanarava'],t:'rangoli'},
+{id:'ganesha',kn:'ಗೌರಿ ಗಣೇಶ',en:'Gowri Ganesha',g:'ಗೌರಿ ಗಣೇಶ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು',ge:'Happy Gowri Ganesha',v:['kallu','bhagyada'],t:'rangoli'},
+{id:'dasara',kn:'ದಸರಾ',en:'Dasara',g:'ನಾಡಹಬ್ಬ ದಸರಾದ ಶುಭಾಶಯಗಳು',ge:'Happy Dasara',v:['kaveri','kalabeda'],t:'dhwaja'});
+for(const o of OC)OI[o.id]=o;
+Object.assign(EM,{newjob:'💼',exam:'🎓',gruha:'🏡',anniv:'💞',getwell:'🌼',baby:'👶',ganesha:'🌺',dasara:'🐘'});
+LN.push(
+{id:'f-nj',k:'filmy',o:['newjob'],l:['ಆಫರ್ ಲೆಟರ್ ಬಂತು, ಆಟ ಶುರು!','ಇನ್ಮೇಲೆ ಆಫೀಸ್‌ನಲ್ಲಿ ನಿಂದೇ ಹವಾ!'],en:'The offer letter is here, the game begins! From now on you rule the office!'},
+{id:'m-nj',k:'meme',o:['newjob'],l:['ಮೊದಲ ಸಂಬಳ ಬಂದ ದಿನ','ಟ್ರೀಟ್ ಕೊಡೋದು ಮರೀಬೇಡ ಮಗಾ 😎'],en:'The day your first salary lands, don\'t forget the treat, buddy 😎'},
+{id:'f-ex',k:'filmy',o:['exam'],l:['ಮಾರ್ಕ್ಸ್ ಕಾರ್ಡ್ ಮಾತಾಡ್ತಿದೆ!','ಇದು ಟ್ರೈಲರ್ ಅಷ್ಟೇ, ಪಿಕ್ಚರ್ ಇನ್ನೂ ಬಾಕಿ ಇದೆ!'],en:'The marks card is doing the talking! This is just the trailer, the full picture is still to come!'},
+{id:'m-ex',k:'meme',o:['exam'],l:['ರಾತ್ರಿಯಿಡೀ ಓದಿದ್ದು ನೀನು, ಟೆನ್ಷನ್ ತಗೊಂಡಿದ್ದು ಅಮ್ಮ.','ಇಬ್ಬರಿಗೂ ಕಂಗ್ರಾಟ್ಸ್! 📚'],en:'You studied all night, Amma did the worrying. Congrats to both of you! 📚'},
+{id:'f-gr',k:'filmy',o:['gruha'],l:['ಮನೆ ಹೊಸದು, ಕನಸು ಹಳೆಯದು.','ಇವತ್ತು ಆ ಕನಸಿಗೆ ವಿಳಾಸ ಸಿಕ್ತು!'],en:'The house is new, the dream is old. Today that dream got an address!'},
+{id:'m-gr',k:'meme',o:['gruha'],l:['ಹೊಸ ಮನೆ ಸೂಪರ್!','ಗೆಸ್ಟ್ ರೂಮ್ ನನಗೇ ಅಂತ ಫಿಕ್ಸ್ 🏡😁'],en:'The new house is super! The guest room is mine, that\'s fixed 🏡😁'},
+{id:'f-an',k:'filmy',o:['anniv','wedding'],l:['ವರ್ಷಗಳು ಉರುಳಿದ್ರೂ','ನಿಮ್ಮ ಜೋಡಿ ಮಾತ್ರ ಎವರ್‌ಗ್ರೀನ್ ಸೂಪರ್‌ಹಿಟ್!'],en:'The years roll on, but your pair stays an evergreen superhit!'},
+{id:'m-an',k:'meme',o:['anniv'],l:['ಇಷ್ಟು ವರ್ಷ ಒಬ್ರನ್ನೊಬ್ರು ಸಹಿಸ್ಕೊಂಡಿದ್ದೀರಾ,','ಅದಕ್ಕೇ ಒಂದು ಅವಾರ್ಡ್ ಕೊಡಬೇಕು! 🏆'],en:'You have put up with each other all these years. That deserves an award! 🏆'},
+{id:'f-gw',k:'filmy',o:['getwell'],l:['ಹೀರೋಗೂ ಬ್ರೇಕ್ ಬೇಕು, ಆದ್ರೆ ಸೋಲಲ್ಲ.','ಬೇಗ ಹುಷಾರಾಗಿ ವಾಪಸ್ ಬಾ!'],en:'Even heroes need a break, but they never lose. Get well and come back soon!'},
+{id:'m-gw',k:'meme',o:['getwell'],l:['ಕಷಾಯ ಕುಡಿ, ರೆಸ್ಟ್ ಮಾಡು,','ಮೊಬೈಲ್ ಸ್ವಲ್ಪ ಕೆಳಗಿಡು 😷'],en:'Drink your kashaya, take rest, and put the phone down for a bit 😷'},
+{id:'f-bb',k:'filmy',o:['baby'],l:['ಮನೆಗೆ ಪುಟ್ಟ ಸೂಪರ್‌ಸ್ಟಾರ್ ಎಂಟ್ರಿ!','ಇನ್ಮೇಲೆ ಎಲ್ಲರ ಕಣ್ಣು ಈ ಕಂದನ ಮೇಲೆ!'],en:'A little superstar has made an entry! From now on all eyes are on this baby!'},
+{id:'m-bb',k:'meme',o:['baby'],l:['ಇನ್ಮೇಲೆ ನಿದ್ದೆ ಮರೆತುಬಿಡಿ,','ಆದ್ರೆ ಖುಷಿ ಮಾತ್ರ ಡಬಲ್! 👶🍼'],en:'Forget about sleep from now on, but the happiness is double! 👶🍼'},
+{id:'f-gn',k:'filmy',o:['ganesha'],l:['ವಿಘ್ನ ಎಷ್ಟೇ ಬರಲಿ,','ಗಣಪನ ಆಶೀರ್ವಾದ ಇದ್ರೆ ಗೆಲುವು ನಮ್ದೇ!'],en:'However many obstacles come, with Ganapa\'s blessing the win is ours!'},
+{id:'m-gn',k:'meme',o:['ganesha'],l:['ಕಡುಬು, ಮೋದಕ ಎಲ್ಲಾ ರೆಡಿ,','ನಮ್ಮನೆಗೆ ಬಾ, ಹಂಚ್ಕೊಂಡು ತಿನ್ನೋಣ 😋'],en:'Kadubu and modaka are all ready. Come over, let\'s share 😋'},
+{id:'f-ds',k:'filmy',o:['dasara'],l:['ಅಂಬಾರಿ ಸವಾರಿ ಮೈಸೂರಿನಲ್ಲಿ,','ಗೆಲುವಿನ ಸವಾರಿ ನಿನ್ನ ಜೀವನದಲ್ಲಿ!'],en:'The ambari procession rides through Mysuru; may victory ride through your life!'},
+{id:'m-ds',k:'meme',o:['dasara'],l:['ಮೈಸೂರು ಪಾಕ್ ತಿನ್ನು,','ಡಯಟ್ ಮುಂದಿನ ದಸರಾಗೆ ಪೋಸ್ಟ್‌ಪೋನ್ 😄'],en:'Eat the Mysore pak. The diet is postponed to next Dasara 😄'});
+LN.push({id:'s-birthday',k:'slang',o:['birthday'],l:["ಹಾಯ್ ಗೈಸ್! ಇವತ್ತು ಸ್ಪೆಷಲ್ ವ್ಲಾಗ್,", "ನಮ್ಮ ಗುರುಗೆ ಹ್ಯಾಪಿ ಬರ್ತ್‌ಡೇ! ಸಖತ್ ಪಾರ್ಟಿ ಲೋಡಿಂಗ್ 🎥🎂"],en:"Hi guys! Special vlog today: happy birthday to our guru! A big party is loading 🎥🎂"},{id:'s-deepavali',k:'slang',o:['deepavali'],l:["ಪಟಾಕಿ ಚಿಂದಿ, ಹೋಳಿಗೆ ಬೊಂಬಾಟ್,", "ಈ ದೀಪಾವಳಿ ಫುಲ್ ಜಾಲಿ ಗುರು! ✨"],en:"Crackers rocking, holige awesome, this Deepavali is full jolly, guru! ✨"},{id:'s-ugadi',k:'slang',o:['ugadi'],l:["ಬೇವು ಬೆಲ್ಲ ಟೇಸ್ಟ್ ಟೆಸ್ಟ್ ಚಾಲೆಂಜ್!", "ಹೊಸ ವರ್ಷ ಸಖತ್ ಆಗಿರಲಿ ಮಗಾ 🌿"],en:"Bevu-bella taste test challenge! May the new year be awesome, buddy 🌿"},{id:'s-sankranti',k:'slang',o:['sankranti'],l:["ಎಳ್ಳು ಬೆಲ್ಲ ಅನ್‌ಬಾಕ್ಸಿಂಗ್ ಮಾಡೋಣ,", "ಒಳ್ಳೆ ಮಾತು ಮಾತ್ರ ಅಪ್‌ಲೋಡ್ ಆಗಲಿ! 🪁"],en:"Let's unbox the ellu-bella, and upload only sweet words! 🪁"},{id:'s-rajyotsava',k:'slang',o:['rajyotsava'],l:["ಕಾಮೆಂಟ್‌ನಲ್ಲಿ ಎಲ್ಲಾ ಕನ್ನಡದಲ್ಲೇ ಬರೀರಿ,", "ಹ್ಯಾಪಿ ರಾಜ್ಯೋತ್ಸವ ಗೈಸ್! 💛❤️"],en:"Write all your comments in Kannada. Happy Rajyotsava, guys! 💛❤️"},{id:'s-wedding',k:'slang',o:['wedding'],l:["ಸಿಂಗಲ್ ಲೈಫ್ ಎಪಿಸೋಡ್ ಮುಗೀತು,", "ಈಗ ಡ್ಯುಯೊ ವ್ಲಾಗ್ ಶುರು! ಸಖತ್ ಜೋಡಿ 💍"],en:"The single-life episode is over, now the duo vlog begins! Awesome pair 💍"},{id:'s-thanks',k:'slang',o:['thanks'],l:["ನೀನಿಲ್ಲದೆ ಈ ವ್ಲಾಗ್ ಆಗ್ತಿರಲಿಲ್ಲ,", "ಬಿಗ್ ಶೌಟೌಟ್ ಗುರು! 🙏"],en:"This vlog would not have happened without you. Big shout-out, guru! 🙏"},{id:'s-newjob',k:'slang',o:['newjob'],l:["ಡೇ ಇನ್ ಮೈ ಲೈಫ್: ಹೊಸ ಆಫೀಸ್ ಎಡಿಷನ್!", "ಆಲ್ ದಿ ಬೆಸ್ಟ್ ಮಗಾ, ಚಿಂದಿ ಉಡಾಯಿಸು 💼"],en:"Day in my life: new office edition! All the best, buddy, smash it 💼"},{id:'s-exam',k:'slang',o:['exam'],l:["ರಿಸಲ್ಟ್ ರಿಯಾಕ್ಷನ್ ವ್ಲಾಗ್ ಹಾಕು,", "ಮಾರ್ಕ್ಸ್ ನೋಡಿ ಎಲ್ಲಾ ಶಾಕ್ ಆಗ್ಬೇಕು! 🎓"],en:"Post a result reaction vlog, everyone should be shocked at your marks! 🎓"},{id:'s-gruha',k:'slang',o:['gruha'],l:["ಹೋಮ್ ಟೂರ್ ವ್ಲಾಗ್ ಯಾವಾಗ?", "ಹೊಸ ಮನೆ ಸಖತ್ ಆಗಿದೆ ಗುರು! 🏡"],en:"When is the home tour vlog? The new house is awesome, guru! 🏡"},{id:'s-anniv',k:'slang',o:['anniv'],l:["ಕಪಲ್ ಗೋಲ್ಸ್ ಅಂದ್ರೆ ನೀವೇ,", "ಇನ್ನೂ ನೂರು ಎಪಿಸೋಡ್ ಬರಲಿ! 💞"],en:"You two are couple goals. Here's to a hundred more episodes! 💞"},{id:'s-getwell',k:'slang',o:['getwell'],l:["ವ್ಲಾಗ್‌ಗೆ ಸ್ವಲ್ಪ ಬ್ರೇಕ್ ಕೊಡು,", "ಬೇಗ ಹುಷಾರಾಗಿ ಕಮ್‌ಬ್ಯಾಕ್ ಮಾಡು ಮಗಾ 🌼"],en:"Give the vlog a little break, get well and make a comeback soon, buddy 🌼"},{id:'s-baby',k:'slang',o:['baby'],l:["ಚಾನೆಲ್‌ಗೆ ಹೊಸ ಮೆಂಬರ್ ಜಾಯಿನ್ ಆದ್ರು!", "ಪುಟ್ಟ ಕಂದನಿಗೆ ಗ್ರ್ಯಾಂಡ್ ವೆಲ್‌ಕಮ್ 👶"],en:"A new member has joined the channel! A grand welcome to the little one 👶"},{id:'s-ganesha',k:'slang',o:['ganesha'],l:["ಗಣಪನ ಮಂಟಪ ಟೂರ್ ಹೊರಡೋಣ,", "ಕಡುಬು ಸ್ಟಾಪ್ ಮಿಸ್ ಮಾಡ್ಬೇಡಿ ಗೈಸ್! 🌺"],en:"Let's go on a Ganapa pandal tour. Don't miss the kadubu stop, guys! 🌺"},{id:'s-dasara',k:'slang',o:['dasara'],l:["ಮೈಸೂರು ದಸರಾ ಲೈಟಿಂಗ್ ನೋಡಿ ಬಾ,", "ಅದೇ ವೈಬ್ ನಿನ್ನ ಲೈಫ್‌ಗೂ ಬರಲಿ! 🐘✨"],en:"Go see the Mysuru Dasara lights, and may that same vibe come into your life! 🐘✨"});
+const LI=Object.fromEntries(LN.map(x=>[x.id,x]));
+const G=id=>VI[id]||LI[id]||V[0];
+const KN=v=>(KI[v.k]||LK[v.k])[lang==='kn'?0:1];
+const WHO=v=>v.a?AU[v.a][0]:t('orig');
+const AVX=v=>v.a?avatar(v.a):`<i style="background:${PI[v.k].bg}">${PI[v.k].e}</i>`;
+let persona=store('lipi-persona');
+function rec(o){const p=persona||'classic';const ln=k=>LN.filter(x=>x.k===k&&x.o.includes(o)).map(x=>x.id);const cl=OI[o].v;
+const own=p==='classic'?cl:ln(p);const oth=['classic','filmy','meme','slang'].filter(k=>k!==p).map(k=>k==='classic'?cl[0]:ln(k)[0]).filter(Boolean);return {own,oth}}
+Object.assign(TX.kn,{heroH:'ಗೆಳೆಯರಿಗೆ ವಿಶ್ ಮಾಡಿ, ಸ್ಟೈಲಾಗಿ',heroP:'ಸಂದರ್ಭ ಆರಿಸಿ, ಹೆಸರು ಹಾಕಿ. ನಿಮ್ಮ ಸ್ಟೈಲ್‌ಗೆ ತಕ್ಕ ಸಾಲನ್ನು ನಾವು ಹುಡುಕುತ್ತೇವೆ: ವಚನ, ಫಿಲ್ಮಿ ಪಂಚ್, ಮೀಮ್ ಮಸ್ತಿ ಅಥವಾ ವ್ಲಾಗರ್ ಸ್ಲ್ಯಾಂಗ್.',start:'ಗೆಳೆಯರಿಗೆ ವಿಶ್ ಮಾಡಿ',createH:'ಗೆಳೆಯರಿಗೆ ವಿಶ್ ಮಾಡಿ',verse:'ನಿಮಗಾಗಿ ಉತ್ತಮ ಸಾಲುಗಳು',mine:'ನಿಮ್ಮ ಸ್ಟೈಲ್',other:'ಬೇರೆ ಸ್ಟೈಲ್',orig:'ಲಿಪಿ ಒರಿಜಿನಲ್',more:'ಅಥವಾ ಎಲ್ಲಾ ಸಾಲುಗಳಿಂದ ಆರಿಸಿ',obH:'ನಿಮ್ಮ ಸ್ಟೈಲ್ ಯಾವುದು?',copy2:'ನಕಲಿಸಿ',share:'ಹಂಚಿಕೊಳ್ಳಿ',making:'ಲಿಂಕ್ ರೆಡಿ ಮಾಡ್ತಿದ್ದೀನಿ {c}…',mHi:'ಹಾಯ್ {c}! ಇವತ್ತು ಯಾರಿಗೆ ವಿಶ್ ಮಾಡೋಣ? 😎',mLook:'ಸುಮ್ನೆ ನೋಡ್ತಿದ್ದೀಯಾ {c}? ಪರವಾಗಿಲ್ಲ, ಇವತ್ತಿನ ನುಡಿ ಓದು 👇',mTip:'{c}, ನಿನ್ನ ಸ್ಟೈಲ್‌ಗೆ ಈ ಸಾಲುಗಳು ಸಖತ್ ಸೂಟ್ ಆಗುತ್ತೆ 👇',copied:'ಲಿಂಕ್ ರೆಡಿ {c}! ಕಳಿಸು 🚀',fail:'ಸಾರಿ {c}, ಏನೋ ಎಡವಟ್ಟಾಯ್ತು. ಒಂದ್ಸಲ ಮತ್ತೆ ಟ್ರೈ ಮಾಡು 🙏',empty:'ಸಾರಿ {c}, ಏನೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಹಾಕಿ ನೋಡು.',saved:'ಚಿತ್ರ ಉಳೀತು {c}! 📸',none:'ಇನ್ನೂ ಯಾರಿಗೂ ವಿಶ್ ಮಾಡಿಲ್ಲ {c}. ಮೇಲೆ ಒಂದು ಸಂದರ್ಭ ಆರಿಸು!',mOb:'ನಮಸ್ಕಾರ! ನಾನು ಮಚ್ಚಾ, ನಿಮ್ಮ ವಿಶ್ ದೋಸ್ತ್ 👋 ಮೊದಲು ಒಂದು ಪ್ರಶ್ನೆ…',mOb2:'ಸೂಪರ್ {c}! ಈಗ ನಿನ್ನ ಸ್ಟೈಲ್ ಹೇಳು, ಅದಕ್ಕೆ ತಕ್ಕ ಸಾಲು ನಾನು ಹುಡುಕ್ತೀನಿ 😎',callQ:'ನಾನ್ ನಿಮ್ಗೆ ಏನ್ ಅಂತ ಕರೀಲಿ?',whoQ:'ಯಾರಿಗ್ ವಿಶ್ ಮಾಡಣ?',whoName:'ಅವರ ಹೆಸರು',friend:'ಗೆಳೆಯ',photos:'ಜನರ ಚಿತ್ರಗಳು Unsplash ಉಚಿತ ಪರವಾನಗಿಯವು: siddharth vyas, karnataka model (@kannada), Sabesh Photography, vivek (@vivekrb), Adesh Bankar, Prateek Saxena.',skip:'ಬಿಡಿ',next2:'ಮುಂದೆ',s1bar:'ಇಂದು 3 ಹುಟ್ಟುಹಬ್ಬಗಳು 🎂',s1h:'ಕನ್ನಡದಲ್ಲಿ ವಿಶ್ ಮಾಡಿ, ಮನಸಾರೆ',s1p:'ಹುಟ್ಟುಹಬ್ಬ, ಹಬ್ಬ, ಮದುವೆ. ನಿಮ್ಮವರಿಗೆ ಪೋಸ್ಟರ್ ಮತ್ತು ವಿಶ್ ಪುಟ, ಕೆಲವೇ ಸೆಕೆಂಡುಗಳಲ್ಲಿ.',s2tab:'ನಿಮಗಾಗಿ ಸಾಲುಗಳು',s2h:'ಸರಿಯಾದ ಸಾಲು, ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ',s2p:'ಬಸವಣ್ಣನ ವಚನವೋ, ಫಿಲ್ಮಿ ಪಂಚೋ, ಮೀಮ್ ಮಸ್ತಿಯೋ. ನಿಮ್ಮ ಸ್ಟೈಲ್‌ಗೆ ತಕ್ಕ ಸಾಲನ್ನು ಲಿಪಿ ಹುಡುಕುತ್ತೆ.',you:'ನೀವು',s3h:'ಗೆಳೆಯರ ಮುಖದಲ್ಲಿ ನಗು ತನ್ನಿ',s3p:'ಲಿಂಕ್ ಕಳುಹಿಸಿ ಅಥವಾ ಚಿತ್ರ ಉಳಿಸಿ. ಸ್ಟೇಟಸ್‌ಗೂ ರೆಡಿ.',bday:'ಅನುಗೆ ಇಂದು ಹುಟ್ಟುಹಬ್ಬ',replies:'2 ಪ್ರತಿಕ್ರಿಯೆಗಳು',obP:'ನಿಮ್ಮ ಗೆಳೆಯರಿಗೆ ಹೇಗೆ ವಿಶ್ ಮಾಡೋಕೆ ಇಷ್ಟ? ಅದಕ್ಕೆ ತಕ್ಕ ಸಾಲುಗಳನ್ನು ನಾವು ಸೂಚಿಸುತ್ತೇವೆ.',obName:'ನಿಮ್ಮ ಹೆಸರು (ಪೋಸ್ಟರ್‌ನಲ್ಲಿ ಬರುತ್ತೆ)',obGo:'ಶುರು ಮಾಡೋಣ'});
+Object.assign(TX.en,{start:'Wish a friend',createH:'Wish a friend',verse:'Best lines for you',mine:'Your style',other:'Another style',orig:'lipi original',more:'Or pick from every line',obH:'What is your style?',copy2:'Copy',share:'Share',making:'Making your link, {c}…',mHi:'Hi {c}! Who are we wishing today? 😎',mLook:'Just looking around, {c}? No problem, read today\'s line 👇',mTip:'{c}, these lines suit your style perfectly 👇',copied:'Link ready, {c}! Go send it 🚀',fail:'Sorry {c}, something went wrong. Try once more 🙏',empty:'Sorry {c}, nothing found. Try another word.',saved:'Image saved, {c}! 📸',none:'No wishes yet, {c}. Pick an occasion above!',mOb:'Namaskara! I am Machha, your wish buddy 👋 First, one question…',mOb2:'Super, {c}! Now tell me your style and I will find lines to match 😎',callQ:'What should I call you?',whoQ:'Who are we wishing?',whoName:'Their name',friend:'friend',photos:'People photos are free under the Unsplash License: siddharth vyas, karnataka model (@kannada), Sabesh Photography, vivek (@vivekrb), Adesh Bankar, Prateek Saxena.',skip:'Skip',next2:'Next',s1bar:'3 birthdays today 🎂',s1h:'Wish in Kannada, from the heart',s1p:'Birthdays, festivals, weddings. A poster and a wish page for your people, in seconds.',s2tab:'Lines for you',s2h:'The perfect line, one tap away',s2p:'A vachana by Basavanna, a filmy punch or a meme-style joke. lipi finds the line that fits your style.',you:'You',s3h:'Put a smile on your friends',s3p:'Send the link or save the image. Ready for your status too.',bday:'It is Anu\'s birthday today',replies:'2 replies',obP:'How do you like to wish your friends? We will suggest lines to match.',obName:'Your name (goes on the poster)',obGo:'Let\'s go'});
+Object.assign(TX.en,{heroH:'Wish your friends, your style',heroP:'Pick the occasion, type a name. We find the line that fits your style: a vachana, a filmy punch, a meme-style joke or vlogger slang.',says:'says…',poets:'Poets',react:'Your reaction'});
+
+/* ---------- avatars ---------- */
+const AV={basava:{bg:'#b9b3f0',sk:'#a8673f',hr:'#f3f0e6',sh:'#e0394a',st:'turban'},akka:{bg:'#f6a23a',sk:'#c58658',hr:'#1d120c',sh:'#2e46d6',st:'long'},allama:{bg:'#12706f',sk:'#8d5634',hr:'#2a1a12',sh:'#ffd84d',st:'beard'},purandara:{bg:'#e8749a',sk:'#b87749',hr:'#ff8a3d',sh:'#fff1c9',st:'turban'},kanaka:{bg:'#2e46d6',sk:'#7a4a2c',hr:'#ffd84d',sh:'#f6a23a',st:'turban'},sarvajna:{bg:'#c9ec7a',sk:'#9b6038',hr:'#5a5a5a',sh:'#7b3fbf',st:'beard'},pampa:{bg:'#e0394a',sk:'#c58658',hr:'#1d120c',sh:'#8ee8d6',st:'bun'},srivijaya:{bg:'#0d1a3a',sk:'#b0714a',hr:'#e9c46a',sh:'#e8749a',st:'crown'}};
+let uid=0;
+function avatar(a,px){const p=AV[a]||AV.basava,i=++uid,sz=px?` width="${px}" height="${px}"`:'';const top='M31 42 C30 22 42 16 52 17 C64 18 71 26 69 42 C66 32 58 27 50 28 C42 28 35 33 31 42Z';
+const hair={long:`<path d="M30 46 C27 20 44 14 52 15 C65 16 74 27 70 48 L73 74 C66 76 63 66 66 50 C62 34 40 33 35 50 C37 64 35 74 27 72Z" fill="${p.hr}"/>`,
+beard:`<path d="${top}" fill="${p.hr}"/><path d="M32 46 C33 72 67 72 68 46 C64 60 56 58 50 58 C44 58 36 60 32 46Z" fill="${p.hr}"/>`,
+bun:`<circle cx="50" cy="15" r="8" fill="${p.hr}"/><path d="${top}" fill="${p.hr}"/>`,
+turban:`<path d="M28 40 C26 16 74 16 72 40 C66 30 34 30 28 40Z" fill="${p.hr}"/><path d="M30 33 C40 24 60 24 70 33" stroke="rgba(0,0,0,.18)" stroke-width="3" fill="none"/><circle cx="50" cy="24" r="4" fill="#e0394a"/>`,
+crown:`<path d="${top}" fill="#1d120c"/><path d="M34 26 L38 12 L44 22 L50 9 L56 22 L62 12 L66 26Z" fill="${p.hr}"/>`}[p.st];
+return `<svg viewBox="0 0 100 100"${sz} xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="h${i}" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="${p.sk}" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient><linearGradient id="b${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>
+<rect width="100" height="100" fill="${p.bg}"/><path d="M12 100 C14 80 30 71 50 71 C70 71 86 80 88 100Z" fill="${p.sh}"/><path d="M12 100 C14 80 30 71 50 71 C70 71 86 80 88 100Z" fill="url(#b${i})"/>
+<rect x="43" y="56" width="14" height="18" rx="6" fill="${p.sk}"/><rect x="43" y="56" width="14" height="18" rx="6" fill="#000" opacity=".15"/>
+<circle cx="31" cy="46" r="4.5" fill="${p.sk}"/><circle cx="69" cy="46" r="4.5" fill="${p.sk}"/>
+<ellipse cx="50" cy="44" rx="19" ry="22" fill="${p.sk}"/><ellipse cx="50" cy="44" rx="19" ry="22" fill="url(#h${i})"/>
+<circle cx="43" cy="45" r="2.3" fill="#1b1b1b"/><circle cx="57" cy="45" r="2.3" fill="#1b1b1b"/><ellipse cx="50" cy="51" rx="3" ry="2.2" fill="#000" opacity=".18"/><path d="M44 56 Q50 61 56 56" stroke="#5b2216" stroke-width="2" fill="none" stroke-linecap="round"/>${hair}</svg>`}
+const avImg={};for(const a of Object.keys(AU)){const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(avatar(a,300));avImg[a]=im}
+
+/* ---------- poster ---------- */
+const W=1080,H=1350;
+const cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d');
+const COL={pop:{h:'#111111',n:'#111111',v:'#111111',a:'#111111',f:'#111111',b:'#111111'},rangoli:{h:'#ffd23f',n:'#ffffff',v:'#ffffff',a:'#ffd23f',f:'#ffffff',b:'#ffd23f'},deepa:{h:'#ffcf6b',n:'#fff4e0',v:'#fff4e0',a:'#ffcf6b',f:'#fff4e0',b:'#ffcf6b'},tale:{h:'#7a1c12',n:'#3a2210',v:'#3a2210',a:'#7a1c12',f:'#3a2210',b:'#ecd29a'},dhwaja:{h:'#b00d27',n:'#1d1515',v:'#ffffff',a:'#ffe066',f:'#ffffff',b:'#ffe066'}};
+function rnd(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647}
+const BG={
+pop(c){c.fillStyle='#fbf35a';c.fillRect(0,0,W,H)},
+rangoli(c){c.fillStyle='#1b2a6b';c.fillRect(0,0,W,H);c.fillStyle='rgba(255,255,255,.2)';for(let y=27;y<H;y+=54)for(let x=27;x<W;x+=54){c.beginPath();c.arc(x,y,3,0,7);c.fill()}
+const lotus=(x,y,R)=>{c.save();c.translate(x,y);c.strokeStyle='rgba(255,210,63,.55)';c.lineWidth=4;for(let r of [R,R*.62]){for(let k=0;k<16;k++){c.save();c.rotate(k*Math.PI/8);c.beginPath();c.ellipse(r*.55,0,r*.42,r*.13,0,0,7);c.stroke();c.restore()}}c.fillStyle='#c8102e';c.beginPath();c.arc(0,0,R*.14,0,7);c.fill();c.restore()};lotus(0,0,280);lotus(W,H,250)},
+deepa(c){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a0b2e');g.addColorStop(1,'#4a0f24');c.fillStyle=g;c.fillRect(0,0,W,H);const r=rnd(7);c.fillStyle='rgba(255,240,200,.6)';for(let i=0;i<70;i++){c.beginPath();c.arc(r()*W,r()*H*.55,r()*2+.5,0,7);c.fill()}
+for(let i=0;i<5;i++){const x=540+(i-2)*170,y=725;const gl=c.createRadialGradient(x,y-20,4,x,y-20,110);gl.addColorStop(0,'rgba(255,190,80,.55)');gl.addColorStop(1,'rgba(255,190,80,0)');c.fillStyle=gl;c.fillRect(x-120,y-140,240,240);
+c.fillStyle='#d9692b';c.beginPath();c.ellipse(x,y,52,26,0,0,Math.PI);c.fill();c.fillStyle='#f19a4a';c.beginPath();c.ellipse(x,y,52,9,0,0,7);c.fill();
+c.fillStyle='#ffd36b';c.beginPath();c.moveTo(x,y-62);c.quadraticCurveTo(x+18,y-22,x,y-8);c.quadraticCurveTo(x-18,y-22,x,y-62);c.fill()}},
+tale(c){c.fillStyle='#2b1a10';c.fillRect(0,0,W,H);const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ecd29a');g.addColorStop(1,'#d8b067');c.fillStyle=g;c.beginPath();c.roundRect(44,44,W-88,H-120,60);c.fill();c.strokeStyle='rgba(90,60,20,.12)';c.lineWidth=1.5;for(let y=60;y<H-80;y+=14){c.beginPath();c.moveTo(60,y);c.lineTo(W-60,y);c.stroke()}
+c.fillStyle='#2b1a10';for(const y of [H*.3,H*.7]){c.beginPath();c.arc(96,y,15,0,7);c.fill()}},
+dhwaja(c){c.fillStyle='#ffcc00';c.fillRect(0,0,W,H);c.fillStyle='#c8102e';c.fillRect(0,770,W,H-770);for(let x=0;x<=W;x+=60){c.beginPath();c.arc(x+30,772,30,Math.PI,0);c.fill()}}
+};
+function wrap(c,txt,max){const out=[];let line='';for(const w of String(txt).split(/\s+/)){if(!w)continue;const tr=line?line+' '+w:w;if(c.measureText(tr).width>max&&line){out.push(line);line=w}else line=tr}if(line)out.push(line);return out}
+let noAv=false;
+function paint(d){const c=cx,o=OI[d.o]||OC[0],v=G(d.v),k=COL[d.t]||COL.pop,pop=d.t==='pop';c.clearRect(0,0,W,H);(BG[d.t]||BG.pop)(c);c.textAlign='center';c.textBaseline='alphabetic';
+let y=210;c.fillStyle=k.h;c.font=(pop?'800 92px':'800 86px')+' "Baloo Tamma 2",sans-serif';for(const l of wrap(c,o.g,pop?820:880)){c.fillText(l,540,y);y+=pop?100:98}
+c.font=(pop?'900 38px Archivo,':'600 36px ')+'"Baloo Tamma 2",sans-serif';c.fillStyle=k.n;c.globalAlpha=.8;c.fillText(o.ge,540,y-24);c.globalAlpha=1;y+=58;
+if(d.to){c.font='600 58px "Noto Sans Kannada",sans-serif';c.fillText(wrap(c,TX.kn.dear+' '+d.to+',',860)[0],540,y);y+=72}
+if(d.m){c.font='400 38px "Noto Sans Kannada",sans-serif';wrap(c,d.m,840).slice(0,3).forEach(l=>{c.fillText(l,540,y);y+=54})}
+const vl=v.p||v.l;let vy=d.t==='dhwaja'?860:d.t==='deepa'?Math.max(860,y+150):Math.max(y+(pop?140:110),600);const room=H-(pop?280:230)-vy;let fs=v.a?52:68,lines;do{fs-=2;c.font='500 '+fs+'px "Noto Serif Kannada",serif';lines=vl.flatMap(l=>wrap(c,l,d.t==='tale'?800:pop?780:880))}while(lines.length*fs*1.5>room&&fs>28);
+const lh=fs*1.5;
+if(pop){const top=vy-60,bot=H-190;c.save();c.translate(540,(top+bot)/2);c.rotate(-.015);c.fillStyle='rgba(0,0,0,.18)';c.fillRect(-450+14,-(bot-top)/2+16,900,bot-top);c.fillStyle={vachana:'#c9ec7a',dasa:'#ffb15c',tripadi:'#c7b8ff',classic:'#8ee8d6',filmy:'#ff9eb5',meme:'#9fd8ff',slang:'#c7b8ff'}[v.k];c.fillRect(-450,-(bot-top)/2,900,bot-top);c.restore();
+if(!noAv&&avImg[v.a]&&avImg[v.a].complete){c.save();c.translate(870,top-40);c.rotate(.06);c.fillStyle='#111';c.fillRect(-4,-4,148,148);c.drawImage(avImg[v.a],0,0,140,140);c.restore()}
+c.font='120px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';c.fillText(EM[d.o]||'🎉',150,top+10);vy=top+80}
+vy+=Math.max(0,(room-lines.length*lh)/2)+fs;c.fillStyle=k.v;c.font='500 '+fs+'px "Noto Serif Kannada",serif';lines.forEach(l=>{c.fillText(l,540,vy);vy+=lh});
+c.font='700 32px "Noto Serif Kannada",serif';c.fillStyle=k.a;if(v.a)c.fillText('— '+AU[v.a][0],540,vy+6);
+if(d.fr){c.font='600 40px "Noto Sans Kannada",sans-serif';c.fillStyle=k.f;c.fillText(TX.kn.from+', '+d.fr,540,H-108)}
+c.font='900 30px Archivo,"Baloo Tamma 2",sans-serif';c.fillStyle=k.b;c.globalAlpha=.85;c.fillText('ಲಿಪಿ · lipi',540,H-40);c.globalAlpha=1}
+const fontsReady=Promise.all(['800 92px "Baloo Tamma 2"','900 38px Archivo','500 46px "Noto Serif Kannada"','700 32px "Noto Serif Kannada"','600 40px "Noto Sans Kannada"','400 38px "Noto Sans Kannada"'].map(f=>document.fonts.load(f,'ಕನ್ನಡ Aa').catch(()=>{}))).then(()=>Promise.all(Object.values(avImg).map(im=>im.decode?im.decode().catch(()=>{}):0))).catch(()=>{});
+function snap(q){try{return cv.toDataURL('image/jpeg',q)}catch(e){noAv=true;return null}}
+async function draw(d,q){await fontsReady;paint(d);let u=snap(q);if(!u){paint(d);u=snap(q)}return u}
+async function render(d,img){const u=await draw(d,.9);if(u)img.src=u}
+
+/* ---------- share links ---------- */
+const enc=d=>'w-'+[...new TextEncoder().encode(JSON.stringify({o:d.o,t:d.t,v:d.v,to:d.to,fr:d.fr,m:d.m}))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const dec=h=>{try{const b=new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));return JSON.parse(new TextDecoder().decode(b))}catch(e){return null}};
+const link=d=>(BASE||location.href.split('#')[0])+'#'+enc(d);
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast(t('copied'))}catch(e){toast(t('fail'))}}
+async function makeLink(d){let url=link(d);if(!IN_CLAUDE){toast(t('making'));try{const img=await draw(d,.82);const r=await fetch('/api/wish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({wish:{o:d.o,t:d.t,v:d.v,to:d.to,fr:d.fr,m:d.m},img})});if(r.ok){const j=await r.json();if(j.id)url=location.origin+'/w/'+j.id}}catch(e){}}
+$('#shareUrl').value=url;const g=(OI[d.o]||OC[0]).g;$('#waBtn').href='https://wa.me/?text='+encodeURIComponent(g+(d.to?' '+d.to:'')+' 🎉 '+url);$('#shBtn').hidden=IN_CLAUDE||!navigator.share;$('#sharebox').hidden=false;$('#shareUrl').select();copy(url)}
+function remember(d){const r=(store('lipi-recent')||[]).filter(x=>enc(x)!==enc(d));r.unshift({...d});store('lipi-recent',r.slice(0,6))}
+async function saveImg(d){if(!dl)return;await draw(d,.9);cv.toBlob(async b=>{try{await dl.save({filename:'lipi-'+d.o+'.png',data:b});toast(t('saved'))}catch(e){if(e&&e.code!=='declined')toast(t('fail'))}},'image/png')}
+
+/* ---------- views ---------- */
+const RE=['❤️','👏','🙏','😍'];
+const reacts=()=>store('lipi-react')||{};
+const RC={};let rcT;
+function loadCounts(){if(IN_CLAUDE)return;clearTimeout(rcT);rcT=setTimeout(async()=>{const ids=[...new Set([...document.querySelectorAll('[data-rv]')].map(x=>x.dataset.rv))].filter(i=>!RC[i]);if(!ids.length)return paintCounts();try{const r=await fetch('/api/react?ids='+ids.join(','));if(!r.ok)return;const j=await r.json();for(const i of ids)RC[i]=j.counts[i]||{};paintCounts()}catch(e){}},50)}
+function paintCounts(){document.querySelectorAll('[data-rv]').forEach(x=>{const n=(RC[x.dataset.rv]||{})[x.dataset.re]||0;x.innerHTML=x.dataset.re+(n?'<b>'+n+'</b>':'')})}
+const reactRow=v=>{const r=reacts()[v.id]||'';setTimeout(loadCounts);return `<div class="reacts" role="group" aria-label="${t('react')}">${RE.map(e=>`<button data-re="${e}" data-rv="${v.id}" aria-pressed="${r===e}">${e}</button>`).join('')}</div>`};
+function verseCard(v,opts={}){return `<div class="note k-${v.k}"><p class="k">${esc(KN(v))}</p><p class="verse">${v.l.map(l=>`<span>${esc(l)}</span>`).join('')}</p><div class="who">${AVX(v).replace('<i ','<i class="ava" ')}${esc(WHO(v))}${lang==='en'&&v.a?' <span style="font-weight:500">('+esc(AU[v.a][1])+')</span>':''}</div><details${opts.open?' open':''}><summary>${t('meaning')}</summary><p style="margin:6px 0 0;font-size:16px">${esc(v.en)}</p></details>${reactRow(v)}${opts.btns?`<div class="row"><button class="btn p" data-use="${v.id}">${t('use')}</button><button class="btn" id="nextV">${t('next')}</button></div>`:''}${opts.use?`<div class="row"><button class="btn" data-use="${v.id}">${t('use')}</button></div>`:''}</div>`}
+const doy=()=>{const n=new Date();return Math.floor((n-new Date(n.getFullYear(),0,0))/864e5)};
+let todayI=doy()%V.length;
+function renderHome(){const tv=V[todayI];mch('#homeMch',t(whoId==='none'?'mLook':'mHi'));
+$('#wall').innerHTML=PH.map((x,i)=>`<div class="tile" style="cursor:default">${ph(i)}</div>`).join('');
+$('#bub').innerHTML=`${avatar(tv.a)}<span><b>${esc(an(tv.a))}</b> ${t('says')}</span>`;
+$('#today').innerHTML=verseCard(tv,{btns:1});
+$('#homeOcc').innerHTML=OC.map(o=>`<button data-occ="${o.id}"><em>${EM[o.id]}</em><span><b>${esc(o.kn)}</b><small>${esc(o.en)}</small></span></button>`).join('');
+const r=store('lipi-recent')||[];$('#recent').innerHTML=r.length?r.map(d=>`<li><a href="#${enc(d)}"><img data-wish="${esc(enc(d))}" alt=""><span><b>${esc((OI[d.o]||OC[0]).kn)}</b><br><span class="hint">${esc(d.to||'')}${d.fr?' · '+esc(d.fr):''}</span></span></a></li>`).join(''):`<li class="hint" style="text-align:start">${t('none')}</li>`;
+(async()=>{for(const im of document.querySelectorAll('#recent img')){const d=dec(im.dataset.wish.slice(2));if(d){const u=await draw(d,.6);if(u)im.src=u}}})()}
+function renderCreate(){$('#cOcc').innerHTML=OC.map(o=>`<button type="button" data-copt="${o.id}" aria-pressed="${o.id===S.o}"><em>${EM[o.id]}</em><span><b>${esc(o.kn)}</b><small>${esc(o.en)}</small></span></button>`).join('');
+$('#sws').innerHTML=TP.map(p=>`<button type="button" class="sw" data-tp="${p.id}" aria-pressed="${p.id===S.t}"><i style="background:${p.sw}"></i>${esc(lang==='kn'?p.kn:p.en)}</button>`).join('');
+mch('#cMch',t('mTip'));const r=rec(S.o);const all=[...r.own,...r.oth];if(!all.includes(S.v))r.oth.push(S.v);
+const opt=(id,mine)=>{const v=G(id);return `<button type="button" data-vo="${id}" aria-pressed="${id===S.v}">${AVX(v)}<span><b>${esc(v.l[0])}</b><small>${esc(v.a?an(v.a):t('orig'))} · ${esc(KN(v))}${mine?`<span class="badge">${t('mine')}</span>`:''}</small></span></button>`};
+$('#vopt').innerHTML=r.own.map(id=>opt(id,1)).join('')+`<span class="hint" style="text-align:start;margin-top:6px">${t('other')}</span>`+r.oth.map(id=>opt(id,0)).join('');
+$('#vsel').innerHTML=[...V,...LN].map(v=>`<option value="${v.id}"${v.id===S.v?' selected':''}>${esc(WHO(v))}: ${esc(v.l[0].slice(0,34))}</option>`).join('');
+$('#iTo').value=S.to;$('#iFr').value=S.fr;$('#iMsg').value=S.m;$('#iTo').placeholder=lang==='kn'?'ಉದಾ: ಅಮ್ಮ':'e.g. Amma';$('#iFr').placeholder=lang==='kn'?'ನಿಮ್ಮ ಹೆಸರು':'Your name';
+$('#bOpen').href='#'+enc(S);preview()}
+let pt;function preview(){clearTimeout(pt);pt=setTimeout(()=>{store('lipi-draft',S);render(S,$('#pimg'));$('#bOpen').href='#'+enc(S)},120)}
+let kind='',poet='';
+function renderRead(){const cnt=a=>V.filter(v=>v.a===a).length;
+$('#poets').innerHTML=Object.keys(AU).map(a=>`<button class="poet" data-poet="${a}" aria-pressed="${poet===a}">${avatar(a)}<b>${esc(an(a))}</b><small>${esc(AU[a][lang==='kn'?2:3])} · ${cnt(a)}</small></button>`).join('');
+$('#kinds').innerHTML=[['',t('all')],...Object.entries(KI).map(([k,n])=>[k,n[lang==='kn'?0:1]])].map(([k,n])=>`<button data-kind="${k}" aria-pressed="${kind===k}">${esc(n)}</button>`).join('');
+$('#q').placeholder=t('search');const q=$('#q').value.trim().toLowerCase();
+const res=V.filter(v=>(!kind||v.k===kind)&&(!poet||v.a===poet)&&(!q||(v.l.join(' ')+' '+v.en+' '+AU[v.a].join(' ')).toLowerCase().includes(q)));
+$('#lit').innerHTML=res.length?res.map(v=>verseCard(v,{use:1})).join(''):`<p class="hint" style="text-align:start">${t('empty')}</p>`;
+$('#lic').textContent=t('lic')+' '+t('photos')}
+let wishD=null;
+function renderWish(d){wishD=d;render(d,$('#wimg'));$('#wverse').innerHTML=verseCard(G(d.v),{open:lang==='en'})}
+
+let obSel=null;
+function renderOb(){renderWho();$('#nameFld').hidden=callId!=='name';mch('#obMch',t('mOb2'));renderCalls();$('#pers').innerHTML=PERS.map(p=>`<button data-pers="${p.id}" aria-pressed="${obSel===p.id}"><i style="background:${p.bg}">${p.e}</i><span><b>${esc(lang==='kn'?p.kn:p.en)}</b><small>${esc(lang==='kn'?p.dk:p.de)}</small><q>${esc(p.ex)}</q></span></button>`).join('');$('#obGo').disabled=!obSel;$('#obGo').style.opacity=obSel?1:.45}
+const PH=['p1','p2','p3','p4','p5','p6','p7','p8'];const ph=i=>`<img src="img/${PH[i]}.jpg" alt="">`;
+const CALLS=[{id:'machha',kn:'ಮಚ್ಚಾ',en:'Machha'},{id:'bhai',kn:'ಭಾಯ್',en:'Bhai'},{id:'anna',kn:'ಅಣ್ಣಾ',en:'Anna'},{id:'akka',kn:'ಅಕ್ಕಾ',en:'Akka'},{id:'guru',kn:'ಗುರು',en:'Guru'},{id:'name',kn:'ನನ್ನ ಹೆಸರಿನಿಂದ',en:'By my name'}];
+let callId=store('lipi-call')||'machha',obCall=null;
+function cl(){if(callId==='name')return S.fr||TX[lang].friend;const c=CALLS.find(x=>x.id===callId)||CALLS[0];return lang==='kn'?c.kn:c.en}
+const MCH=`<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="mchg" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".5" stop-color="#a8673f" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="#ffb15c"/><path d="M14 104 C16 82 32 74 50 74 C68 74 84 82 86 104Z" fill="#12706f"/><path d="M42 74 L50 86 L58 74Z" fill="#fff"/><circle cx="31" cy="48" r="4.5" fill="#a8673f"/><circle cx="69" cy="48" r="4.5" fill="#a8673f"/><ellipse cx="50" cy="47" rx="19" ry="22" fill="#a8673f"/><ellipse cx="50" cy="47" rx="19" ry="22" fill="url(#mchg)"/><g fill="#1b1209"><circle cx="34" cy="27" r="8"/><circle cx="44" cy="22" r="9"/><circle cx="56" cy="22" r="9"/><circle cx="66" cy="27" r="8"/><circle cx="50" cy="28" r="9"/></g><rect x="35" y="33" width="12" height="7" rx="3" fill="#111"/><rect x="53" y="33" width="12" height="7" rx="3" fill="#111"/><path d="M47 36h6" stroke="#111" stroke-width="2"/><circle cx="43" cy="47" r="2.4" fill="#1b1b1b"/><circle cx="57" cy="47" r="2.4" fill="#1b1b1b"/><path d="M41 56 C45 53 55 53 59 56 C55 55 45 55 41 56Z" fill="#1b1209"/><path d="M42 58 Q50 68 58 58Z" fill="#7a1c12"/><path d="M44 58.5 Q50 61 56 58.5Z" fill="#fff"/></svg>`;
+const mch=(id,txt)=>{const e=$(id);if(e)e.innerHTML=MCH+'<p>'+esc(txt)+'</p>'};
+function renderCalls(){$('#calls').innerHTML=CALLS.map(c=>`<button data-call="${c.id}" aria-pressed="${(obCall||callId)===c.id}">${esc(lang==='kn'?c.kn:c.en)}</button>`).join('')}
+const RELS=[{id:'friend',e:'🤜🤛',kn:'ದೋಸ್ತ್',en:'Friend',to:''},{id:'amma',e:'🥰',kn:'ಅಮ್ಮ',en:'Amma',to:'ಅಮ್ಮ'},{id:'appa',e:'🙏',kn:'ಅಪ್ಪ',en:'Appa',to:'ಅಪ್ಪ'},{id:'bro',e:'💪',kn:'ಅಣ್ಣ / ತಮ್ಮ',en:'Brother',to:''},{id:'sis',e:'🌸',kn:'ಅಕ್ಕ / ತಂಗಿ',en:'Sister',to:''},{id:'love',e:'❤️',kn:'ಪ್ರೀತಿಯವರು',en:'My love',to:''},{id:'spouse',e:'💍',kn:'ಗಂಡ / ಹೆಂಡತಿ',en:'Spouse',to:''},{id:'work',e:'💼',kn:'ಬಾಸ್ / ಕಲೀಗ್',en:'Boss / colleague',to:''},{id:'teacher',e:'📚',kn:'ಟೀಚರ್ / ಗುರುಗಳು',en:'Teacher',to:'ಗುರುಗಳು'},{id:'none',e:'🙂',kn:'ಯಾರಿಗೂ ಇಲ್ಲ',en:'Nobody, just looking',to:''}];
+let whoId=store('lipi-who')||'';
+function renderWho(){$('#whos').innerHTML=RELS.map(w=>`<button data-who="${w.id}" aria-pressed="${whoId===w.id}">${w.e} ${esc(lang==='kn'?w.kn:w.en)}</button>`).join('');const w=RELS.find(x=>x.id===whoId);$('#whoFld').hidden=!w||!!w.to||w.id==='none'}
+const car=()=>$('#car');let obI=0;
+function obGoTo(i){const c=car();c.scrollTo({left:i*c.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function obSync(){const c=car();obI=Math.round(c.scrollLeft/Math.max(1,c.clientWidth));$('#dots').innerHTML=[0,1,2,3,4,5].map(i=>`<button class="dot" data-dot="${i}" aria-label="${i+1}"${i===obI?' aria-current="step"':''}></button>`).join('');$('#obNext').hidden=obI===5;$('#obSkip').style.visibility=obI===5?'hidden':'visible'}
+let obHl='classic';
+function renderIntro(){$('#obWall').innerHTML=PH.map((x,i)=>`<div class="tile${i===3?' on':''}" style="cursor:default">${ph(i)}</div>`).join('');
+$('#obBub').innerHTML=`${ph(3)}<span>${t('bday')}</span>`;
+$('#obCol').innerHTML=[1,0,4,2].map(ph).join('');
+$('#obTabs').innerHTML=PERS.slice(0,3).map(p=>`<button data-hl="${p.id}" aria-pressed="${obHl===p.id}">${esc(lang==='kn'?p.kn:p.en)}</button>`).join('');
+document.querySelectorAll('.st').forEach(x=>x.classList.toggle('hl',x.dataset.st===obHl));
+$('#obChatHd').innerHTML=`${ph(1)}<b>ರವಿ</b><time>11:03</time>`;$('#obRp').innerHTML=`${ph(0)}${ph(3)}<span>${t('replies')}</span>`;$('#obRnd').innerHTML=ph(7);
+if(!$('#obPoster').src)render({o:'birthday',t:'pop',v:'m-bd2',to:'ಸಂಜು',fr:'ರವಿ',m:''},$('#obPoster'))}
+function openOb(step){obSel=persona;$('#obName').value=S.fr||'';renderOb();renderIntro();$('#ob').hidden=false;requestAnimationFrame(()=>{car().scrollLeft=(step||0)*car().clientWidth;obSync()})}
+function applyLang(){document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===lang));if(!$('#ob').hidden){renderOb();renderIntro()}document.documentElement.lang=lang==='kn'?'kn':'en';$('#l-kn').setAttribute('aria-pressed',lang==='kn');$('#l-en').setAttribute('aria-pressed',lang==='en');document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));show(true)}
+function show(force){const h=location.hash.slice(1);if(h==='intro'){try{history.replaceState(null,'','#home')}catch(e){}openOb(0);}let v=h.startsWith('w-')?'wish':['home','create','read'].includes(h)?h:'home';
+if(v==='wish'){const d=dec(h.slice(2));if(!d){v='home'}else renderWish(d)}
+for(const s of ['home','create','read','wish'])$('#v-'+s).hidden=s!==v;
+document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+if(v==='home')renderHome();if(v==='create')renderCreate();if(v==='read')renderRead();
+if(v!==shown&&!force)window.scrollTo(0,0);shown=v}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
+if(b.dataset.re){const r=reacts(),vid=b.dataset.rv,prev=r[vid]||'';r[vid]=prev===b.dataset.re?'':b.dataset.re;store('lipi-react',r);
+if(!IN_CLAUDE){const c=RC[vid]=RC[vid]||{};if(prev)c[prev]=Math.max(0,(c[prev]||1)-1);if(r[vid])c[r[vid]]=(c[r[vid]]||0)+1;fetch('/api/react',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({v:vid,add:r[vid]||undefined,remove:prev||undefined})}).catch(()=>{});setTimeout(paintCounts)}b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',r[b.dataset.rv]===x.dataset.re));return}
+if(b.dataset.poetGo){poet=b.dataset.poetGo;kind='';location.hash='read';return}
+if(b.dataset.use){S.v=b.dataset.use;const o=OC.find(o=>o.v.includes(S.v));if(o&&!OI[S.o].v.includes(S.v))S.o=o.id;location.hash='create';return}
+if(b.dataset.occ){const o=OI[b.dataset.occ];Object.assign(S,{o:o.id,t:o.t,v:rec(o.id).own[0]});location.hash='create';return}
+if(b.dataset.copt){const o=OI[b.dataset.copt];Object.assign(S,{o:o.id,t:o.t,v:rec(o.id).own[0]});renderCreate();return}
+if(b.dataset.tp){S.t=b.dataset.tp;document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));preview();return}
+if(b.dataset.vo){S.v=b.dataset.vo;renderCreate();return}
+if(b.dataset.kind!==undefined){kind=b.dataset.kind;renderRead();return}
+if(b.dataset.poet){poet=poet===b.dataset.poet?'':b.dataset.poet;renderRead();return}
+if(b.dataset.pers){obSel=b.dataset.pers;renderOb();return}
+if(b.dataset.who){whoId=b.dataset.who;const w=RELS.find(x=>x.id===whoId);S.to=w.to;$('#whoName').value='';renderWho();if(w.to||w.id==='none')setTimeout(()=>obGoTo(2),350);return}
+if(b.dataset.call){obCall=callId=b.dataset.call;renderOb();renderIntro();return}
+if(b.id==='pbtn'){openOb(0);return}
+if(b.dataset.dot){obGoTo(+b.dataset.dot);return}
+if(b.id==='obNext'){obGoTo(obI+1);return}
+if(b.id==='obSkip'){obGoTo(5);return}
+if(b.dataset.hl){obHl=b.dataset.hl;renderIntro();return}
+if(b.dataset.lang){lang=b.dataset.lang;store('lipi-lang',lang);applyLang();return}
+if(b.id==='obGo'){persona=obSel||'classic';store('lipi-persona',persona);callId=obCall||callId;store('lipi-call',callId);store('lipi-who',whoId);const n=$('#obName').value.trim();if(n)S.fr=n;const o=OI[S.o]||OC[0];S.v=rec(o.id).own[0];store('lipi-draft',S);$('#ob').hidden=true;$('#pbtn').textContent=PI[persona].e;show(true);return}
+if(b.id==='nextV'){todayI=(todayI+1)%V.length;renderHome();return}
+if(b.id==='bCopy'){remember(S);makeLink(S);return}
+if(b.id==='cpBtn'){copy($('#shareUrl').value);return}
+if(b.id==='shBtn'){navigator.share({title:(OI[S.o]||OC[0]).g,url:$('#shareUrl').value}).catch(()=>{});return}
+if(b.id==='bOpen'){remember(S);return}
+if(b.id==='bSave'){remember(S);saveImg(S);return}
+if(b.id==='wSave'&&wishD){saveImg(wishD);return}
+if(b.id==='l-kn'||b.id==='l-en'){lang=b.id.slice(2);store('lipi-lang',lang);applyLang()}});
+$('#whoName').addEventListener('input',e=>{S.to=e.target.value.trim()});
+$('#obName').addEventListener('input',e=>{const n=e.target.value.trim();if(n)S.fr=n;if(callId==='name')renderOb()});
+$('#car').addEventListener('scroll',()=>{clearTimeout(obSync.h);obSync.h=setTimeout(obSync,60)});
+$('#car').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();obGoTo(Math.min(5,obI+1))}if(e.key==='ArrowLeft'){e.preventDefault();obGoTo(Math.max(0,obI-1))}});
+window.addEventListener('resize',()=>{if(!$('#ob').hidden)car().scrollLeft=obI*car().clientWidth});
+setInterval(()=>{if(!$('#ob').hidden&&obI===3&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const k=['classic','filmy','meme'];obHl=k[(k.indexOf(obHl)+1)%3];renderIntro()}},2200);
+$('#vsel').addEventListener('change',e=>{S.v=e.target.value;renderCreate()});
+$('#f').addEventListener('submit',e=>e.preventDefault());
+[['#iTo','to'],['#iFr','fr'],['#iMsg','m']].forEach(([s,k])=>$(s).addEventListener('input',e=>{S[k]=e.target.value.trim();preview()}));
+$('#q').addEventListener('input',renderRead);
+window.addEventListener('hashchange',()=>show());
+if(persona&&PI[persona])$('#pbtn').textContent=PI[persona].e;if(persona&&!store('lipi-draft')){const r=rec(S.o).own;if(r.length)S.v=r[0]}
+applyLang();
+if(!persona&&!location.hash.startsWith('#w-')){S.fr='';openOb()}
+if(!IN_CLAUDE){dl={save:async({filename,data})=>{const u=URL.createObjectURL(data);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};$('#bSave').hidden=false;$('#wSave').hidden=false;$('#hold').hidden=true}
+if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{if(!d)return;dl=d;$('#bSave').hidden=false;$('#wSave').hidden=false;$('#hold').hidden=true}).catch(()=>{})}
+}
+</script>
+</body>
+</html>
