@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>lipi wish pages</title>
+<meta name="claude:search" content="Interactive Kannada wish web pages from lipi for 15 occasions: birthday, Deepavali, Ugadi, Sankranti, Rajyotsava, wedding, thank you, new job, exam results, housewarming, anniversary, get well, new baby, Gowri Ganesha and Dasara. Type the name, pick a style, edit the letter and photos, then send a link. Each page opens with a reveal like an envelope or temple doors, then a playful centrepiece, a handwritten letter, polaroids and a finale. Like an e-card maker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;800&family=Noto+Serif+Kannada:wght@600;800&family=Baloo+Tamma+2:wght@500;700;800&family=Inter:wght@400;600&family=Hubballi&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--bg2:#141a30;--tx:#f6ecd6;--acc:#d4b06a;--acc2:#f2b6c4;--hf:'Noto Sans Kannada';--brown:#3b2a1e;
+--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Noto Sans Kannada','Inter',sans-serif;overflow-x:clip;line-height:1.7}
+body.locked{overflow:hidden;height:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,[tabindex]:focus-visible,label:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+[hidden]{display:none!important}
+.hand{font-family:'Baloo Tamma 2','Noto Sans Kannada',cursive}
+#amb{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+
+/* ===== gallery (lipi yellow) ===== */
+#home{position:relative;z-index:1;background:#fbf35a;color:#111;min-height:100svh;font:16px/1.55 Inter,'Noto Sans Kannada',sans-serif;padding-bottom:calc(40px + var(--safe-b))}
+.hd{max-width:1240px;margin:auto;padding:calc(14px + var(--safe-t)) 16px 0;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;font:800 20px/1 'Baloo Tamma 2'}
+.logo i{width:32px;height:32px;border:3px solid #111;border-radius:9px;display:grid;place-items:center;font-style:normal;background:#fff;font-size:17px}
+.intro-h{max-width:1240px;margin:auto;padding:18px 16px 8px}
+.intro-h h1{font:800 clamp(36px,10vw,56px)/1.05 'Baloo Tamma 2','Noto Sans Kannada';margin:0 0 6px}
+.intro-h .en{color:#3d3a1e;font-size:15px}
+.mch{display:flex;align-items:flex-end;gap:10px;margin:16px 0 4px;max-width:560px}
+.mch svg{flex:none;width:56px;height:56px;border-radius:50%;border:1.5px solid #111;background:#fff}
+.mch p{background:#fff;border:1.5px solid #111;padding:10px 14px;font-weight:600;line-height:1.45;box-shadow:4px 5px 0 rgba(0,0,0,.15);border-radius:14px 14px 14px 2px;color:#111}
+.grid{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px;padding:18px 16px}
+.card{text-decoration:none;display:flex;flex-direction:column;text-align:left;background:#fff;border:1.5px solid #111;box-shadow:6px 7px 0 rgba(0,0,0,.18);border-radius:6px;overflow:hidden;color:#111;transition:transform .2s}
+.card:active{transform:translate(3px,3px);box-shadow:3px 4px 0 rgba(0,0,0,.18)}
+.card .pv{position:relative;height:190px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 70%,var(--c2),var(--c1) 70%);border-bottom:1.5px solid #111;overflow:hidden}
+.card .pv svg{height:140px;width:auto;filter:drop-shadow(0 10px 14px #0007)}
+.card .bd{padding:12px 14px 16px}
+.card b{display:block;font:800 24px/1.2 'Baloo Tamma 2','Noto Sans Kannada'}
+.card small{display:block;color:#555;font-size:13px;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{border:1px solid #111;border-radius:999px;padding:1px 10px;font-size:13px;background:#fffbe0}
+.badge{position:absolute;top:10px;left:10px;background:#fbf35a;border:1.5px solid #111;padding:1px 10px;font:700 13px/1.6 'Noto Sans Kannada';color:#111;border-radius:4px}
+.foot-note{max-width:1240px;margin:8px auto 0;padding:0 16px;color:#3d3a1e;font-size:13px}
+
+/* ===== template chrome ===== */
+#bar{position:fixed;top:calc(10px + var(--safe-t));left:10px;right:10px;z-index:75;display:flex;gap:8px;align-items:center;pointer-events:none}
+#bar>*{pointer-events:auto}
+#bar .sp{flex:1}
+.chip{height:44px;padding:0 14px;border-radius:999px;background:#0006;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;border:1px solid #ffffff2a}
+.chip.round{width:44px;padding:0;justify-content:center}
+.chip.y{background:#fbf35a;color:#111;border-color:#111}
+#tp{position:relative;z-index:1;font-family:'Noto Sans Kannada','Inter',sans-serif}
+section{position:relative;z-index:1;padding:calc(76px + var(--safe-t)) 20px 72px;overflow:hidden}
+#tp h1,#tp h2{font-family:var(--hf),'Noto Sans Kannada',sans-serif;font-weight:800;line-height:1.3;text-wrap:balance}
+#tp h2{font-size:clamp(1.6rem,6vw,2.4rem);text-align:center;color:var(--acc);margin-bottom:28px}
+.gold-btn{padding:14px 26px;border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 62%,#fff),var(--acc) 60%,color-mix(in srgb,var(--acc) 80%,#000));color:#22170a;font-weight:700;box-shadow:0 10px 30px -8px color-mix(in srgb,var(--acc) 60%,transparent),inset 0 1px 0 #fff6;transition:transform .2s;min-height:48px}
+.gold-btn:active{transform:scale(.96)}
+.ghost{padding:12px 20px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);color:var(--tx);background:#ffffff0d;min-height:46px}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.tip{color:color-mix(in srgb,var(--tx) 70%,transparent);font-size:.9rem}
+#hint{min-height:1.7em;color:var(--acc2);text-align:center}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .35s ease-in-out infinite alternate}
+.flame:nth-child(2n){animation-duration:.45s;animation-delay:-.2s}
+@keyframes fl{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.12) rotate(3deg)}}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:70px 24px 24px;text-align:center;background:radial-gradient(ellipse at 50% 40%,var(--bg2),var(--bg) 70%);transition:opacity 1.2s,visibility 1.2s;overflow:hidden}
+#intro.gone{opacity:0;visibility:hidden}
+#intro h1{font-size:clamp(1.7rem,7.5vw,2.8rem);color:var(--tx)}
+#intro p{color:var(--acc2);font-size:1.05rem}
+.piece{position:relative;cursor:pointer;margin:18px 0}
+.paper{background-color:#ecdfc3;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .22 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+@keyframes bob{50%{transform:translateY(-10px)}}
+/* envelope */
+.env{width:min(310px,80vw);height:205px;perspective:1000px;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 30px 24px #000a)}
+.env-back{position:absolute;inset:0;border-radius:6px;background-color:#d9c9a4}
+.env .letter{position:absolute;left:7%;right:7%;top:5%;height:86%;border-radius:4px;background:#f6ecd6;z-index:2;padding:16px;color:var(--brown);font-size:.95rem;transition:transform 1.1s cubic-bezier(.3,.9,.3,1) .7s;box-shadow:0 2px 8px #0004;background-image:repeating-linear-gradient(transparent 0 23px,#c9b58a55 23px 24px);text-align:left}
+.pocket{position:absolute;inset:0;z-index:3;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);filter:brightness(.93);border-radius:6px}
+.flap{position:absolute;left:0;top:0;width:100%;height:58%;z-index:4;transform-origin:top;clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .8s ease-in-out,z-index 0s .4s;filter:brightness(1.04)}
+.seal{position:absolute;z-index:5;left:50%;top:48%;width:46px;height:46px;margin:-23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d65a5a,#8c1f2a);display:grid;place-items:center;color:#f7d9a0;font-weight:800;box-shadow:0 4px 10px #0007,inset 0 -3px 5px #0005;transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0}
+.env.open .letter{transform:translateY(-62%) scale(1.06)}
+/* temple doors */
+.doors{width:min(300px,78vw);height:min(380px,50svh);perspective:1300px;border:10px solid #8a5a1c;border-top-width:16px;border-radius:120px 120px 6px 6px/60px 60px 6px 6px;background:#2a0a0f;box-shadow:0 30px 40px -10px #000c,inset 0 0 0 3px #f4c542}
+.doors .behind{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:radial-gradient(circle at 50% 55%,#fff6d0,#f4c542 30%,#c25a12 75%);color:#5a0d18;font:800 2rem/1.3 'Noto Serif Kannada';overflow:hidden}
+.door{position:absolute;top:0;bottom:0;width:50%;transition:transform 1.8s cubic-bezier(.5,0,.2,1);background:radial-gradient(circle,#f4c542 2.2px,transparent 3px) 6px 6px/24px 24px,linear-gradient(90deg,#4a1f0a,#7a3b17 45%,#5b2a10);box-shadow:inset 0 0 0 4px #c8962e,inset 0 0 30px #000a}
+.door i{position:absolute;inset:18px 14px;border:3px solid #c8962e;border-radius:40px 40px 4px 4px;box-shadow:inset 0 0 0 6px #5b2a1055}
+.door::after{content:"";position:absolute;top:52%;width:20px;height:20px;border-radius:50%;border:4px solid #f4c542;box-shadow:0 2px 4px #000a}
+.door.l{left:0;transform-origin:left;border-radius:110px 0 0 0/50px 0 0 0}.door.l::after{right:8px}
+.door.r{right:0;transform-origin:right;border-radius:0 110px 0 0/0 50px 0 0}.door.r::after{left:8px}
+.doors.open .l{transform:rotateY(-108deg)}.doors.open .r{transform:rotateY(108deg)}
+.toran{position:absolute;left:-14px;right:-14px;top:-18px;z-index:5;pointer-events:none}
+.toran svg{width:100%;display:block}
+/* diya intro */
+.diya1{width:170px;filter:drop-shadow(0 20px 20px #000c)}
+.diya1 .fg{opacity:0;transition:opacity .4s}
+.diya1.lit .fg{opacity:1}
+#intro.flood::after{content:"";position:absolute;left:50%;top:55%;width:40px;height:40px;margin:-20px;border-radius:50%;background:radial-gradient(circle,#fff3c4,#ffb02e 40%,transparent 70%);animation:flood 1.8s ease-in forwards;pointer-events:none}
+@keyframes flood{to{transform:scale(60)}}
+/* scroll */
+.scroll{width:min(300px,80vw);display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 20px 20px #000a)}
+.scroll .rod{display:block;width:112%;height:22px;border-radius:11px;background:linear-gradient(180deg,#e8bd55,#9a6b1c);position:relative;z-index:2}
+.scroll .rod::before,.scroll .rod::after{content:"";position:absolute;top:-4px;width:16px;height:30px;border-radius:6px;background:#7a4a10}
+.scroll .rod::before{left:-8px}.scroll .rod::after{right:-8px}
+.scroll .sp{width:100%;height:24px;overflow:hidden;transition:height 1.5s cubic-bezier(.5,0,.2,1);color:var(--brown);display:grid;place-items:center;text-align:center;font-size:1.15rem;line-height:1.7;margin:-4px 0}
+.scroll .sp div{padding:16px}
+.scroll.open .sp{height:210px}
+/* locket */
+.locket{display:flex;flex-direction:column;align-items:center;animation:bob 4s ease-in-out infinite}
+.chain{width:2px;height:60px;background:repeating-linear-gradient(#e8bd55 0 4px,transparent 4px 6px)}
+.lk{position:relative;width:min(210px,58vw);aspect-ratio:1;perspective:900px;filter:drop-shadow(0 24px 24px #000b)}
+.lk::before{content:"";position:absolute;left:50%;top:-14px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:4px solid #e8bd55}
+.lk-in,.lk-lid{position:absolute;inset:0;border-radius:50%}
+.lk-in{background:radial-gradient(circle at 35% 30%,#f6dd8f,#b8862b);display:flex;align-items:center;justify-content:center;gap:8px;padding:28px 22px;box-shadow:inset 0 0 0 6px #8a5d17}
+.lk-in span{flex:1;aspect-ratio:1;border-radius:50%;background:#fff6e0;display:grid;place-items:center;overflow:hidden;font:800 2rem 'Baloo Tamma 2','Noto Sans Kannada';color:#8a3a4a;box-shadow:inset 0 2px 8px #0006}
+.lk-in img{width:100%;height:100%;object-fit:cover}
+.lk-lid{transform-origin:left center;transition:transform 1.4s cubic-bezier(.4,0,.2,1);background:radial-gradient(circle at 35% 30%,#ffe9a8,#c9962f 60%,#8a5d17);box-shadow:inset 0 0 0 8px #e8bd55,inset 0 0 0 11px #8a5d17,inset 0 0 40px #0004;display:grid;place-items:center;backface-visibility:hidden}
+.lk-lid svg{width:46%}
+.locket.open .lk-lid{transform:rotateY(-165deg)}
+/* scratch */
+.scratch{width:min(310px,82vw);aspect-ratio:1.5;border-radius:18px;overflow:hidden;box-shadow:0 24px 40px -12px #000c;touch-action:none}
+.prize{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle,#fff5c2,var(--acc));color:#1d1300;font:800 1.5rem/1.3 'Baloo Tamma 2','Noto Sans Kannada';padding:10px}
+.prize svg{height:46%}
+#scr{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}
+#scr.gone{opacity:0}
+
+/* main */
+#main{display:none}
+#main.show{display:block}
+#hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--bg2) 75%,transparent),transparent 65%);transition:background 1.5s}
+#hero h1{font-size:clamp(1.8rem,8vw,3.2rem);background:linear-gradient(180deg,#fff7e0,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent;max-width:18ch}
+#hero p.sub{max-width:32ch;color:color-mix(in srgb,var(--tx) 90%,transparent);font-size:1.08rem}
+/* cake */
+.cake-wrap{position:relative;width:min(320px,86vw);margin-top:6px;cursor:pointer}
+.cake-wrap.wob{animation:wob .8s}
+@keyframes wob{30%{transform:scale(1.06,.95)}60%{transform:scale(.97,1.04)}}
+#c3d{width:100%;aspect-ratio:1/1.05;display:block;touch-action:pan-y;cursor:grab}
+.cake2d{width:100%}
+.cake2d .flame{transition:opacity .25s}
+.cake2d .out{opacity:0;animation:none}
+.balloon{position:absolute;bottom:-140px;width:62px;height:78px;border-radius:50% 50% 46% 46%/42% 42% 58% 58%;animation:rise linear infinite;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 30% 22%,#fffe 0,#fff0 24%),radial-gradient(circle at 72% 88%,#0005,transparent 55%),var(--c);box-shadow:inset -10px -14px 22px #0004,inset 6px 6px 14px #fff4,0 14px 22px -8px #0008}
+.balloon::before{content:"";position:absolute;left:50%;top:100%;margin:-3px 0 0 -6px;border:6px solid transparent;border-bottom:9px solid var(--c);border-top:0;filter:brightness(.8)}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:80px;background:#fff6;transform-origin:top;animation:sway 3s ease-in-out infinite alternate}
+@keyframes rise{0%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(18px,-60vh) rotate(4deg)}100%{transform:translate(-10px,-125vh) rotate(-3deg)}}
+@keyframes sway{to{transform:rotate(14deg)}}
+/* mantapa */
+.stage{position:relative;width:min(360px,92vw);cursor:pointer;touch-action:manipulation}
+.stage svg{width:100%;display:block;filter:drop-shadow(0 20px 20px #0008)}
+.couple{position:absolute;left:18%;right:18%;top:71%;transform:translateY(-50%);font:800 clamp(1.3rem,6vw,1.8rem)/1.35 'Noto Serif Kannada','Noto Sans Kannada';color:#fff3dc;text-shadow:0 2px 10px #000a}
+.cnt{font-weight:700;color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 50%,transparent);border-radius:999px;padding:6px 16px}
+/* diyas */
+.dwrap{position:relative;width:min(420px,94vw);padding:30px 0 10px}
+.rg{position:absolute;left:50%;top:50%;width:110%;aspect-ratio:1;transform:translate(-50%,-50%);opacity:.25;transition:opacity 2s;pointer-events:none}
+.rg svg{width:100%;height:100%}
+.rg [pathLength]{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3.5s ease-out}
+.bright .rg{opacity:.95}.bright .rg [pathLength]{stroke-dashoffset:0}
+#hero.bright{background:radial-gradient(ellipse at 50% 60%,#ff9d2e55,transparent 70%)}
+.diyas{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:2px}
+.diyas button{width:min(84px,24vw);transform:translateY(var(--y));transition:transform .3s}
+.diyas button:active{transform:translateY(var(--y)) scale(.92)}
+.diyas .fg{opacity:0;transition:opacity .3s}
+.diyas .on .fg{opacity:1}
+.diyas .on svg{filter:drop-shadow(0 0 14px #ffb02eaa)}
+/* bowl */
+.uruli{width:min(260px,70vw);position:relative}
+.uruli svg{width:100%;display:block;filter:drop-shadow(0 18px 18px #000a)}
+.ings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(380px,94vw)}
+.ing{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:16px;background:#ffffff10;border:1px solid #ffffff22;font-size:.92rem;font-weight:600;transition:opacity .4s,transform .2s;min-height:96px}
+.ing svg{width:48px;height:48px}
+.ing.used{opacity:.35}
+.ing small{color:var(--acc2);font-weight:400;font-size:.8rem}
+.taste{min-height:4.2em;max-width:32ch;background:#ffffff12;border-radius:14px;padding:10px 14px;opacity:0;transition:opacity .4s}
+.taste.on{opacity:1}
+.taste b{color:var(--acc)}
+/* heart hold */
+.hheart{width:min(250px,66vw);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.hheart svg{width:100%;display:block;filter:drop-shadow(0 16px 20px #0009)}
+.hheart.full{animation:beat 1.4s infinite}
+@keyframes beat{15%{transform:scale(1.08)}30%{transform:scale(1)}45%{transform:scale(1.06)}}
+.since{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.since div{min-width:64px;padding:8px 10px;border-radius:12px;background:#ffffff12;border:1px solid #ffffff22}
+.since b{display:block;font:800 1.5rem/1.2 'Baloo Tamma 2','Noto Sans Kannada';color:var(--acc)}
+.since small{font-size:.8rem}
+.slabel{color:var(--acc2)}
+/* trophy */
+.tro{width:min(220px,58vw);cursor:pointer;touch-action:manipulation;transition:filter .6s}
+.tro svg{width:100%;display:block;filter:drop-shadow(0 16px 20px #0009)}
+.tro.hit{animation:wob .4s}
+.tro.win{filter:drop-shadow(0 0 30px #ffd84d)}
+.tro.win svg{animation:beat 1.4s infinite}
+.meter{width:min(300px,80vw);height:16px;border-radius:999px;background:#ffffff1c;overflow:hidden;border:1px solid #ffffff33}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:inherit}
+/* letter */
+.note{position:relative;max-width:540px;margin:22px auto 0;padding:44px 22px 36px 54px;color:#1b2a63;rotate:-.7deg;border-radius:2px;
+background:radial-gradient(ellipse at 15% 8%,#fffbe8dd,transparent 55%),radial-gradient(circle at 86% 17%,transparent 24px,#8a5a2b2e 25px,#8a5a2b1a 28px,transparent 30px),radial-gradient(ellipse at 95% 98%,#b88c4a66,transparent 50%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .2 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>"),repeating-linear-gradient(transparent 0 35px,#6f8ac455 35px 36px),#f5ebd3;
+box-shadow:0 1px 1px #0004,0 6px 10px -3px #0006,0 34px 46px -18px #000e,inset 0 0 40px #b88c4a40}
+.note::after{content:"";position:absolute;top:0;bottom:0;left:42px;width:2px;background:#d9726f88;box-shadow:3px 0 0 #d9726f33;pointer-events:none}
+.tape{position:absolute;top:-15px;left:50%;width:112px;height:32px;margin-left:-56px;rotate:-3deg;background:linear-gradient(90deg,#f6efc8cc,#efe4a8bb);box-shadow:0 2px 4px #0003;clip-path:polygon(0 0,100% 0,98% 25%,100% 50%,98% 75%,100% 100%,0 100%,2% 75%,0 50%,2% 25%);z-index:2}
+.note p{font-family:'Hubballi','Baloo Tamma 2','Noto Sans Kannada',cursive;font-size:1.22rem;line-height:36px;margin:0 0 36px;text-shadow:0 0 .7px #1b2a63aa,.4px .4px 1px #1b2a6355;position:relative;z-index:1}
+.note .w{display:inline-block;transform:translateY(var(--y)) rotate(var(--r));clip-path:inset(-30% 100% -30% -5%);transition:clip-path .5s ease-out calc(var(--i)*45ms)}
+.note.in .w{clip-path:inset(-30% -8% -30% -5%)}
+.note .sig{text-align:right;margin:0;color:#8c2f45;font-size:1.35rem}
+/* gallery */
+.rail{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 24px 50px;margin:0 -20px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.pol{flex:0 0 auto;width:min(240px,66vw);scroll-snap-align:center;background:#fbf6ea;padding:12px 12px 16px;box-shadow:0 18px 28px -10px #000c,0 2px 3px #0005;transition:transform .35s cubic-bezier(.3,1.5,.5,1);color:var(--brown);text-align:center}
+.pol:nth-child(odd){transform:rotate(-3deg)}.pol:nth-child(even){transform:rotate(2.5deg) translateY(10px)}
+.ph{aspect-ratio:1;background:linear-gradient(135deg,#d9cdb2,#bfae8a);display:grid;place-items:center;overflow:hidden;color:#6b5a3c;font-size:.8rem}
+.ph img{width:100%;height:100%;object-fit:cover}
+.pol .cap{font-family:'Baloo Tamma 2','Noto Sans Kannada';font-size:1.1rem;margin-top:10px;font-weight:700}
+.rail-nav{display:flex;justify-content:center;gap:10px}
+#lb{position:fixed;inset:0;z-index:80;background:#050810ee;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+#lb.on{display:flex}
+#lb .pol{transform:none!important;width:min(86vw,420px)}
+#lb label{display:inline-flex;align-items:center;cursor:pointer}
+/* gifts */
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px 14px;max-width:640px;margin:0 auto}
+.gcol{display:flex;flex-direction:column;align-items:center;gap:12px}
+.gift{position:relative;width:150px;height:150px;perspective:700px;margin-top:20px}
+.gift::before{content:"";position:absolute;left:50%;bottom:14px;width:130px;height:30px;margin-left:-65px;background:radial-gradient(#000b,transparent 70%)}
+.scn{position:absolute;left:50%;top:64%;transform-style:preserve-3d;transform:rotateX(-26deg) rotateY(-32deg);animation:gs 6s ease-in-out infinite alternate}
+@keyframes gs{to{transform:rotateX(-24deg) rotateY(-6deg)}}
+.cb{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.cb i{position:absolute;left:0;top:0;background-color:var(--g)}
+.fr,.bk,.rt,.lf,.tp{background-image:var(--bi)}
+.cb i.fr,.cb i.bk{--bi:linear-gradient(90deg,transparent calc(50% - 9px),var(--r) 0,var(--r) calc(50% + 9px),transparent 0),linear-gradient(180deg,#fff3,#0002);width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2)}
+.cb i.rt,.cb i.lf{--bi:linear-gradient(180deg,#fff2,#0003);width:var(--d);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--d)/-2)}
+.cb i.tp,.cb i.bt{width:var(--w);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--w)/-2)}
+.cb i.tp{--bi:linear-gradient(90deg,transparent calc(50% - 9px),var(--r) 0,var(--r) calc(50% + 9px),transparent 0),linear-gradient(0deg,transparent calc(50% - 9px),var(--r) 0,var(--r) calc(50% + 9px),transparent 0),linear-gradient(135deg,#fff4,#0001)}
+.cb i.bt{background:#2a1c30}
+.fr{transform:translateZ(calc(var(--d)/2))}
+.bk{transform:rotateY(180deg) translateZ(calc(var(--d)/2));box-shadow:inset 0 0 0 999px #0005}
+.rt{transform:rotateY(90deg) translateZ(calc(var(--w)/2));box-shadow:inset 0 0 0 999px #0003}
+.lf{transform:rotateY(-90deg) translateZ(calc(var(--w)/2));box-shadow:inset 0 0 0 999px #0004}
+.tp{transform:rotateX(90deg) translateZ(calc(var(--h)/2))}
+.bt{transform:rotateX(-90deg) translateZ(calc(var(--h)/2))}
+.hinge{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:translate3d(0,-33px,-50px);transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+.lid{transform:translate3d(0,-13px,50px)}
+.gift.open .hinge{transform:translate3d(0,-33px,-50px) rotateX(112deg)}
+.bw{position:absolute;left:50%;top:50%;width:24px;height:16px;margin-top:-8px;border:5px solid var(--r);border-radius:50%;transform:translateY(-17px) rotateX(90deg) rotateZ(25deg);box-shadow:0 0 0 1px #0003}
+.bw+.bw{transform:translateY(-17px) rotateX(90deg) rotateZ(-25deg)}
+.gmsg{min-height:96px;text-align:center;font-size:.98rem;max-width:210px;opacity:0;transform:scale(.6) translateY(20px);transition:all .8s cubic-bezier(.3,1.5,.5,1);color:var(--tx)}
+.gcol.open .gmsg{opacity:1;transform:none}
+.gname{font-weight:700;color:var(--acc)}
+.spark{position:fixed;width:8px;height:8px;border-radius:50%;z-index:61;pointer-events:none}
+/* saptapadi */
+.steps{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+.stp{display:flex;align-items:center;gap:12px}
+.stp.r{flex-direction:row-reverse;text-align:right}
+.foot{flex:none;width:64px;height:84px;display:grid;place-items:center;border-radius:20px;transition:transform .3s}
+.foot svg{width:44px;transition:filter .4s}
+.stp.r .foot svg{transform:scaleX(-1)}
+.foot .sole{fill:#f4c54255;stroke:#f4c542;stroke-width:2;transition:fill .4s}
+.stp.on .foot .sole{fill:#e0344a;stroke:#ffb3a0}
+.stp.on .foot svg{filter:drop-shadow(0 0 10px #ff6f61aa)}
+.stp.nx .foot{animation:beat 1.6s infinite}
+.smsg{flex:1;opacity:.25;transition:opacity .6s,transform .6s;transform:translateX(-10px)}
+.stp.r .smsg{transform:translateX(10px)}
+.stp.on .smsg{opacity:1;transform:none}
+.smsg b{display:block;color:var(--acc);font-size:.9rem}
+/* lanterns */
+.lans{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 14px;max-width:640px;margin:0 auto}
+.lan{width:110px;transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite alternate;color:var(--c)}
+.lcol:nth-child(2) .lan{animation-delay:-1.2s}.lcol:nth-child(3) .lan{animation-delay:-2.1s}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.lan svg{width:100%;display:block;transition:filter .6s}
+.lan .glow{opacity:.15;transition:opacity .6s}
+.open .lan .glow{opacity:.95}
+.open .lan svg{filter:drop-shadow(0 0 22px var(--c))}
+/* reasons */
+.deck{position:relative;width:min(300px,82vw);height:230px;margin:10px auto 0}
+.rc{position:absolute;inset:0;border-radius:18px;background:#fff6f2;color:#5a1730;padding:22px;box-shadow:0 18px 30px -12px #000c;transform:rotate(var(--rot)) translateY(calc(var(--k)*6px));transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .7s;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.rc small{color:#c24a6b;font-weight:700}
+.rc p{font-size:1.25rem;line-height:1.5}
+.rc.gone{transform:translateX(130%) rotate(24deg);opacity:0;pointer-events:none}
+.dnav{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px}
+/* final */
+#final{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--acc2) 25%,transparent),transparent 70%)}
+#final h2{color:var(--tx);margin:0;max-width:20ch}
+#final .big{font-size:1.25rem;color:var(--acc2);font-weight:700}
+#final .ico{width:70px;animation:beat 1.6s infinite}
+.mk{color:#111;background:#fbf35a;border:1.5px solid #111;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:4px 5px 0 #0004}
+
+/* editor sheet (lipi style) */
+.ovl{position:fixed;inset:0;z-index:90;background:#0008;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:min(560px,100%);max-height:88svh;overflow:auto;background:#fffdf0;color:#111;border:1.5px solid #111;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + var(--safe-b));font:16px/1.5 Inter,'Noto Sans Kannada',sans-serif;animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(40%);opacity:0}}
+.sh-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sh-h b{font:800 22px/1.2 'Baloo Tamma 2','Noto Sans Kannada'}
+.sheet .x{width:44px;height:44px;border:1.5px solid #111;border-radius:50%;background:#fff}
+.fld{display:block;margin:12px 0}
+.fld>span{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.fld input,.fld textarea{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid #111;border-radius:10px;background:#fff;color:#111}
+.fld textarea{font-family:'Noto Sans Kannada',sans-serif;line-height:1.6}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1.5px solid #111;border-radius:999px;padding:8px 14px;background:#fff;color:#111;min-height:44px;font-weight:600}
+.seg button[aria-pressed=true]{background:#111;color:#fbf35a}
+.eph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.eph label{aspect-ratio:1;border:1.5px dashed #111;border-radius:10px;display:grid;place-items:center;overflow:hidden;cursor:pointer;font-size:13px;color:#555;background:#fff;text-align:center;padding:4px}
+.eph img{width:100%;height:100%;object-fit:cover}
+.sheet .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid #111;font-weight:700;background:#fff;color:#111}
+.btn.k{background:#111;color:#fbf35a}
+.small{font-size:13px;color:#555}
+.lnk{width:100%;font-size:14px;padding:10px;border:1.5px solid #111;border-radius:10px;background:#fff;color:#111;word-break:break-all}
+#toast{position:fixed;left:50%;top:calc(66px + var(--safe-t));transform:translateX(-50%);z-index:95;background:#111;color:#fbf35a;padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+.stage.st2{width:min(300px,80vw)}.stage.st2 .couple{top:62%;color:#4a3d8f;text-shadow:none}.foot.fd svg{width:100%;height:100%}
+</style>
+</head>
+<body>
+<canvas id="amb" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div id="home">
+  <div class="hd"><a class="logo" id="toMain" href="index.html" style="color:#111;text-decoration:none"><i>ಲಿ</i>ಲಿಪಿ</a><span style="flex:1"></span><a class="mk" id="toMain2" href="index.html#create">ಪೋಸ್ಟರ್ ಮಾಡು</a></div>
+  <div class="intro-h">
+    <h1>ವಿಶ್ ಪುಟಗಳು</h1>
+    <p class="en">Wish web pages for 15 occasions. Pick one, put their name, send the link.</p>
+    <div class="mch" id="hMch"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="foot-note">ಎಲ್ಲಾ ಸಾಲುಗಳು ಲಿಪಿಗಾಗಿ ಬರೆದ ಹೊಸ ಸಾಲುಗಳು. Sample names and lines; change them before sending.</p>
+</div>
+
+<div id="bar" hidden>
+  <a class="chip" id="back" href="#home">← ಎಲ್ಲಾ</a>
+  <span class="sp"></span>
+  <button class="chip round" id="snd" aria-label="ಧ್ವನಿ ಆನ್/ಆಫ್" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path id="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
+  <button class="chip" id="editB">✏️ ಬದಲಿಸು</button>
+  <button class="chip y" id="shareB">ಕಳ್ಸು</button>
+</div>
+
+<div id="tp" hidden></div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="ಫೋಟೋ ವೀಕ್ಷಣೆ">
+  <div class="pol" id="lbcard"></div>
+  <div class="ctrl">
+    <button class="ghost" id="lbprev">‹ ಹಿಂದೆ</button>
+    <label class="ghost" tabindex="0" id="lbup">📷 ಫೋಟೋ ಬದಲಿಸಿ<input type="file" accept="image/*" hidden id="lbfile"></label>
+    <button class="ghost" id="lbnext">ಮುಂದೆ ›</button>
+    <button class="gold-btn" id="lbclose">ಮುಚ್ಚು ✕</button>
+  </div>
+</div>
+
+<div class="ovl" id="ed" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="ವಿಶ್ ಬದಲಿಸಿ">
+    <div class="sh-h"><b>ನಿನ್ನ ವಿಶ್ ಪುಟ</b><button class="x" id="edx" aria-label="ಮುಚ್ಚು">✕</button></div>
+    <label class="fld"><span>ಯಾರಿಗೆ?</span><input id="eN" autocomplete="off"></label>
+    <label class="fld"><span>ಯಾರಿಂದ?</span><input id="eF" autocomplete="off"></label>
+    <label class="fld" id="eDw"><span>ಜೊತೆಯಾದ ದಿನ</span><input id="eD" type="date"></label>
+    <div class="fld"><span>ಶೈಲಿ (ಮೊದಲ ಸಾಲು)</span><div class="seg" id="eT"></div></div>
+    <label class="fld"><span>ಪತ್ರ (ಪ್ಯಾರಾಗಳ ನಡುವೆ ಒಂದು ಖಾಲಿ ಸಾಲು)</span><textarea id="eL" rows="9"></textarea></label>
+    <button class="btn" id="eLr">ಮೂಲ ಪತ್ರ ವಾಪಸ್</button>
+    <div class="fld"><span>ಫೋಟೋಗಳು</span><div class="eph" id="eP"></div><p class="small" id="ePn">ಫೋಟೋಗಳು ನಿನ್ನ ಫೋನ್‌ನಲ್ಲೇ ಇರ್ತವೆ, ಲಿಂಕ್ ಜೊತೆ ಇನ್ನೂ ಹೋಗಲ್ಲ.</p></div>
+    <div class="row"><button class="btn k" id="eOk">ನೋಡು</button><button class="btn" id="eSh">ಲಿಂಕ್ ಕಾಪಿ</button></div>
+  </div>
+</div>
+
+<div class="ovl" id="shv" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="ಲಿಂಕ್ ಕಳ್ಸು">
+    <div class="sh-h"><b>ಲಿಂಕ್ ರೆಡಿ!</b><button class="x" id="shx" aria-label="ಮುಚ್ಚು">✕</button></div>
+    <div class="mch" id="sMch"></div>
+    <textarea class="lnk" id="shL" rows="4" readonly></textarea>
+    <div class="row"><button class="btn k" id="shC">ಕಾಪಿ ಮಾಡು</button><a class="btn" id="shW" target="_blank" rel="noopener">WhatsApp</a></div>
+    <p class="small" style="margin-top:10px" id="shN">ಹೆಸರು, ಶೈಲಿ, ಪತ್ರ ಲಿಂಕ್‌ನಲ್ಲೇ ಇವೆ. ಫೋಟೋಗಳು ಇನ್ನೂ ಹೋಗಲ್ಲ. Whoever opens it needs this page shared with them.</p>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const APP=true;const BASE=location.origin+'/';const MAIN='/';
+const CALLN={machha:'ಮಚ್ಚಾ',bhai:'ಭಾಯ್',anna:'ಅಣ್ಣಾ',akka:'ಅಕ್ಕಾ',guru:'ಗುರು'};
+const cl=()=>{try{const c=JSON.parse(localStorage.getItem('lipi-call'));if(c==='name'){const d=JSON.parse(localStorage.getItem('lipi-draft'));if(d&&d.fr)return d.fr}return CALLN[c]||'ಮಚ್ಚಾ'}catch(e){return 'ಮಚ್ಚಾ'}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kd=n=>String(n).replace(/\d/g,d=>'೦೧೨೩೪೫೬೭೮೯'[d]);
+const R=Math.random;
+const first=s=>{s=String(s||'').trim();if(!s)return '';try{return [...new Intl.Segmenter('kn',{granularity:'grapheme'}).segment(s)][0].segment}catch(e){return [...s][0]}};
+const MCH=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#ffb15c"/><path d="M14 104 C16 82 32 74 50 74 C68 74 84 82 86 104Z" fill="#12706f"/><path d="M42 74 L50 86 L58 74Z" fill="#fff"/><circle cx="31" cy="48" r="4.5" fill="#a8673f"/><circle cx="69" cy="48" r="4.5" fill="#a8673f"/><ellipse cx="50" cy="47" rx="19" ry="22" fill="#a8673f"/><g fill="#1b1209"><circle cx="34" cy="27" r="8"/><circle cx="44" cy="22" r="9"/><circle cx="56" cy="22" r="9"/><circle cx="66" cy="27" r="8"/><circle cx="50" cy="28" r="9"/></g><rect x="35" y="33" width="12" height="7" rx="3" fill="#111"/><rect x="53" y="33" width="12" height="7" rx="3" fill="#111"/><path d="M47 36h6" stroke="#111" stroke-width="2"/><circle cx="43" cy="47" r="2.4" fill="#1b1b1b"/><circle cx="57" cy="47" r="2.4" fill="#1b1b1b"/><path d="M41 56 C45 53 55 53 59 56 C55 55 45 55 41 56Z" fill="#1b1209"/><path d="M42 58 Q50 68 58 58Z" fill="#7a1c12"/><path d="M44 58.5 Q50 61 56 58.5Z" fill="#fff"/></svg>`;
+const mch=(sel,txt)=>{$(sel).innerHTML=MCH+'<p>'+esc(txt)+'</p>'};
+
+/* ---------- drawings ---------- */
+const HEART='M50 88 C20 66 4 48 4 28 A22 22 0 0 1 50 16 A22 22 0 0 1 96 28 C96 48 80 66 50 88Z';
+const SV={
+kite:`<svg viewBox="0 0 120 120"><path d="M60 8 L92 44 L60 92 L28 44Z" fill="#ff6f61"/><path d="M60 8 L92 44 L60 44Z" fill="#ffcf3f"/><path d="M28 44 L60 44 L60 92Z" fill="#3fa7d6"/><path d="M60 8V92M28 44H92" stroke="#fff" stroke-width="2"/><path d="M60 92 q-10 8 0 14 q10 6 -2 12" stroke="#fff" stroke-width="2" fill="none"/><path d="M54 100l-7 4 7 2zM64 110l7 3-7 3z" fill="#ffcf3f"/></svg>`,
+flag:`<svg viewBox="0 0 120 120"><rect x="22" y="10" width="5" height="104" rx="2" fill="#e8e2d0"/><path d="M27 16 Q60 8 98 18 L98 40 Q60 30 27 38Z" fill="#ffd23f"/><path d="M27 38 Q60 30 98 40 L98 62 Q60 52 27 60Z" fill="#e0262f"/><circle cx="24.5" cy="9" r="5" fill="#ffd23f"/></svg>`,
+house:`<svg viewBox="0 0 120 120"><rect x="26" y="54" width="68" height="52" fill="#fff3dc"/><path d="M14 58 L60 18 L106 58" fill="none" stroke="#ff9f43" stroke-width="8" stroke-linejoin="round"/><rect x="50" y="72" width="20" height="34" fill="#c4572c"/><rect x="32" y="66" width="14" height="14" fill="#7fb2e5"/><rect x="74" y="66" width="14" height="14" fill="#7fb2e5"/><path d="M28 58h64" stroke="#3f9a3c" stroke-width="5" stroke-dasharray="6 4"/><rect x="18" y="104" width="84" height="6" rx="2" fill="#c8962e"/></svg>`,
+cradle:`<svg viewBox="0 0 120 120"><path d="M60 6v20M60 26 L24 56M60 26 L96 56" stroke="#e9b872" stroke-width="2.5" fill="none"/><path d="M18 56 Q60 112 102 56Z" fill="#ffc2d1"/><circle cx="50" cy="52" r="10" fill="#f6c9a0"/><path d="M42 58 Q62 72 84 56 L84 60 Q60 80 40 62Z" fill="#b7a3ff"/><path d="M18 56h84" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="20" r="4" fill="#ffd66b"/><circle cx="92" cy="16" r="3" fill="#ffd66b"/></svg>`,
+modak:`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="102" rx="44" ry="8" fill="#c8962e"/><path d="M60 14 C64 30 92 50 92 74 C92 92 78 98 60 98 C42 98 28 92 28 74 C28 50 56 30 60 14Z" fill="#fff3dc"/><path d="M60 16 C58 40 46 60 42 96M60 16 C62 40 74 60 78 96M60 16 V98" stroke="#e8c48a" stroke-width="3" fill="none"/><circle cx="60" cy="13" r="4" fill="#ff9f43"/></svg>`,
+palace:`<svg viewBox="0 0 120 120"><rect x="14" y="64" width="92" height="42" fill="#ffcf6b"/><path d="M42 64 Q60 18 78 64Z" fill="#ffb02e"/><path d="M60 26V12" stroke="#ffcf6b" stroke-width="3"/><circle cx="60" cy="11" r="3" fill="#ffcf6b"/><path d="M14 64 Q22 44 30 64ZM90 64 Q98 44 106 64Z" fill="#ffb02e"/><g fill="#5a1a3a"><path d="M28 106V86a6 6 0 0 1 12 0v20z"/><path d="M54 106V82a6 6 0 0 1 12 0v24z"/><path d="M80 106V86a6 6 0 0 1 12 0v20z"/></g><g fill="#fffbe0"><circle cx="18" cy="64" r="1.8"/><circle cx="25" cy="64" r="1.8"/><circle cx="32" cy="64" r="1.8"/><circle cx="39" cy="64" r="1.8"/><circle cx="46" cy="64" r="1.8"/><circle cx="53" cy="64" r="1.8"/><circle cx="60" cy="64" r="1.8"/><circle cx="67" cy="64" r="1.8"/><circle cx="74" cy="64" r="1.8"/><circle cx="81" cy="64" r="1.8"/><circle cx="88" cy="64" r="1.8"/><circle cx="95" cy="64" r="1.8"/><circle cx="102" cy="64" r="1.8"/><circle cx="46" cy="52" r="1.6"/><circle cx="50" cy="42" r="1.6"/><circle cx="55" cy="34" r="1.6"/><circle cx="60" cy="30" r="1.6"/><circle cx="65" cy="34" r="1.6"/><circle cx="70" cy="42" r="1.6"/><circle cx="74" cy="52" r="1.6"/></g></svg>`,
+mug:`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="106" rx="40" ry="5" fill="#0003"/><path d="M28 46h56v34a22 22 0 0 1-22 22h-12a22 22 0 0 1-22-22z" fill="#8fe0c0"/><path d="M84 54h8a12 12 0 0 1 0 24h-8" stroke="#8fe0c0" stroke-width="7" fill="none"/><path d="M44 38c-6-8 6-12 0-22M58 38c-6-8 6-12 0-22M72 38c-6-8 6-12 0-22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><path d="M56 66c-6-8-16 0-8 8l8 8 8-8c8-8-2-16-8-8z" fill="#ff9eb5"/></svg>`,
+briefcase:`<svg viewBox="0 0 120 120"><path d="M44 36v-8a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v8" stroke="#6e2810" stroke-width="6" fill="none"/><rect x="16" y="36" width="88" height="62" rx="8" fill="#c4572c"/><path d="M16 60h88" stroke="#6e2810" stroke-width="4"/><rect x="52" y="54" width="16" height="12" rx="2" fill="#ffcf3f"/></svg>`,
+cap:`<svg viewBox="0 0 120 120"><path d="M30 54v22c0 10 60 10 60 0V54L60 68Z" fill="#2c2c40"/><path d="M60 20 L112 44 L60 68 L8 44Z" fill="#1d1d2b" stroke="#fff4" stroke-width="2"/><path d="M60 44 L98 50 V82" stroke="#ffcf3f" stroke-width="3" fill="none"/><circle cx="98" cy="86" r="5" fill="#ffcf3f"/></svg>`,
+lotus:`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="98" rx="34" ry="6" fill="#3f9a3c"/><g fill="#ffc2d1"><path d="M60 88 C36 92 16 80 8 66 C28 64 48 72 60 88Z"/><path d="M60 88 C84 92 104 80 112 66 C92 64 72 72 60 88Z"/></g><g fill="#ff8fa8"><path d="M60 88 C40 84 24 66 22 48 C40 52 54 66 60 88Z"/><path d="M60 88 C80 84 96 66 98 48 C80 52 66 66 60 88Z"/><path d="M60 22 C74 40 74 70 60 88 C46 70 46 40 60 22Z"/></g></svg>`,
+
+cake:`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="102" rx="52" ry="8" fill="#f7f3ee"/><rect x="20" y="62" width="80" height="38" rx="6" fill="#c8b0ea"/><path d="M20 70h80" stroke="#dccdf5" stroke-width="4"/><rect x="30" y="38" width="60" height="28" rx="6" fill="#fbd3de"/><path d="M30 44q7.5 9 15 0t15 0 15 0 15 0" stroke="#f48fb1" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#ffd66b"><rect x="42" y="22" width="5" height="17" rx="2"/><rect x="57.5" y="18" width="5" height="21" rx="2" fill="#b7a3ff"/><rect x="73" y="22" width="5" height="17" rx="2" fill="#8fe0c0"/></g><g fill="#ffb830"><ellipse class="flame" cx="44.5" cy="15" rx="3.5" ry="6"/><ellipse class="flame" cx="60" cy="11" rx="3.5" ry="6"/><ellipse class="flame" cx="75.5" cy="15" rx="3.5" ry="6"/></g></svg>`,
+mantapa:`<svg viewBox="0 0 120 120"><rect x="12" y="104" width="96" height="10" rx="2" fill="#c8962e"/><rect x="20" y="40" width="10" height="64" fill="#f4c542"/><rect x="90" y="40" width="10" height="64" fill="#f4c542"/><path d="M16 44 Q60 2 104 44" fill="none" stroke="#f4c542" stroke-width="7"/><path d="M30 46 Q60 78 90 46" fill="none" stroke="#ff9f43" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 9"/><path d="M27 48v48M93 48v48" stroke="#ff9f43" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 8"/><ellipse cx="60" cy="16" rx="8" ry="7" fill="#e8bd55"/><circle cx="60" cy="7" r="4" fill="#7a4a10"/><path d="M52 11l-6-4M68 11l6-4" stroke="#3f9a3c" stroke-width="3"/></svg>`,
+diya:`<svg viewBox="0 0 120 120"><circle cx="60" cy="42" r="30" fill="#ffb02e" opacity=".18"/><path d="M16 66 Q60 112 104 66 Q60 78 16 66Z" fill="#c4572c"/><path d="M16 66 Q60 78 104 66 Q60 56 16 66Z" fill="#6e2810"/><path d="M26 76q34 20 68 0" stroke="#ffd166" stroke-width="3" fill="none" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M60 66v-8" stroke="#333" stroke-width="2"/><ellipse class="flame" cx="60" cy="44" rx="7" ry="15" fill="#ffb830"/><ellipse cx="60" cy="51" rx="3" ry="6" fill="#fffbe0"/></svg>`,
+bowl:`<svg viewBox="0 0 120 120"><path d="M44 46c-6-14 4-22 4-22s8 10 0 24M70 46c4-14 16-16 16-16s0 14-12 18" fill="#3f8f3a"/><circle cx="52" cy="30" r="3" fill="#f4f1dc"/><circle cx="56" cy="36" r="2.5" fill="#f4f1dc"/><ellipse cx="60" cy="56" rx="46" ry="12" fill="#7a4a22"/><circle cx="46" cy="54" r="3" fill="#c4d64a"/><circle cx="70" cy="57" r="3" fill="#b5651d"/><path d="M14 56 Q16 100 60 100 Q104 100 106 56 Q60 72 14 56Z" fill="#c9962f"/><path d="M24 74 Q60 90 96 74" stroke="#8a5d17" stroke-width="2" fill="none"/><ellipse cx="60" cy="56" rx="46" ry="12" fill="none" stroke="#e8bd55" stroke-width="4"/><ellipse cx="60" cy="104" rx="20" ry="4" fill="#8a5d17"/></svg>`,
+locket:`<svg viewBox="0 0 120 120"><path d="M60 2v22" stroke="#e8bd55" stroke-width="2" stroke-dasharray="3 2"/><circle cx="60" cy="28" r="5" fill="none" stroke="#e8bd55" stroke-width="3"/><circle cx="60" cy="72" r="40" fill="#d9a441"/><circle cx="60" cy="72" r="33" fill="none" stroke="#f6dd8f" stroke-width="2"/><path d="M60 92 s-18-11-18-23a9 9 0 0 1 18-5a9 9 0 0 1 18 5c0 12-18 23-18 23z" fill="#ff8fa8"/></svg>`,
+trophy:`<svg viewBox="0 0 120 120"><path d="M36 26H22a14 14 0 0 0 16 22M84 26h14a14 14 0 0 1-16 22" stroke="#ffc531" stroke-width="6" fill="none"/><path d="M36 16h48v26a24 24 0 0 1-48 0z" fill="#ffc531"/><path d="M44 18v22a16 16 0 0 0 8 14" stroke="#fff8" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M60 26l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff3b0"/><rect x="54" y="64" width="12" height="14" fill="#e0a800"/><rect x="40" y="78" width="40" height="9" rx="2" fill="#ffc531"/><rect x="34" y="87" width="52" height="16" rx="3" fill="#1d1d1d"/><rect x="46" y="92" width="28" height="6" rx="1" fill="#ffc531"/></svg>`
+};
+const DIYA=`<svg viewBox="0 0 120 120"><g class="fg"><circle cx="60" cy="42" r="34" fill="#ffb02e" opacity=".22"/><ellipse class="flame" cx="60" cy="44" rx="7" ry="15" fill="#ffb830"/><ellipse cx="60" cy="51" rx="3" ry="6" fill="#fffbe0"/></g><path d="M16 66 Q60 112 104 66 Q60 78 16 66Z" fill="#c4572c"/><path d="M16 66 Q60 78 104 66 Q60 56 16 66Z" fill="#6e2810"/><path d="M26 76q34 20 68 0" stroke="#ffd166" stroke-width="3" fill="none" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M60 66v-8" stroke="#333" stroke-width="2"/></svg>`;
+const MANTAPA=`<svg viewBox="0 0 300 270"><rect x="10" y="240" width="280" height="22" rx="4" fill="#a8741f"/><rect x="24" y="232" width="252" height="10" fill="#e8bd55"/>
+<g fill="#f4c542"><rect x="38" y="92" width="24" height="140"/><rect x="238" y="92" width="24" height="140"/></g><g fill="#c8962e"><rect x="32" y="92" width="36" height="10"/><rect x="32" y="150" width="36" height="8"/><rect x="32" y="222" width="36" height="10"/><rect x="232" y="92" width="36" height="10"/><rect x="232" y="150" width="36" height="8"/><rect x="232" y="222" width="36" height="10"/></g>
+<path d="M26 100 Q150 -14 274 100" fill="none" stroke="#f4c542" stroke-width="12"/><path d="M44 100 Q150 6 256 100" fill="none" stroke="#c8962e" stroke-width="4"/>
+<path d="M62 106 Q150 196 238 106" fill="none" stroke="#ff9f43" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 13"/><path d="M62 106 Q150 176 238 106" fill="none" stroke="#fff3dc" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 11"/>
+<path d="M66 110v110M234 110v110" stroke="#ff9f43" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 12"/>
+<g><path d="M150 4c-14 0-22 10-22 20h44c0-10-8-20-22-20z" fill="#3f9a3c"/><ellipse cx="150" cy="36" rx="20" ry="16" fill="#e8bd55"/><circle cx="150" cy="16" r="9" fill="#7a4a10"/><rect x="136" y="48" width="28" height="6" rx="2" fill="#c8962e"/></g>
+<g fill="#3f9a3c"><path d="M70 28 q-8 18 0 34 q8-18 0-34z"/><path d="M230 28 q-8 18 0 34 q8-18 0-34z"/><path d="M106 14 q-8 18 0 32 q8-16 0-32z"/><path d="M194 14 q-8 18 0 32 q8-16 0-32z"/></g></svg>`;
+const RANGOLI=(()=>{let s='<svg viewBox="-100 -100 200 200" fill="none" stroke-linecap="round">';for(let k=0;k<8;k++)s+=`<ellipse pathLength="1" cx="0" cy="-48" rx="14" ry="34" stroke="#ffb02e" stroke-width="2.2" transform="rotate(${k*45})"/><ellipse pathLength="1" cx="0" cy="-70" rx="7" ry="14" stroke="#ff6f61" stroke-width="2" transform="rotate(${k*45+22.5})"/>`;s+='<circle pathLength="1" r="18" stroke="#ffe9a8" stroke-width="3"/><circle pathLength="1" r="88" stroke="#ff6f61" stroke-width="1.6" stroke-dasharray="1"/><circle pathLength="1" r="94" stroke="#ffe9a8" stroke-width="1.2"/>';for(let k=0;k<24;k++){const a=k/24*Math.PI*2;s+=`<circle cx="${(Math.cos(a)*80).toFixed(1)}" cy="${(Math.sin(a)*80).toFixed(1)}" r="2.4" fill="#ffe9a8" stroke="none" opacity=".9"/>`}return s+'</svg>'})();
+const TORAN=(()=>{let s='<svg viewBox="0 0 320 46" aria-hidden="true"><path d="M0 6 Q160 14 320 6" stroke="#c8962e" stroke-width="3" fill="none"/>';for(let i=0;i<16;i++){const x=10+i*20;s+=`<path d="M${x-7} 8 Q${x} 46 ${x+7} 8Z" fill="${i%2?'#2f7d32':'#3f9a3c'}"/><path d="M${x} 10v24" stroke="#1d5a20" stroke-width="1"/>`;if(i<15)s+=`<circle cx="${x+10}" cy="12" r="5.5" fill="${i%3?'#ff9f43':'#f4c542'}"/>`}return s+'</svg>'})();
+const FOOT=`<svg viewBox="0 0 50 80"><path class="sole" d="M25 78c-9 0-13-8-12-18 1-8-4-16-4-26 0-12 7-20 17-20s15 9 14 20c-1 10-6 16-4 26 2 11-2 18-11 18z"/><g fill="#f4c542"><circle cx="13" cy="9" r="4"/><circle cx="21" cy="5" r="4"/><circle cx="29" cy="4" r="3.6"/><circle cx="36" cy="7" r="3.2"/><circle cx="41" cy="12" r="2.8"/></g><circle cx="25" cy="44" r="4" fill="#fff3dc" opacity=".8"/></svg>`;
+const KITE=`<svg viewBox="0 0 100 170"><path d="M50 4 L88 52 L50 112 L12 52Z" fill="currentColor"/><path d="M50 4 L88 52 L50 52Z" fill="#fff5"/><path d="M50 4V112M12 52H88" stroke="#0003" stroke-width="2"/><path d="M50 112 q-14 12 0 22 q14 10 0 22 q-10 8 0 12" stroke="#ffe9a8" stroke-width="2" fill="none"/><path d="M44 126l-8 4 8 3zM56 146l8 3-8 4z" fill="currentColor"/></svg>`;
+const LANTERN=`<svg viewBox="0 0 100 170"><path d="M50 0v26" stroke="#ffe9a8" stroke-width="1.5"/><circle class="glow" cx="50" cy="80" r="48" fill="currentColor" opacity=".2"/><path d="M50 24 L84 50 L84 100 L50 126 L16 100 L16 50Z" fill="currentColor"/><path d="M50 24 L50 126M16 50 L84 100M84 50 L16 100" stroke="#0003" stroke-width="2"/><path d="M50 40 L72 56 L72 94 L50 110 L28 94 L28 56Z" fill="#fff8" class="glow"/><path d="M34 75h32M50 60v30" stroke="#fff" stroke-width="2" opacity=".6"/><g stroke="currentColor" stroke-width="2.5"><path d="M30 112v40M40 120v46M50 126v42M60 120v46M70 112v40"/></g><circle cx="50" cy="24" r="4" fill="#ffe9a8"/></svg>`;
+const ING=[
+{k:'ಬೆಲ್ಲ',s:'ಸಿಹಿ',c:'#b5651d',w:'ಸಂತೋಷದ ಕ್ಷಣಗಳು ಸದಾ ಜಾಸ್ತಿ ಇರಲಿ.',i:'<rect x="9" y="15" width="30" height="22" rx="5" fill="#b5651d"/><rect x="13" y="18" width="11" height="6" rx="2" fill="#d98b3a"/>'},
+{k:'ಬೇವಿನ ಹೂವು',s:'ಕಹಿ',c:'#e9f0c8',w:'ಕಷ್ಟ ಬಂದ್ರೂ ಅದರಿಂದ ಪಾಠ ಕಲಿತು ಇನ್ನಷ್ಟು ಗಟ್ಟಿಯಾಗು.',i:'<path d="M24 44V12" stroke="#3f7a2f" stroke-width="2"/><g fill="#3f8f3a"><ellipse cx="17" cy="20" rx="7" ry="3" transform="rotate(-30 17 20)"/><ellipse cx="31" cy="26" rx="7" ry="3" transform="rotate(30 31 26)"/><ellipse cx="17" cy="32" rx="7" ry="3" transform="rotate(-30 17 32)"/></g><g fill="#f4f1dc"><circle cx="24" cy="9" r="3"/><circle cx="19" cy="12" r="2.4"/><circle cx="29" cy="12" r="2.4"/></g>'},
+{k:'ಹುಣಸೆ',s:'ಹುಳಿ',c:'#6b3e1f',w:'ಸಣ್ಣ ಕಿರಿಕಿರಿಗಳನ್ನೂ ತಾಳ್ಮೆಯಿಂದ ದಾಟು.',i:'<path d="M8 36 Q20 6 40 12" stroke="#6b3e1f" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M14 28l3 3M22 18l3 3M31 13l2 4" stroke="#3d2010" stroke-width="2"/>'},
+{k:'ಮಾವು',s:'ಒಗರು',c:'#c4d64a',w:'ಹೊಸ ಅನುಭವಗಳಿಗೆ ಬಾಗಿಲು ತೆರೆದಿಡು.',i:'<ellipse cx="22" cy="26" rx="14" ry="11" fill="#7fae2e" transform="rotate(-25 22 26)"/><path d="M28 24 L42 36 L26 38Z" fill="#f3d04a"/><path d="M14 16 q-2-6 4-8" stroke="#3f7a2f" stroke-width="2" fill="none"/>'},
+{k:'ಉಪ್ಪು',s:'ಉಪ್ಪು',c:'#f4f4f4',w:'ಬದುಕಿನ ರುಚಿ ಕಳೆಯದಿರಲಿ, ಉತ್ಸಾಹ ಸದಾ ಇರಲಿ.',i:'<path d="M8 28h32l-4 12H12z" fill="#9aa7b8"/><path d="M12 28 Q24 10 36 28Z" fill="#fff"/><circle cx="20" cy="22" r="1.5" fill="#d8dee8"/><circle cx="27" cy="19" r="1.5" fill="#d8dee8"/>'},
+{k:'ಕಾಳುಮೆಣಸು',s:'ಖಾರ',c:'#2a2018',w:'ಸವಾಲು ಬಂದಾಗ ಸ್ವಲ್ಪ ಖಾರ ತೋರಿಸು!',i:'<g fill="#2a2018"><circle cx="16" cy="28" r="5"/><circle cx="27" cy="22" r="5"/><circle cx="33" cy="32" r="5"/><circle cx="22" cy="36" r="4.5"/></g><g fill="#fff3" ><circle cx="15" cy="26" r="1.4"/><circle cx="26" cy="20" r="1.4"/><circle cx="32" cy="30" r="1.4"/></g>'}];
+
+const ING2=[
+{k:'ಎಳ್ಳು',s:'ಬಿಳಿ ಎಳ್ಳು',c:'#f4efe0',w:'ಸಣ್ಣ ಸಣ್ಣ ಖುಷಿಗಳು ಎಣಿಸಲಾರದಷ್ಟು ಸಿಗಲಿ.',i:'<g fill="#f4efe0" stroke="#bfb28a"><ellipse cx="16" cy="22" rx="3" ry="5" transform="rotate(-20 16 22)"/><ellipse cx="26" cy="16" rx="3" ry="5" transform="rotate(15 26 16)"/><ellipse cx="33" cy="29" rx="3" ry="5" transform="rotate(-40 33 29)"/><ellipse cx="21" cy="34" rx="3" ry="5" transform="rotate(30 21 34)"/></g>'},
+{k:'ಬೆಲ್ಲ',s:'ಸಿಹಿ',c:'#b5651d',w:'ಮಾತಲ್ಲಿ ಸದಾ ಸಿಹಿ ಇರಲಿ.',i:'<rect x="9" y="15" width="30" height="22" rx="5" fill="#b5651d"/><rect x="13" y="18" width="11" height="6" rx="2" fill="#d98b3a"/>'},
+{k:'ಕೊಬ್ಬರಿ',s:'ಒಣ ಕೊಬ್ಬರಿ',c:'#fff7e8',w:'ಹೊರಗೆ ಗಟ್ಟಿ, ಒಳಗೆ ಮೃದು. ಹಾಗೇ ಇರು.',i:'<path d="M6 32 Q24 6 42 32Z" fill="#7a4a22"/><path d="M11 32 Q24 13 37 32Z" fill="#fff7e8"/>'},
+{k:'ಕಡಲೆಕಾಯಿ',s:'ಶೇಂಗಾ',c:'#d9a066',w:'ಹಬ್ಬದ ಹರಟೆ ಮುಗಿಯದೇ ಇರಲಿ.',i:'<path d="M14 12c8-6 18 2 14 10-2 4 6 8 4 14-4 8-16 6-18-2-1-4-6-6-6-12 0-4 2-8 6-10z" fill="#d9a066"/><path d="M17 18l3 3M24 30l3 3" stroke="#a8673f" stroke-width="2"/>'},
+{k:'ಹುರಿಗಡಲೆ',s:'ಹುರಿದ ಕಡಲೆ',c:'#e8c070',w:'ಕಷ್ಟದ ಬಿಸಿಯಲ್ಲೂ ನೀನು ಇನ್ನಷ್ಟು ರುಚಿಯಾಗು.',i:'<g fill="#e8c070" stroke="#b5862f"><circle cx="16" cy="24" r="6"/><circle cx="29" cy="20" r="6"/><circle cx="26" cy="33" r="6"/></g>'},
+{k:'ಸಕ್ಕರೆ ಅಚ್ಚು',s:'ಬಣ್ಣದ ಅಚ್ಚು',c:'#ff9eb5',w:'ಬದುಕು ಬಣ್ಣಬಣ್ಣವಾಗಿರಲಿ.',i:'<path d="M24 8 L36 20 L30 40 H18 L12 20Z" fill="#fff" stroke="#ff9eb5" stroke-width="3"/><circle cx="24" cy="22" r="4" fill="#ff9eb5"/>'}];
+/* ---------- templates (all lines original to lipi; native review pending) ---------- */
+const TONES=[['poetry','ಕಾವ್ಯ'],['filmy','ಫಿಲ್ಮಿ'],['meme','ಮೀಮ್'],['slang','ಸ್ಲ್ಯಾಂಗ್']];
+const T={
+birthday:{kn:'ಹುಟ್ಟುಹಬ್ಬ',en:'Birthday',tags:['ಲಕೋಟೆ','3D ಕೇಕ್','ಉಡುಗೊರೆ ಬಾಕ್ಸ್'],
+ th:{bg:'#0b1020',bg2:'#1b2347',tx:'#f6ecd6',acc:'#d4b06a',acc2:'#f2b6c4',hf:'Noto Sans Kannada'},amb:'stars',fin:'rect',cols:['#d4b06a','#f2b6c4','#f6ecd6','#e0607e','#7fb2e5','#ffd166'],icon:'cake',
+ n:'ಶಿವು',f:'ನಿನ್ನ ಗೆಳೆಯ',
+ intro:{k:'envelope',h:'ಇಂದು ನಿನ್ನ ದಿನ {n}!',p:'ಒಂದು ಸಣ್ಣ ಸರ್ಪ್ರೈಸ್ ನಿನಗಾಗಿ...',b:'ತೆರೆಯಲು ಇಲ್ಲಿ ಒತ್ತು ❤️'},
+ tones:{poetry:['ಹುಟ್ಟುಹಬ್ಬದ ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು {n}!','ನಿನ್ನ ನಗು ಹೀಗೆಯೇ ಇರಲಿ, ನಿನ್ನ ಕನಸುಗಳೆಲ್ಲ ನನಸಾಗಲಿ.'],
+  filmy:['{n}, ಇವತ್ತು ನಿನ್ನದೇ ಹವಾ!','ಹೀರೋ ಎಂಟ್ರಿ ಥರ ಈ ವರ್ಷನೂ ಮಾಸ್ ಆಗಿರಲಿ. ಹ್ಯಾಪಿ ಬರ್ತ್‌ಡೇ!'],
+  meme:['ಇನ್ನೊಂದು ವರ್ಷ ಏಜ್ ಆಯ್ತು {n}, ಬುದ್ಧಿ ಮಾತ್ರ ಅಪ್‌ಡೇಟ್ ಆಗ್ಲಿಲ್ಲ 😄','ಕೇಕ್ ಕಟ್ ಮಾಡು, ಪಾರ್ಟಿ ಕೊಡು, ಉಳಿದಿದ್ದು ಆಮೇಲೆ ನೋಡ್ಕೊಳ್ಳೋಣ.'],
+  slang:['ಹ್ಯಾಪಿ ಬರ್ತ್‌ಡೇ {n}, ಸಕ್ಕತ್ತಾಗಿರು ಗುರು!','ಈ ವರ್ಷ ಎಲ್ಲಾ ಬೊಂಬಾಟ್ ಆಗಿರ್ಲಿ, ಟೆನ್ಶನ್ ತಗೋಬೇಡ ಮಚ್ಚಾ.']},
+ hero:'cake',lH:'ನಿನಗಾಗಿ ಒಂದಿಷ್ಟು ಮಾತು...',
+ L:['ಪ್ರೀತಿಯ {n},','ನಾವಿಬ್ಬರೂ ಮೊದಲ ಬಾರಿ ಮಾತಾಡಿದ ದಿನ ಇನ್ನೂ ನೆನಪಿದೆ. ಆಗ ಯಾರಿಗೆ ಗೊತ್ತಿತ್ತು, ಈ ಪರಿಚಯ ಇಷ್ಟು ಗಟ್ಟಿ ಸ್ನೇಹ ಆಗುತ್ತೆ ಅಂತ!','ರಾತ್ರಿ ಇಡೀ ಹರಟಿದ್ದು, ಸಣ್ಣ ಸಣ್ಣ ವಿಷಯಕ್ಕೆ ಹೊಟ್ಟೆ ಹಿಡ್ಕೊಂಡು ನಕ್ಕಿದ್ದು, ಚಹಾ ಕಟ್ಟೆಯಲ್ಲಿ ಕಳೆದ ಅಸಂಖ್ಯ ಸಂಜೆಗಳು — ಎಲ್ಲವೂ ನನ್ನ ಅಚ್ಚುಮೆಚ್ಚಿನ ನೆನಪುಗಳು.','ನೀನು “ಒಂದೇ ನಿಮಿಷ, ಬಂದೆ” ಅಂದ್ರೆ ಅದು ಒಂದು ಗಂಟೆ ಅಂತ ಈಗ ಎಲ್ಲರಿಗೂ ಗೊತ್ತು 😄 ಆದ್ರೂ ನಿನಗಾಗಿ ಕಾಯೋದರಲ್ಲೂ ಒಂದು ಖುಷಿ ಇದೆ ಕಣೋ.','ಕಷ್ಟದ ದಿನಗಳಲ್ಲಿ ಏನೂ ಕೇಳದೆ ಪಕ್ಕದಲ್ಲಿ ನಿಂತೆ. ಅದಕ್ಕೆ ಒಂದು ದೊಡ್ಡ ಧನ್ಯವಾದ. ನಿನ್ನಂಥ ಗೆಳೆಯ ಸಿಕ್ಕಿದ್ದು ನನ್ನ ಅದೃಷ್ಟ.','ಮುಂದಿನ ದಿನಗಳಲ್ಲಿ ನೀನು ಬಯಸಿದ್ದೆಲ್ಲ ಸಿಗಲಿ, ಆರೋಗ್ಯ, ನೆಮ್ಮದಿ, ಯಶಸ್ಸು ಸದಾ ನಿನ್ನ ಜೊತೆಗಿರಲಿ. ನಾನು ಯಾವಾಗಲೂ ನಿನ್ನ ಜೊತೆ ಇರ್ತೀನಿ.'],
+ sig:'{f} ❤',gH:'ನಮ್ಮ ನೆನಪುಗಳ ಪುಟಗಳು',caps:['ಮೊದಲ ಭೇಟಿ','ಕ್ಲಾಸ್ ಬಂಕ್ ದಿನಗಳು','ಟ್ರಿಪ್ ಗಲಾಟೆ','ಚಹಾ ಕಟ್ಟೆ ಹರಟೆ','ಸೆಲ್ಫಿ ಸ್ಪೆಷಲ್','ನಿನ್ನ ಆ ನಗು 😊'],
+ sH:'ಇನ್ನೊಂದು ಸರ್ಪ್ರೈಸ್ ಇದೆಯಪ್ಪಾ!',sk:'gifts',
+ S:[{n:'ಒಂದು ನೆನಪು',g:'#c7aef0',r:'#e8465f',t:'ಮಳೆಯಲ್ಲಿ ನೆನೆದು ಚಹಾ ಕುಡಿದ ಆ ಸಂಜೆ ನೆನಪಿದೆಯಾ? ಅದೇ ನಮ್ಮ ಸ್ನೇಹದ ಅತ್ಯಂತ ಸುಂದರ ಕ್ಷಣ.'},{n:'ಒಂದು ಹಾರೈಕೆ',g:'#f6a9c1',r:'#ffd166',t:'ನಿನ್ನ ಪ್ರತಿ ಕನಸೂ ನನಸಾಗಲಿ. ಬದುಕು ನಿನಗೆ ಸದಾ ಖುಷಿಯನ್ನೇ ಕೊಡಲಿ!'},{n:'ಒಂದು ಸರ್ಪ್ರೈಸ್',g:'#9fdcc3',r:'#ffffff',t:'ಇವತ್ತಿನ ಪಾರ್ಟಿ ಟ್ರೀಟ್ ನನ್ನ ಕಡೆಯಿಂದ! ಯಾವಾಗ ಬರ್ತೀಯಾ ಹೇಳು 😄'}],
+ fH:'ಜೀವನದಲ್ಲಿ ಎಷ್ಟೇ ಬದಲಾವಣೆ ಬಂದರೂ, ನಮ್ಮ ಸ್ನೇಹ ಮಾತ್ರ ಹೀಗೆಯೇ ಇರಲಿ!',fB:'ಮತ್ತೊಮ್ಮೆ ಹುಟ್ಟುಹಬ್ಬದ ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು {n} ❤️'},
+
+wedding:{kn:'ಮದುವೆ',en:'Wedding',tags:['ದೇವಸ್ಥಾನದ ಬಾಗಿಲು','ಅಕ್ಷತೆ','ಸಪ್ತಪದಿ'],
+ th:{bg:'#4a0a14',bg2:'#7a1424',tx:'#fff3dc',acc:'#f4c542',acc2:'#ffab5e',hf:'Noto Serif Kannada'},amb:'petals',fin:'petal',cols:['#ff9f43','#f4c542','#fff3dc','#e0344a','#ffd18a'],icon:'mantapa',
+ n:'ಅನು ಮತ್ತು ರವಿ',f:'ಪ್ರೀತಿಯ ಸ್ನೇಹಿತೆ',
+ intro:{k:'doors',h:'ಶುಭ ವಿವಾಹ',p:'ಬಾಗಿಲು ತೆರೆಯಿರಿ, ಮಂಟಪ ಕಾಯ್ತಿದೆ...',b:'ಬಾಗಿಲು ತೆರೆ'},
+ tones:{poetry:['{n}, ನಿಮ್ಮ ಬಾಳು ಹಾಲು-ಜೇನಿನಂತಿರಲಿ','ಏಳು ಹೆಜ್ಜೆಯ ಈ ಪಯಣ ಏಳೇಳು ಜನ್ಮಕ್ಕೂ ಸಿಹಿಯಾಗಿರಲಿ.'],
+  filmy:['{n}, ಇದು ಲೈಫ್‌ನ ಬ್ಲಾಕ್‌ಬಸ್ಟರ್ ಜೋಡಿ!','ಇಂಟರ್ವಲ್ ಇಲ್ದೆ ನೂರು ವರ್ಷ ಹೌಸ್‌ಫುಲ್ ಆಗಿ ಓಡಲಿ.'],
+  meme:['ಕೊನೆಗೂ ಸೆಟಲ್ ಆದ್ರು {n} 😄','ಮನೆಯವರ “ಯಾವಾಗ ಮದುವೆ?” ಪ್ರಶ್ನೆಗೆ ಇವತ್ತು ಫುಲ್ ಸ್ಟಾಪ್!'],
+  slang:['ಶುಭ ವಿವಾಹ {n}, ಜೋಡಿ ಸಕ್ಕತ್ತಾಗಿದೆ ಗುರು!','ಊಟ ಬೊಂಬಾಟ್, ಜೋಡಿ ಇನ್ನೂ ಬೊಂಬಾಟ್. ಸದಾ ಖುಷಿಯಾಗಿರಿ.']},
+ hero:'akshate',lH:'ನಿಮ್ಮಿಬ್ಬರಿಗೂ ಒಂದಿಷ್ಟು ಹಾರೈಕೆ...',
+ L:['ಪ್ರೀತಿಯ {n},','ಇವತ್ತು ಎರಡು ಮನಸ್ಸು, ಎರಡು ಮನೆ, ಎರಡು ಕುಟುಂಬ ಒಂದಾಗುವ ದಿನ. ಈ ಕ್ಷಣ ನೋಡೋಕೆ ನಾವೆಲ್ಲ ಎಷ್ಟು ಕಾಯ್ತಿದ್ವಿ ಗೊತ್ತಾ!','ಜಗಳ ಆದ್ರೆ ಮಲಗೋ ಮುಂಚೆ ಮುಗಿಸಿಬಿಡಿ, ಖುಷಿ ಆದ್ರೆ ಎಲ್ಲರ ಜೊತೆ ಹಂಚಿಕೊಳ್ಳಿ. ಒಬ್ಬರ ಕನಸಿಗೆ ಇನ್ನೊಬ್ಬರು ರೆಕ್ಕೆ ಆಗಿ.','ಮನೆ ತುಂಬಾ ನಗು, ಮನಸ್ಸು ತುಂಬಾ ನೆಮ್ಮದಿ, ಬಾಳು ತುಂಬಾ ಪ್ರೀತಿ ಇರಲಿ.'],
+ sig:'ಹಾರೈಕೆಗಳೊಂದಿಗೆ, {f}',gH:'ನಿಮ್ಮ ಜೋಡಿಯ ನೆನಪುಗಳು',caps:['ಮೊದಲ ಭೇಟಿ','ನಿಶ್ಚಿತಾರ್ಥ','ಅರಿಶಿನ ಶಾಸ್ತ್ರ','ಮೆಹಂದಿ ರಂಗು','ಧಾರೆ ಮುಹೂರ್ತ','ಜೋಡಿ ಸೆಲ್ಫಿ'],
+ sH:'ಸಪ್ತಪದಿ: ಏಳು ಹೆಜ್ಜೆ, ಏಳು ಹಾರೈಕೆ',sk:'steps',
+ S:['ಮನೆಯ ಅಡುಗೆಮನೆ ಸದಾ ತುಂಬಿರಲಿ, ಊಟದ ಮೇಜಲ್ಲಿ ನಗು ಇರಲಿ.','ಇಬ್ಬರಿಗೂ ಆರೋಗ್ಯ, ಶಕ್ತಿ ಸದಾ ಜೊತೆಗಿರಲಿ.','ದುಡಿಮೆಗೆ ತಕ್ಕ ಫಲ ಸಿಗಲಿ, ಮನೆಗೆ ಲಕ್ಷ್ಮಿ ಬರಲಿ.','ಸಣ್ಣ ಸಣ್ಣ ಖುಷಿಗಳನ್ನೂ ಒಟ್ಟಿಗೆ ಆಚರಿಸಿ.','ಎರಡೂ ಮನೆಗಳ ಪ್ರೀತಿ ನಿಮ್ಮ ಬೆನ್ನಿಗಿರಲಿ.','ಬಿಸಿಲು-ಮಳೆ ಏನೇ ಬಂದರೂ ಕೈ ಬಿಡದಿರಿ.','ಸಂಗಾತಿಗಳಾಗುವ ಮುನ್ನ, ಎಂದೆಂದೂ ಗೆಳೆಯರಾಗಿರಿ.'],
+ fH:'ನೂರು ವರ್ಷ ಸುಖವಾಗಿ ಬಾಳಿ!',fB:'ಶುಭ ವಿವಾಹ {n} ❤️'},
+
+deepavali:{kn:'ದೀಪಾವಳಿ',en:'Deepavali',tags:['ಮೊದಲ ದೀಪ','ಹಣತೆ ಸಾಲು','ಆಕಾಶಬುಟ್ಟಿ','ಪಟಾಕಿ'],
+ th:{bg:'#1a0a26',bg2:'#3a1650',tx:'#ffeccc',acc:'#ffb02e',acc2:'#ff7a63',hf:'Noto Sans Kannada'},amb:'embers',fin:'spark',cols:['#ffb02e','#ff6f61','#ffe9a8','#ff4fa3','#7fe0ff','#b6ff6b'],icon:'diya',
+ n:'ಕಾವ್ಯ',f:'ನಿನ್ನ ಅಕ್ಕ',
+ intro:{k:'diya',h:'ಕತ್ತಲೆ ಕಳೆಯೋಣ ಬಾ {n}',p:'ಮೊದಲ ದೀಪ ನೀನೇ ಹಚ್ಚು...',b:'ದೀಪ ಹಚ್ಚು'},
+ tones:{poetry:['ದೀಪಾವಳಿಯ ಶುಭಾಶಯಗಳು {n}','ಹಣತೆಯ ಬೆಳಕು ಮನೆ ತುಂಬಲಿ, ಮನದ ಕತ್ತಲೆ ದೂರಾಗಲಿ.'],
+  filmy:['{n}, ಈ ದೀಪಾವಳಿ ನಿನ್ ಲೈಫ್‌ಗೆ ಮಾಸ್ ಎಂಟ್ರಿ!','ಪಟಾಕಿಗಿಂತ ಜೋರಾಗಿ ನಿನ್ನ ಸಕ್ಸಸ್ ಸೌಂಡ್ ಮಾಡಲಿ.'],
+  meme:['ಪಟಾಕಿ ಹೊಡೆಯೋಕೆ ಧೈರ್ಯ ಇಲ್ಲ, ವಿಶ್ ಮಾಡೋಕೆ ಮಾತ್ರ ಇದೆ 😄','ಹ್ಯಾಪಿ ದೀಪಾವಳಿ {n}! ಸಿಹಿ ತಿಂಡಿಯಲ್ಲಿ ನನ್ನ ಪಾಲು ಮರೀಬೇಡ.'],
+  slang:['ಹ್ಯಾಪಿ ದೀಪಾವಳಿ {n}, ಫುಲ್ ಲೈಟಿಂಗ್ ಗುರು!','ಮನೆನೂ ಮೂಡ್‌ನೂ ಎರಡೂ ಝಗಮಗ ಆಗಿರ್ಲಿ.']},
+ hero:'diyas',lH:'ಬೆಳಕಿನ ಹಬ್ಬಕ್ಕೆ ಒಂದಿಷ್ಟು ಮಾತು...',
+ L:['ಪ್ರೀತಿಯ {n},','ಮನೆ ಮುಂದೆ ರಂಗೋಲಿ, ಬಾಗಿಲಿಗೆ ತೋರಣ, ಅಡುಗೆಮನೆಯಿಂದ ಹೋಳಿಗೆ ಘಮ — ದೀಪಾವಳಿ ಅಂದ್ರೆ ನನಗೆ ನೆನಪಾಗೋದು ನಾವೆಲ್ಲ ಒಟ್ಟಿಗೆ ಮಾಡ್ತಿದ್ದ ಸಂಭ್ರಮ.','ಈ ವರ್ಷ ನಿನ್ನ ಬದುಕಲ್ಲಿ ಹೊಸ ಬೆಳಕು ಬರಲಿ. ಹಳೆ ಚಿಂತೆಗಳೆಲ್ಲ ಪಟಾಕಿ ಹೊಗೆ ಥರ ಹಾರಿ ಹೋಗಲಿ.','ಮನೆ ತುಂಬಾ ಸಿಹಿ, ಮನಸ್ಸು ತುಂಬಾ ಬೆಳಕು. ಹಬ್ಬದ ಶುಭಾಶಯಗಳು!'],
+ sig:'— {f}',gH:'ಹಬ್ಬದ ನೆನಪುಗಳು',caps:['ರಂಗೋಲಿ','ಹಣತೆ ಸಾಲು','ಹಬ್ಬದ ಊಟ','ಹೊಸ ಬಟ್ಟೆ','ಪಟಾಕಿ ರಾತ್ರಿ','ಕುಟುಂಬ ಫೋಟೋ'],
+ sH:'ಒಂದೊಂದು ಆಕಾಶಬುಟ್ಟಿಯಲ್ಲಿ ಒಂದೊಂದು ಹಾರೈಕೆ',sk:'lanterns',
+ S:[{n:'ಬೆಳಕು',c:'#ff7a63',t:'ನೀನು ಹೋದ ಕಡೆಯೆಲ್ಲ ಬೆಳಕು ಹರಡು.'},{n:'ಸಿಹಿ',c:'#ffb02e',t:'ಬದುಕು ಹೋಳಿಗೆ ಥರ ಸಿಹಿಯಾಗಿರಲಿ, ತುಪ್ಪ ಜಾಸ್ತಿನೇ ಇರಲಿ!'},{n:'ಸಂಪತ್ತು',c:'#ff4fa3',t:'ಲಕ್ಷ್ಮಿ ನಿನ್ನ ಮನೆ ದಾರಿ ಮರೆಯದಿರಲಿ.'}],
+ fH:'ಕತ್ತಲೆಯಿಂದ ಬೆಳಕಿನೆಡೆಗೆ, ಸದಾ ಹೀಗೆಯೇ ಹೊಳೆಯುತ್ತಿರು!',fB:'ದೀಪಾವಳಿಯ ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು {n} ✨'},
+
+ugadi:{kn:'ಯುಗಾದಿ',en:'Ugadi',tags:['ಸುರುಳಿ ಪತ್ರ','ಬೇವು-ಬೆಲ್ಲ','ಮಾವಿನ ಎಲೆ'],
+ th:{bg:'#0f3a1f',bg2:'#1f5c2e',tx:'#fff6d8',acc:'#f7c843',acc2:'#b8e986',hf:'Noto Serif Kannada'},amb:'leaves',fin:'leaf',cols:['#3f9a3c','#7fbf3f','#f7c843','#2f7d32','#fff6d8'],icon:'bowl',
+ n:'ಗೀತಾ',f:'ನಿನ್ನ ಗೆಳತಿ',
+ intro:{k:'scroll',h:'ಹೊಸ ವರ್ಷದ ಪತ್ರ ಬಂದಿದೆ',p:'ಸುರುಳಿ ಬಿಚ್ಚಿ ಓದು...',b:'ಬಿಚ್ಚು',sc:'{n}ಗೆ,<br>ಹೊಸ ವರ್ಷ ಎಲ್ಲಾ ಶುಭವಾಗಲಿ.<br>ಯುಗಾದಿ ಹಾರೈಕೆಗಳು!'},
+ tones:{poetry:['ಯುಗಾದಿಯ ಶುಭಾಶಯಗಳು {n}','ಬೇವಿನ ಕಹಿ, ಬೆಲ್ಲದ ಸಿಹಿ — ಎರಡನ್ನೂ ನಗುನಗುತ್ತಾ ಸ್ವೀಕರಿಸುವ ವರ್ಷ ಇದಾಗಲಿ.'],
+  filmy:['{n}, ಹೊಸ ವರ್ಷ ಹೊಸ ಚಾಪ್ಟರ್!','ಈ ವರ್ಷದ ಸ್ಟೋರಿಯಲ್ಲಿ ನೀನೇ ಹೀರೋ, ಕ್ಲೈಮ್ಯಾಕ್ಸ್ ಸೂಪರ್ ಹಿಟ್.'],
+  meme:['ಬೆಲ್ಲ ಎಲ್ಲಾ ನಿಂಗೆ, ಬೇವು ಮಾತ್ರ ನಂಗ್ ಬೇಡ 😄','ಹ್ಯಾಪಿ ಯುಗಾದಿ {n}! ಒಬ್ಬಟ್ಟಿನ ಪಾರ್ಸೆಲ್ ಕಾಯ್ತಿದೀನಿ.'],
+  slang:['ಹ್ಯಾಪಿ ಯುಗಾದಿ {n}, ಹೊಸ ವರ್ಷ ಫುಲ್ ಜೋಶ್!','ಬೇವು ಬೆಲ್ಲ ಎರಡೂ ಬರ್ಲಿ, ನೀನು ಮಾತ್ರ ಸಕ್ಕತ್ ಸ್ಟ್ರಾಂಗ್ ಆಗಿರು ಗುರು.']},
+ hero:'bowl',lH:'ಹೊಸ ವರ್ಷಕ್ಕೆ ಒಂದಿಷ್ಟು ಮಾತು...',
+ L:['ಪ್ರೀತಿಯ {n},','ಮಾವಿನ ತೋರಣ, ಎಣ್ಣೆ ಸ್ನಾನ, ಒಬ್ಬಟ್ಟಿನ ಘಮ, ಸಂಜೆ ಪಂಚಾಂಗ ಶ್ರವಣ — ಯುಗಾದಿ ಬಂದ್ರೆ ಮನೆಗೇ ಹೊಸ ಕಳೆ ಬರುತ್ತೆ.','ಕಳೆದ ವರ್ಷ ಏನೇ ಆಗಿರಲಿ, ಈ ವರ್ಷ ನಿನಗೆ ಹೊಸ ಚಿಗುರು ತರಲಿ. ಮರ ಎಲೆ ಉದುರಿಸಿ ಮತ್ತೆ ಚಿಗುರೋ ಹಾಗೆ, ನೀನೂ ಹೊಸದಾಗಿ ಶುರು ಮಾಡು.','ಆರೋಗ್ಯ, ನೆಮ್ಮದಿ, ಯಶಸ್ಸು — ಮೂರೂ ನಿನ್ನ ಜೊತೆಗಿರಲಿ.'],
+ sig:'— {f}',gH:'ಹಬ್ಬದ ನೆನಪುಗಳು',caps:['ಮಾವಿನ ತೋರಣ','ಹಬ್ಬದ ಅಲಂಕಾರ','ಒಬ್ಬಟ್ಟು','ದೇವಸ್ಥಾನ','ಕುಟುಂಬ','ಹೊಸ ಬಟ್ಟೆ'],
+ sH:'ಹೊಸ ವರ್ಷಕ್ಕೆ ಮೂರು ಉಡುಗೊರೆ',sk:'gifts',
+ S:[{n:'ಹೊಸ ಚಿಗುರು',g:'#7fbf3f',r:'#f7c843',t:'ಈ ವರ್ಷ ನೀನು ಶುರು ಮಾಡೋ ಪ್ರತಿ ಕೆಲಸ ಚಿಗುರಿ ಮರವಾಗಲಿ.'},{n:'ಒಬ್ಬಟ್ಟು',g:'#f7c843',r:'#c4572c',t:'ಹಬ್ಬದ ಒಬ್ಬಟ್ಟು ನನ್ ಕಡೆಯಿಂದ, ತುಪ್ಪ ನಿನ್ ಕಡೆಯಿಂದ 😄'},{n:'ಒಂದು ಆಸೆ',g:'#f29d6b',r:'#fff6d8',t:'ಮುಂದಿನ ಯುಗಾದಿಗೆ ಎಲ್ಲರೂ ಒಟ್ಟಿಗೆ ಸೇರೋಣ.'}],
+ fH:'ಹೊಸ ವರ್ಷ, ಹೊಸ ಹರುಷ, ಹೊಸ ಕನಸು!',fB:'ಯುಗಾದಿ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು {n} 🌿'},
+
+anniv:{kn:'ವಾರ್ಷಿಕೋತ್ಸವ',en:'Anniversary',tags:['ಲಾಕೆಟ್','ಹೃದಯ ತುಂಬಿಸು','ದಿನಗಳ ಎಣಿಕೆ','ಕಾರಣಗಳು'],
+ th:{bg:'#33091c',bg2:'#5e1633',tx:'#ffeef0',acc:'#e9b872',acc2:'#ff8fa8',hf:'Noto Serif Kannada'},amb:'hearts',fin:'heart',cols:['#ff8fa8','#e9b872','#ffeef0','#ff4f7b','#ffc2d1'],icon:'locket',
+ n:'ಪ್ರಿಯಾ',f:'ನಿನ್ನವನು',d:'2019-02-14',
+ intro:{k:'locket',h:'ನಮ್ಮಿಬ್ಬರ ದಿನ',p:'ಈ ಲಾಕೆಟ್ ತೆರೆದು ನೋಡು...',b:'ತೆರೆ'},
+ tones:{poetry:['ವಾರ್ಷಿಕೋತ್ಸವದ ಶುಭಾಶಯಗಳು {n}','ನಿನ್ನ ಜೊತೆ ಕಳೆದ ಪ್ರತಿ ದಿನ ಒಂದು ಕವಿತೆ, ಪ್ರತಿ ವರ್ಷ ಒಂದು ಹಾಡು.'],
+  filmy:['ನನ್ ಕಥೆಯ ಹೈಲೈಟ್ ನೀನೇ {n}','ಎಷ್ಟು ವರ್ಷ ಆದ್ರೂ ನಮ್ ಜೋಡಿ ಫಸ್ಟ್ ಡೇ ಫಸ್ಟ್ ಶೋ ಥರ ಫ್ರೆಶ್.'],
+  meme:['ನನ್ನನ್ನ ಇಷ್ಟು ವರ್ಷ ಸಹಿಸ್ಕೊಂಡಿದ್ದಕ್ಕೆ ಥ್ಯಾಂಕ್ಸ್ {n} 😄','ಇನ್ನೂ ನೂರು ವರ್ಷ ಸಹಿಸ್ಕೊಳ್ಳೋಕೆ ರೆಡಿ ಆಗು. ಹ್ಯಾಪಿ ಆನಿವರ್ಸರಿ!'],
+  slang:['ಹ್ಯಾಪಿ ಆನಿವರ್ಸರಿ {n}, ನಮ್ ಜೋಡಿ ಸೂಪರ್ ಗುರು!','ಲವ್ ಲೆವೆಲ್ ಇನ್ನೂ ಫುಲ್ ಚಾರ್ಜ್ ಅಲ್ಲಿದೆ.']},
+ hero:'heart',lH:'ನಿನಗಾಗಿ ಒಂದಿಷ್ಟು ಮಾತು...',
+ L:['ಪ್ರೀತಿಯ {n},','ಮೊದಲ ದಿನ ನಿನ್ನ ಜೊತೆ ಮಾತಾಡುವಾಗ ಕೈ ನಡುಗ್ತಿತ್ತು. ಈಗ ನಿನ್ನ ಕೈ ಹಿಡ್ಕೊಂಡ್ರೆ ಜಗತ್ತೇ ಗಟ್ಟಿ ಅನ್ಸುತ್ತೆ.','ಬೆಳಿಗ್ಗೆ ಕಾಫಿ, ರಾತ್ರಿ ಹರಟೆ, ಸಣ್ಣ ಜಗಳ, ದೊಡ್ಡ ಸಮಾಧಾನ — ನಮ್ಮ ದಿನಗಳು ಸಾಮಾನ್ಯ ಅನ್ಸಿದ್ರೂ ನನಗೆ ಅವೇ ಅಸಾಮಾನ್ಯ.','ಇನ್ನೂ ಎಷ್ಟೋ ವರ್ಷ, ಎಷ್ಟೋ ಊರು, ಎಷ್ಟೋ ನೆನಪು ಒಟ್ಟಿಗೆ ಕಾಯ್ತಿವೆ. ಎಲ್ಲಕ್ಕೂ ನಾನು ರೆಡಿ — ನೀನು ಜೊತೆ ಇದ್ರೆ.'],
+ sig:'ಯಾವಾಗಲೂ, {f}',gH:'ನಮ್ಮ ಪುಟಗಳು',caps:['ಮೊದಲ ಫೋಟೋ','ಮೊದಲ ಟ್ರಿಪ್','ಮದುವೆ ದಿನ','ನಮ್ಮ ಮನೆ','ಮಳೆಗಾಲದ ವಾಕ್','ಇವತ್ತು'],
+ sH:'ನಿನ್ನನ್ನು ಪ್ರೀತಿಸೋಕೆ ಕಾರಣಗಳು',sk:'reasons',
+ S:['ನಿನ್ನ ನಗು — ಕೆಟ್ಟ ದಿನವನ್ನೂ ಒಳ್ಳೆ ದಿನ ಮಾಡುತ್ತೆ.','ನಾನು ಹೇಳದೇ ಇದ್ರೂ ನನ್ನ ಮನಸ್ಸು ಓದ್ತೀಯ.','ಜಗಳ ಆದ್ಮೇಲೆ ಮೊದಲು ಮಾತಾಡೋದು ನೀನೇ.','ನನ್ನ ಹುಚ್ಚು ಕನಸುಗಳಿಗೂ “ಮಾಡು” ಅಂತೀಯ.','ನಾವಿಬ್ರೂ ಸೇರಿ ಸುಟ್ಟ ದೋಸೆ ಕೂಡ ರುಚಿಯಾಗಿರುತ್ತೆ 😄','ಯಾಕಂದ್ರೆ ನೀನು ನೀನೇ.'],
+ fH:'ನೂರು ವರ್ಷ ಹೀಗೆಯೇ, ಕೈಯಲ್ಲಿ ಕೈ ಹಿಡಿದು.',fB:'ಹ್ಯಾಪಿ ಆನಿವರ್ಸರಿ {n} ❤️'},
+
+newjob:{kn:'ಹೊಸ ಕೆಲಸ',en:'New job',tags:['ಸ್ಕ್ರ್ಯಾಚ್ ಕಾರ್ಡ್','ಟ್ರೋಫಿ ಲೆವೆಲ್ ಅಪ್','ಉಡುಗೊರೆ'],
+ th:{bg:'#0c3a3a',bg2:'#13605a',tx:'#f2fff8',acc:'#ffcf3f',acc2:'#ff7d9c',hf:'Baloo Tamma 2'},amb:'sparkle',fin:'rect',cols:['#ffcf3f','#ff7d9c','#7fe0ff','#f2fff8','#9b7fe0','#7dffb2'],icon:'briefcase',
+ n:'ಅಕ್ಷಯ್',f:'ನಿನ್ನ ಗೆಳೆಯ',
+ intro:{k:'scratch',h:'ನಿನಗೊಂದು ಸುದ್ದಿ ಇದೆ {n}!',p:'ಬೆರಳಿಂದ ಗೀರಿ ನೋಡು...',b:'ಸೀದಾ ತೆರೆ'},
+ tones:{poetry:['ಅಭಿನಂದನೆಗಳು {n}!','ನಿನ್ನ ಶ್ರಮಕ್ಕೆ ಸಿಕ್ಕ ಈ ಗೆಲುವು ಇನ್ನಷ್ಟು ಎತ್ತರಕ್ಕೆ ಮೆಟ್ಟಿಲಾಗಲಿ.'],
+  filmy:['{n}, ಇದು ನಿನ್ನ ಸಕ್ಸಸ್ ಸ್ಟೋರಿಯ ಫಸ್ಟ್ ಹಾಫ್ ಅಷ್ಟೇ!','ಸೆಕೆಂಡ್ ಹಾಫ್ ಇನ್ನೂ ಮಾಸ್ ಆಗಿರುತ್ತೆ, ನೋಡ್ತಿರು.'],
+  meme:['ಕೊನೆಗೂ ಮನೆಯವರ ಮುಂದೆ ಕಾಲರ್ ಎತ್ತೋ ಟೈಮ್ ಬಂತು {n} 😎','ಈಗ ಪಾರ್ಟಿ ಯಾವಾಗ ಅನ್ನೋದೊಂದೇ ಪ್ರಶ್ನೆ.'],
+  slang:['ಸೂಪರ್ ಗುರು {n}, ಸಕ್ಕತ್ ಸಾಧನೆ!','ಹೀಗೇ ಲೆವೆಲ್ ಅಪ್ ಆಗ್ತಾ ಇರು, ಟಾಪ್‌ಗೆ ಹೋಗೇ ಹೋಗ್ತೀಯ.']},
+ hero:'trophy',lH:'ನಿನಗಾಗಿ ಒಂದಿಷ್ಟು ಮಾತು...',
+ L:['ಪ್ರೀತಿಯ {n},','ರಾತ್ರಿ ಇಡೀ ಓದಿದ್ದು, ಸಿಕ್ಕವರ ಹತ್ರ ಎಲ್ಲಾ ಸಲಹೆ ಕೇಳಿದ್ದು, ಎಷ್ಟೋ ಸಲ “ಆಗಲ್ಲ” ಅನ್ಸಿದ್ರೂ ಮತ್ತೆ ಎದ್ದು ನಿಂತಿದ್ದು — ಎಲ್ಲಾ ನಾನು ನೋಡಿದೀನಿ.','ಇವತ್ತಿನ ಈ ಗೆಲುವು ಅದೃಷ್ಟ ಅಲ್ಲ, ನಿನ್ನ ಶ್ರಮದ ಫಲ. ಅದಕ್ಕೇ ನನಗೆ ಇಷ್ಟು ಹೆಮ್ಮೆ.','ಹೊಸ ಜಾಗ, ಹೊಸ ಜನ, ಹೊಸ ಜವಾಬ್ದಾರಿ — ಎಲ್ಲದರಲ್ಲೂ ನೀನು ಮಿಂಚ್ತೀಯ ಅಂತ ನನಗೆ ಗೊತ್ತು.'],
+ sig:'— {f}',gH:'ಈ ಪಯಣದ ಪುಟಗಳು',caps:['ಇಂಟರ್ವ್ಯೂ ದಿನ','ಆಫರ್ ಲೆಟರ್','ಮೊದಲ ದಿನ','ಹೊಸ ಡೆಸ್ಕ್','ಟೀಮ್','ಸೆಲೆಬ್ರೇಷನ್'],
+ sH:'ನಿನಗಾಗಿ ಮೂರು ಬಾಕ್ಸ್',sk:'gifts',
+ S:[{n:'ಒಂದು ಸಲಹೆ',g:'#7fe0ff',r:'#ff7d9c',t:'ಎಷ್ಟೇ ಎತ್ತರಕ್ಕೆ ಹೋದರೂ ಕಾಲು ನೆಲದ ಮೇಲಿರಲಿ.'},{n:'ಒಂದು ಹಾರೈಕೆ',g:'#ff7d9c',r:'#ffcf3f',t:'ಮುಂದಿನ ಪ್ರತಿ ಗುರಿಯೂ ಇದಕ್ಕಿಂತ ದೊಡ್ಡದಾಗಿರಲಿ.'},{n:'ಒಂದು ಟ್ರೀಟ್',g:'#ffcf3f',r:'#13605a',t:'ಮೊದಲ ಸಂಬಳದ ಪಾರ್ಟಿ ಮರೀಬೇಡ, ನಾನು ಕಾಯ್ತಿರ್ತೀನಿ 😄'}],
+ fH:'ಗೆಲುವು ನಿನ್ನ ಅಭ್ಯಾಸ ಆಗಲಿ!',fB:'ಮತ್ತೊಮ್ಮೆ ಅಭಿನಂದನೆಗಳು {n} 🏆'},
+
+sankranti:{kn:'ಸಂಕ್ರಾಂತಿ',en:'Makara Sankranti',tags:['ಸುರುಳಿ ಪತ್ರ','ಎಳ್ಳು-ಬೆಲ್ಲ','ಗಾಳಿಪಟ'],
+ th:{bg:'#0c3557',bg2:'#1d5f8f',tx:'#fff8e6',acc:'#ffcf3f',acc2:'#ff8a5c',hf:'Baloo Tamma 2'},amb:'sparkle',fin:'rect',cols:['#ffcf3f','#ff8a5c','#fff8e6','#7fe0ff','#3fa7d6'],icon:'kite',
+ n:'ಮಂಜು',f:'ನಿನ್ನ ಗೆಳೆಯ',
+ intro:{k:'scroll',h:'ಸುಗ್ಗಿ ಹಬ್ಬದ ಪತ್ರ',p:'ಸುರುಳಿ ಬಿಚ್ಚಿ ಓದು...',b:'ಬಿಚ್ಚು',sc:'{n}ಗೆ,<br>ಎಳ್ಳು ಬೆಲ್ಲ ತಿಂದು<br>ಒಳ್ಳೆ ಮಾತಾಡು!'},
+ tones:{poetry:['ಮಕರ ಸಂಕ್ರಾಂತಿಯ ಶುಭಾಶಯಗಳು {n}','ಎಳ್ಳು ಬೆಲ್ಲದ ಸಿಹಿಯಂತೆ ನಿನ್ನ ಮಾತು, ಸುಗ್ಗಿಯ ಕಾಳಿನಂತೆ ನಿನ್ನ ಮನೆ ತುಂಬಿರಲಿ.'],
+  filmy:['{n}, ಈ ಸಂಕ್ರಾಂತಿಗೆ ನಿನ್ ಗಾಳಿಪಟ ಟಾಪ್‌ನಲ್ಲೇ!','ಯಾರೂ ದಾರ ಕಟ್ ಮಾಡೋಕೆ ಆಗದಷ್ಟು ಎತ್ತರಕ್ಕೆ ಹಾರು.'],
+  meme:['ಎಳ್ಳು ಬೆಲ್ಲ ಕೊಡ್ತೀನಿ {n}, ಒಳ್ಳೆ ಮಾತು ಮಾತ್ರ ಗ್ಯಾರಂಟಿ ಇಲ್ಲ 😄','ಸಕ್ಕರೆ ಅಚ್ಚು ಎಲ್ಲಾ ನಂಗೆ, ಎಳ್ಳು ನಿಂಗೆ. ಡೀಲ್?'],
+  slang:['ಹ್ಯಾಪಿ ಸಂಕ್ರಾಂತಿ {n}, ಫುಲ್ ಸುಗ್ಗಿ ಮೂಡ್ ಗುರು!','ಗಾಳಿಪಟ ಹೈ, ಮೂಡ್ ಹೈ, ಎಲ್ಲಾ ಸಕ್ಕತ್ತಾಗಿರ್ಲಿ.']},
+ hero:'bowl',ing:ING2,hk:'ಒಂದೊಂದೇ ಪದಾರ್ಥ ಒತ್ತಿ ಎಳ್ಳು-ಬೆಲ್ಲ ಮಾಡು',hd:'ಎಳ್ಳು-ಬೆಲ್ಲ ರೆಡಿ! ಎಳ್ಳು ಬೆಲ್ಲ ತಿಂದು ಒಳ್ಳೆ ಮಾತಾಡೋಣ.',lH:'ಸುಗ್ಗಿ ಹಬ್ಬಕ್ಕೆ ಒಂದಿಷ್ಟು ಮಾತು...',
+ L:['ಪ್ರೀತಿಯ {n},','ಬೆಳಿಗ್ಗೆ ಎಳ್ಳು ಬೆಲ್ಲದ ಡಬ್ಬಿ ಹಿಡ್ಕೊಂಡು ಮನೆ ಮನೆಗೆ ಹೋಗ್ತಿದ್ದ ದಿನಗಳು ನೆನಪಿದೆಯಾ? ಸಕ್ಕರೆ ಅಚ್ಚು ಯಾರಿಗೆ ಜಾಸ್ತಿ ಸಿಕ್ತು ಅಂತ ಜಗಳ ಬೇರೆ 😄','ಈ ವರ್ಷ ನಿನ್ನ ಬದುಕಲ್ಲೂ ಸುಗ್ಗಿ ಬರಲಿ. ದುಡಿದ ಶ್ರಮಕ್ಕೆಲ್ಲ ಒಳ್ಳೆ ಫಲ ಸಿಗಲಿ, ಸೂರ್ಯನ ಹಾಗೆ ನೀನೂ ಹೊಸ ದಾರಿಗೆ ತಿರುಗು.','ಎಳ್ಳು ಬೆಲ್ಲ ತಗೊಂಡು ಒಳ್ಳೆ ಮಾತಾಡು. ಹಬ್ಬದ ಶುಭಾಶಯಗಳು!'],
+ sig:'— {f}',gH:'ಸುಗ್ಗಿ ನೆನಪುಗಳು',caps:['ರಂಗೋಲಿ','ಎಳ್ಳು ಬೀರೋದು','ಗಾಳಿಪಟ','ಕಬ್ಬು','ಹಬ್ಬದ ಊಟ','ಕುಟುಂಬ'],
+ sH:'ಮೂರು ಗಾಳಿಪಟ, ಮೂರು ಹಾರೈಕೆ',sk:'lanterns',ls:'kite',lsn:'ಗಾಳಿಪಟ',
+ S:[{n:'ಎತ್ತರ',c:'#ff8a5c',t:'ನಿನ್ನ ಕನಸುಗಳು ಗಾಳಿಪಟದ ಹಾಗೆ ಎತ್ತರಕ್ಕೆ ಹಾರಲಿ.'},{n:'ಸಿಹಿ',c:'#ffcf3f',t:'ಮಾತಲ್ಲಿ ಬೆಲ್ಲ ಇರಲಿ, ಮನಸ್ಸಲ್ಲಿ ಎಳ್ಳಿನಷ್ಟೂ ಕಹಿ ಇರದಿರಲಿ.'},{n:'ಸುಗ್ಗಿ',c:'#7fe0ff',t:'ಮನೆ ತುಂಬಾ ಕಾಳು, ಮನಸ್ಸು ತುಂಬಾ ನೆಮ್ಮದಿ.'}],
+ fH:'ಸೂರ್ಯ ದಾರಿ ಬದಲಿಸಿದ ಹಾಗೆ, ನಿನ್ನ ಅದೃಷ್ಟವೂ ಒಳ್ಳೆ ಕಡೆ ತಿರುಗಲಿ!',fB:'ಸಂಕ್ರಾಂತಿ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು {n} 🪁'},
+
+rajyotsava:{kn:'ರಾಜ್ಯೋತ್ಸವ',en:'Kannada Rajyotsava',tags:['ಬಾಗಿಲು ತೆರೆ','ಏಳು ದೀಪ','ಕನ್ನಡ ಕಾರ್ಡ್'],
+ th:{bg:'#5a0a0f',bg2:'#a3141c',tx:'#fff6cc',acc:'#ffd23f',acc2:'#ff6b5e',hf:'Baloo Tamma 2'},amb:'sparkle',fin:'rect',cols:['#ffd23f','#e0262f','#fff6cc','#ffb02e'],icon:'flag',
+ n:'ಪ್ರಶಾಂತ್',f:'ನಿನ್ನ ಕನ್ನಡಿಗ ಗೆಳೆಯ',
+ intro:{k:'doors',bt:'ಕನ್ನಡ<br>ಹಬ್ಬ',h:'ನವೆಂಬರ್ ಒಂದು, ನಮ್ಮ ಹಬ್ಬ!',p:'ಬಾಗಿಲು ತೆರೆ {n}, ಹಳದಿ-ಕೆಂಪು ಕಾಯ್ತಿದೆ...',b:'ಬಾಗಿಲು ತೆರೆ'},
+ tones:{poetry:['ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವದ ಶುಭಾಶಯಗಳು {n}','ಮಾತಲ್ಲಿ ಕನ್ನಡ, ಮನಸ್ಸಲ್ಲಿ ಕನ್ನಡ, ಕನಸಲ್ಲೂ ಕನ್ನಡ ಇರಲಿ.'],
+  filmy:['{n}, ಇದು ನಮ್ಮ ನಾಡಿನ ಮಾಸ್ ಹಬ್ಬ!','ಹಳದಿ-ಕೆಂಪು ಬಾವುಟ ಹಾರಲಿ, ಕನ್ನಡದ ಸೌಂಡ್ ಜೋರಾಗಿರಲಿ.'],
+  meme:['ವರ್ಷ ಪೂರ್ತಿ ಇಂಗ್ಲಿಷ್, ಇವತ್ತು ಮಾತ್ರ ಶುದ್ಧ ಕನ್ನಡ 😄','ಸುಮ್ನೆ ತಮಾಷೆಗೆ {n}! ಇನ್ಮೇಲೆ ಪ್ರತಿ ದಿನ ಕನ್ನಡದಲ್ಲೇ ಮಾತಾಡೋಣ.'],
+  slang:['ಹ್ಯಾಪಿ ರಾಜ್ಯೋತ್ಸವ {n}, ಕನ್ನಡ ಅಂದ್ರೆ ಸಕ್ಕತ್ ಹೆಮ್ಮೆ ಗುರು!','ಆಟೋದಿಂದ ಆಫೀಸ್‌ವರೆಗೂ ಕನ್ನಡದಲ್ಲೇ ಮಾತಾಡು, ಫುಲ್ ಜೋಶ್.']},
+ hero:'diyas',hk:'ಒಂದೊಂದೇ ದೀಪ ಒತ್ತಿ ಕನ್ನಡದ ಹಬ್ಬ ಬೆಳಗಿಸು',hd:'ನಾಡು ಬೆಳಗಿತು! ಸಿರಿಗನ್ನಡಂ ಗೆಲ್ಗೆ ✨',lH:'ನಮ್ಮ ನುಡಿ ಹಬ್ಬಕ್ಕೆ ಒಂದಿಷ್ಟು ಮಾತು...',
+ L:['ಪ್ರೀತಿಯ {n},','ಶಾಲೆಯಲ್ಲಿ ಹಳದಿ-ಕೆಂಪು ಬಾವುಟ ಹಿಡ್ಕೊಂಡು ಮೆರವಣಿಗೆ ಹೋಗ್ತಿದ್ದ ದಿನಗಳು ನೆನಪಿದೆಯಾ? ಆ ಹೆಮ್ಮೆ ಇನ್ನೂ ಹಾಗೇ ಇದೆ.','ನಾವು ಎಲ್ಲೇ ಇರಲಿ, ಯಾವ ಊರಲ್ಲಿ ಕೆಲಸ ಮಾಡಲಿ, ಅಮ್ಮನ ಜೊತೆ ಫೋನಲ್ಲಿ ಮಾತಾಡುವಾಗ ಬರೋದು ಕನ್ನಡವೇ. ಅದೇ ನಮ್ಮ ಮನೆ.','ಈ ವರ್ಷ ಒಂದು ಕನ್ನಡ ಪುಸ್ತಕ ಓದೋಣ, ಒಂದು ಕನ್ನಡ ಸಿನಿಮಾ ಥಿಯೇಟರಲ್ಲಿ ನೋಡೋಣ, ಒಬ್ಬ ಹೊಸಬರಿಗೆ ಕನ್ನಡ ಕಲಿಸೋಣ. ಡೀಲ್?'],
+ sig:'— {f}',gH:'ನಮ್ಮ ನಾಡಿನ ನೆನಪುಗಳು',caps:['ಬಾವುಟ','ಮೆರವಣಿಗೆ','ನಮ್ಮೂರು','ಕನ್ನಡ ಶಾಲೆ','ಹಬ್ಬದ ಉಡುಗೆ','ಗೆಳೆಯರ ಗುಂಪು'],
+ sH:'ಕನ್ನಡಿಗರಿಗೆ ಐದು ಕಾರ್ಡ್',sk:'reasons',rl:'ಕನ್ನಡ ಕಾರ್ಡ್',rd:'ಕಾರ್ಡ್ ಮುಗಿತು, ಕನ್ನಡ ಮುಗಿಯಲ್ಲ 💛❤️',
+ S:['ಅಂಗಡಿಯಲ್ಲಿ, ಆಟೋದಲ್ಲಿ, ಆಫೀಸ್‌ನಲ್ಲಿ, ಮೊದಲ ಮಾತು ಕನ್ನಡದಲ್ಲೇ.','ವಾಟ್ಸಾಪ್ ಸ್ಟೇಟಸ್ ಕೂಡ ಇವತ್ತು ಕನ್ನಡದಲ್ಲೇ ಹಾಕು.','ಮಕ್ಕಳಿಗೆ ಒಂದು ಕನ್ನಡ ಕಥೆ ಹೇಳು.','ಹೊಸಬರು ಕನ್ನಡ ತಪ್ಪಾಗಿ ಮಾತಾಡಿದ್ರೆ ನಗಬೇಡ, ಖುಷಿಯಿಂದ ಕಲಿಸು.','ಕನ್ನಡ ಅಂದ್ರೆ ಒಂದು ದಿನದ ಹಬ್ಬ ಅಲ್ಲ, ಪ್ರತಿ ದಿನದ ಉಸಿರು.'],
+ fH:'ನಮ್ಮ ನುಡಿ, ನಮ್ಮ ಹೆಮ್ಮೆ, ನಮ್ಮ ಮನೆ!',fB:'ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವದ ಶುಭಾಶಯಗಳು {n} 💛❤️'},
+
+thanks:{kn:'ಧನ್ಯವಾದ',en:'Thank you',tags:['ಲಕೋಟೆ','ಹೃದಯ ತುಂಬಿಸು','ಉಡುಗೊರೆ'],
+ th:{bg:'#14324a',bg2:'#245a73',tx:'#fdf6ea',acc:'#ffc66b',acc2:'#ff8fa8',hf:'Noto Serif Kannada'},amb:'sparkle',fin:'petal',cols:['#ffc66b','#ff8fa8','#fdf6ea','#9fdcc3'],icon:'lotus',
+ n:'ಮೀನಾ ಮೇಡಂ',f:'ನಿಮ್ಮ ವಿದ್ಯಾರ್ಥಿ',
+ intro:{k:'envelope',h:'{n}, ನಿಮಗೊಂದು ಪತ್ರ',p:'ತುಂಬಾ ದಿನದಿಂದ ಹೇಳಬೇಕು ಅಂತಿದ್ದೆ...',b:'ತೆರೆಯಲು ಇಲ್ಲಿ ಒತ್ತಿ 🙏'},
+ tones:{poetry:['ಹೃತ್ಪೂರ್ವಕ ಧನ್ಯವಾದಗಳು {n}','ನೀವು ಹಚ್ಚಿದ ಸಣ್ಣ ದೀಪ ನನ್ನ ದಾರಿಗೆಲ್ಲ ಬೆಳಕಾಯ್ತು.'],
+  filmy:['{n}, ನನ್ ಸ್ಟೋರಿಯ ರಿಯಲ್ ಹೀರೋ ನೀವೇ!','ಕ್ರೆಡಿಟ್ಸ್‌ನಲ್ಲಿ ಮೊದಲ ಹೆಸರು ನಿಮ್ಮದೇ.'],
+  meme:['ಥ್ಯಾಂಕ್ಸ್ ಹೇಳೋಕೆ ಇಷ್ಟು ಲೇಟ್ ಆಯ್ತು, ಸಾರಿ {n} 😅','ಆದ್ರೆ ಮನಸ್ಸಲ್ಲಿ ಡೈಲಿ ಹೇಳ್ತಿದ್ದೆ, ಪ್ರಾಮಿಸ್!'],
+  slang:['ಥ್ಯಾಂಕ್ಸ್ {n}, ನೀವು ಸಕ್ಕತ್ ಸೂಪರ್!','ನೀವು ಇಲ್ಲಾಂದ್ರೆ ನನ್ ಲೈಫ್ ಫುಲ್ ಗೋವಿಂದ ಆಗ್ತಿತ್ತು.']},
+ hero:'heart',hk:'ಹೃದಯದ ಮೇಲೆ ಒತ್ತಿ ಹಿಡಿ, ಧನ್ಯವಾದ ತುಂಬಿಸು',hd:'ಹೃದಯ ತುಂಬಿತು, ಧನ್ಯವಾದ ತಲುಪಿತು 🙏',lH:'ನಿಮಗಾಗಿ ಒಂದಿಷ್ಟು ಮಾತು...',
+ L:['ಪ್ರೀತಿಯ {n},','ಕೆಲವರು ನಮ್ಮ ಜೀವನಕ್ಕೆ ಸದ್ದಿಲ್ಲದೆ ಬಂದು ಎಲ್ಲಾ ಬದಲಾಯಿಸಿ ಬಿಡ್ತಾರೆ. ನನಗೆ ನೀವು ಅಂಥವರು.','ನಾನು ಗೊಂದಲದಲ್ಲಿದ್ದಾಗ ಸರಿಯಾದ ದಾರಿ ತೋರಿಸಿದ್ರಿ, ಸೋತಾಗ “ಮತ್ತೆ ಟ್ರೈ ಮಾಡು” ಅಂದ್ರಿ. ಆ ಒಂದು ಮಾತು ನನಗೆ ಎಷ್ಟು ಶಕ್ತಿ ಕೊಡ್ತು ಅಂತ ನಿಮಗೆ ಗೊತ್ತಿಲ್ಲ.','ಈ ಪುಟ ಸಣ್ಣದು, ಆದ್ರೆ ನನ್ನ ಕೃತಜ್ಞತೆ ತುಂಬಾ ದೊಡ್ಡದು. ಮನಸಾರೆ ಧನ್ಯವಾದ.'],
+ sig:'ಗೌರವದಿಂದ, {f}',gH:'ನೆನಪಿನ ಪುಟಗಳು',caps:['ಮೊದಲ ದಿನ','ಆ ಸಲಹೆ','ಒಟ್ಟಿಗೆ ಕೆಲಸ','ಸಂಭ್ರಮ','ಗ್ರೂಪ್ ಫೋಟೋ','ಇವತ್ತು'],
+ sH:'ನಿಮಗಾಗಿ ಮೂರು ಬಾಕ್ಸ್',sk:'gifts',
+ S:[{n:'ಒಂದು ನೆನಪು',g:'#9fdcc3',r:'#ff8fa8',t:'ನೀವು ಹೇಳಿದ ಆ ಮಾತು ಇವತ್ತಿಗೂ ನನ್ನ ಡೈರಿಯ ಮೊದಲ ಪುಟದಲ್ಲಿದೆ.'},{n:'ಒಂದು ಪ್ರಾಮಿಸ್',g:'#ffc66b',r:'#245a73',t:'ನೀವು ನನಗೆ ಮಾಡಿದ ಸಹಾಯವನ್ನ ನಾನು ಇನ್ನೊಬ್ಬರಿಗೆ ಮಾಡ್ತೀನಿ.'},{n:'ಒಂದು ಟ್ರೀಟ್',g:'#ff8fa8',r:'#fdf6ea',t:'ಮುಂದಿನ ಸಲ ಸಿಕ್ಕಾಗ ಕಾಫಿ ನನ್ ಕಡೆಯಿಂದ ☕'}],
+ fH:'ನಿಮ್ಮಂಥವರು ಇರೋದ್ರಿಂದಲೇ ಜಗತ್ತು ಇಷ್ಟು ಸುಂದರ.',fB:'ಮತ್ತೊಮ್ಮೆ ಮನಸಾರೆ ಧನ್ಯವಾದ {n} 🙏'},
+
+exam:{kn:'ಪರೀಕ್ಷೆ ಗೆಲುವು',en:'Exam results',tags:['ಸ್ಕ್ರ್ಯಾಚ್ ಕಾರ್ಡ್','ಟ್ರೋಫಿ ಲೆವೆಲ್ ಅಪ್','ಕಾರಣ ಕಾರ್ಡ್'],
+ th:{bg:'#1d1640',bg2:'#3b2f80',tx:'#f5f2ff',acc:'#ffcf3f',acc2:'#7fe0ff',hf:'Baloo Tamma 2'},amb:'stars',fin:'rect',cols:['#ffcf3f','#7fe0ff','#f5f2ff','#ff7d9c','#b6ff6b'],icon:'cap',
+ n:'ಸ್ನೇಹಾ',f:'ನಿನ್ನ ಅಣ್ಣ',
+ intro:{k:'scratch',h:'ರಿಸಲ್ಟ್ ನೋಡೋಣ್ವಾ {n}?',p:'ಬೆರಳಿಂದ ಗೀರಿ ನೋಡು...',b:'ಸೀದಾ ತೆರೆ'},
+ tones:{poetry:['ಅಭಿನಂದನೆಗಳು {n}!','ಹಗಲು ರಾತ್ರಿ ಓದಿದ ಶ್ರಮಕ್ಕೆ ಇವತ್ತು ಸಿಹಿ ಫಲ ಸಿಕ್ಕಿದೆ.'],
+  filmy:['{n}, ರಿಸಲ್ಟ್ ಬಂತು, ರೆಕಾರ್ಡ್ ಬ್ರೇಕ್ ಆಯ್ತು!','ಮಾರ್ಕ್ಸ್ ಕಾರ್ಡ್ ನೋಡಿ ಎಲ್ಲರೂ ಶಾಕ್, ನಾವು ಮಾತ್ರ ರಾಕ್!'],
+  meme:['ಅಮ್ಮನ ಮುಖದಲ್ಲಿ ಇವತ್ತು ಫುಲ್ ಸ್ಮೈಲ್ {n} 😄','ಪಕ್ಕದ ಮನೆ ಹುಡುಗನ ಜೊತೆ ಹೋಲಿಕೆ ಇನ್ಮೇಲೆ ಬಂದ್!'],
+  slang:['ಸೂಪರ್ {n}, ಮಾರ್ಕ್ಸ್ ಸಕ್ಕತ್ತಾಗಿದೆ ಗುರು!','ಓದಿದ್ದು ವೇಸ್ಟ್ ಆಗ್ಲಿಲ್ಲ, ಈಗ ಫುಲ್ ಚಿಲ್ ಮಾಡು.']},
+ hero:'trophy',lH:'ನಿನಗಾಗಿ ಒಂದಿಷ್ಟು ಮಾತು...',
+ L:['ಪ್ರೀತಿಯ {n},','ಪರೀಕ್ಷೆ ಹಿಂದಿನ ರಾತ್ರಿ ಟೀ ಕುಡ್ಕೊಂಡು, ನೋಟ್ಸ್ ಹರಡ್ಕೊಂಡು ಕೂತಿದ್ದ ನಿನ್ನನ್ನ ನೋಡಿದ್ರೆ ನನಗೇ ಟೆನ್ಶನ್ ಆಗ್ತಿತ್ತು 😄','ಆದ್ರೆ ನೀನು ಬಿಡಲಿಲ್ಲ. ಪ್ರತಿ ದಿನ ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ ಓದಿದೆ, ಸಂಶಯ ಬಂದ್ರೆ ಕೇಳಿದೆ, ಸುಸ್ತಾದ್ರೂ ಮತ್ತೆ ಕೂತೆ. ಇವತ್ತಿನ ಗೆಲುವು ಅದೆಲ್ಲದರ ಫಲ.','ಇದು ಶುರು ಅಷ್ಟೇ. ಮುಂದಿನ ಓದು, ಮುಂದಿನ ಕನಸು ಎಲ್ಲದಕ್ಕೂ ನಾನು ನಿನ್ನ ಜೊತೆ ಇದೀನಿ.'],
+ sig:'ಹೆಮ್ಮೆಯಿಂದ, {f}',gH:'ಓದಿನ ಪಯಣ',caps:['ನೋಟ್ಸ್ ರಾಶಿ','ಗ್ರೂಪ್ ಸ್ಟಡಿ','ಪರೀಕ್ಷೆ ದಿನ','ರಿಸಲ್ಟ್ ಕ್ಷಣ','ಸಿಹಿ ಹಂಚಿಕೆ','ಮುಂದಿನ ಗುರಿ'],
+ sH:'ನೀನು ಗೆದ್ದಿದ್ದು ಯಾಕೆ ಗೊತ್ತಾ?',sk:'reasons',rd:'ಇನ್ನೂ ಕಾರಣ ಇದೆ, ಆದ್ರೆ ಮೊದಲು ಸಿಹಿ ಕೊಡು 😄',
+ S:['ಮೊಬೈಲ್ ಪಕ್ಕಕ್ಕಿಟ್ಟು ಓದಿದ ಆ ರಾತ್ರಿಗಳು.','ಗೊತ್ತಿಲ್ಲದ್ದನ್ನ ಕೇಳೋಕೆ ನಾಚಿಕೆ ಪಡಲಿಲ್ಲ.','ಒಂದು ಪರೀಕ್ಷೆ ಕೆಟ್ಟಾಗಲೂ ಮುಂದಿನದಕ್ಕೆ ಗಟ್ಟಿಯಾಗಿ ನಿಂತೆ.','ನಿನ್ನ ಮೇಲೆ ನಿನಗೆ ನಂಬಿಕೆ ಇತ್ತು.','ಯಾಕಂದ್ರೆ ನೀನು ನೀನೇ 😎'],
+ fH:'ಇದು ಮೊದಲ ಮೆಟ್ಟಿಲು, ಆಕಾಶವೇ ಗುರಿ!',fB:'ಮತ್ತೊಮ್ಮೆ ಅಭಿನಂದನೆಗಳು {n} 🎓'},
+
+gruha:{kn:'ಗೃಹಪ್ರವೇಶ',en:'Housewarming',tags:['ಬಾಗಿಲು ತೆರೆ','ಹೊಸ ಮನೆಯ ದೀಪ','ಏಳು ಹೆಜ್ಜೆ'],
+ th:{bg:'#3a1d0c',bg2:'#6b3a17',tx:'#fff5e1',acc:'#ffc94a',acc2:'#8fd16a',hf:'Noto Serif Kannada'},amb:'embers',fin:'petal',cols:['#ffc94a','#ff9f43','#fff5e1','#8fd16a','#e0344a'],icon:'house',
+ n:'ಸುಮಾ ಮತ್ತು ಕಿರಣ್',f:'ನಿಮ್ಮ ಗೆಳೆಯರು',
+ intro:{k:'doors',bt:'ಶುಭ<br>ಗೃಹಪ್ರವೇಶ',h:'ಹೊಸ ಮನೆ, ಹೊಸ ಕನಸು',p:'ಬಲಗಾಲಿಟ್ಟು ಒಳಗೆ ಬನ್ನಿ...',b:'ಬಾಗಿಲು ತೆರೆ'},
+ tones:{poetry:['ಗೃಹಪ್ರವೇಶದ ಶುಭಾಶಯಗಳು {n}','ಹೊಸ ಮನೆಯ ಪ್ರತಿ ಮೂಲೆಯಲ್ಲೂ ನಗು ತುಂಬಿರಲಿ, ಬಾಗಿಲಲ್ಲಿ ಸದಾ ಸಂತೋಷ ಕಾಯ್ತಿರಲಿ.'],
+  filmy:['{n}, ಇದು ನಿಮ್ಮ ಡ್ರೀಮ್ ಹೌಸ್‌ನ ಗ್ರ್ಯಾಂಡ್ ಓಪನಿಂಗ್!','ಸದಾ ಹೌಸ್‌ಫುಲ್ ಆಗಿರಲಿ: ನಗು, ನೆಂಟರು, ಗೆಳೆಯರು.'],
+  meme:['EMI ಶುರು, ಆದ್ರೆ ಖುಷಿ ಫ್ರೀ {n} 😄','ಹೊಸ ಮನೆಯ ವೈಫೈ ಪಾಸ್‌ವರ್ಡ್ ಮೊದಲು ನಂಗೆ ಕಳ್ಸಿ.'],
+  slang:['ಹೊಸ ಮನೆ ಸಕ್ಕತ್ತಾಗಿದೆ {n}, ಫುಲ್ ಲಕ್ಷುರಿ ಗುರು!','ಪಾರ್ಟಿ ಯಾವಾಗ? ಊಟ ಬೊಂಬಾಟ್ ಇರ್ಬೇಕು.']},
+ hero:'diyas',hk:'ಹೊಸ ಮನೆಯಲ್ಲಿ ಒಂದೊಂದೇ ದೀಪ ಹಚ್ಚು',hd:'ಹೊಸ ಮನೆ ಬೆಳಗಿತು! ✨',lH:'ಹೊಸ ಮನೆಗೆ ಒಂದಿಷ್ಟು ಹಾರೈಕೆ...',
+ L:['ಪ್ರೀತಿಯ {n},','ಎಷ್ಟು ವರ್ಷದ ಕನಸು ಇದು! ಸೈಟ್ ನೋಡಿದ್ದು, ಪ್ಲಾನ್ ಮಾಡಿದ್ದು, ಬಣ್ಣ ಆರಿಸೋಕೆ ವಾರಗಟ್ಟಲೆ ಚರ್ಚೆ ಮಾಡಿದ್ದು, ಎಲ್ಲಾ ಇವತ್ತು ನಿಜ ಆಯ್ತು.','ಗೋಡೆಗಳು ಮನೆ ಆಗೋದು ಅಲ್ಲಿರೋ ಜನರಿಂದ. ನಿಮ್ಮ ಮನೆ ತುಂಬಾ ನಗು, ಹರಟೆ, ಅಡುಗೆಮನೆಯ ಘಮ ಮತ್ತು ಗೆಳೆಯರ ಗದ್ದಲ ಇರಲಿ.','ಬಾಗಿಲು ಸದಾ ತೆರೆದಿರಲಿ, ಮನಸ್ಸು ಸದಾ ತುಂಬಿರಲಿ.'],
+ sig:'ಪ್ರೀತಿಯಿಂದ, {f}',gH:'ಹೊಸ ಮನೆಯ ಪುಟಗಳು',caps:['ಮೊದಲ ಕಲ್ಲು','ಕಟ್ಟಡ ಕೆಲಸ','ತೋರಣ','ಪೂಜೆ','ಹಾಲು ಉಕ್ಕಿಸೋದು','ಹೊಸ ಮನೆ'],
+ sH:'ಹೊಸ ಮನೆಗೆ ಏಳು ಹೆಜ್ಜೆ',sk:'steps',
+ S:['ಅಡುಗೆಮನೆಯಲ್ಲಿ ಸದಾ ಘಮ ಇರಲಿ.','ಮನೆಯವರಿಗೆಲ್ಲ ಆರೋಗ್ಯ ಇರಲಿ.','ನೆಂಟರು, ಗೆಳೆಯರು ಸದಾ ಬರ್ತಾ ಇರಲಿ.','EMI ಬೇಗ ಮುಗಿಯಲಿ 😄','ಬಾಲ್ಕನಿಯಲ್ಲಿ ಸಂಜೆ ಕಾಫಿ, ನೆಮ್ಮದಿಯ ಹರಟೆ.','ಮಕ್ಕಳ ನಗು ಮನೆ ತುಂಬಲಿ.','ಈ ಮನೆ ನಿಮ್ಮ ಎಲ್ಲಾ ಕನಸುಗಳ ತವರಾಗಲಿ.'],
+ fH:'ಹೊಸ ಮನೆಯಲ್ಲಿ ಸುಖ, ಶಾಂತಿ, ನೆಮ್ಮದಿ ಸದಾ ಇರಲಿ!',fB:'ಗೃಹಪ್ರವೇಶದ ಶುಭಾಶಯಗಳು {n} 🏡'},
+
+getwell:{kn:'ಬೇಗ ಹುಷಾರಾಗು',en:'Get well soon',tags:['ಲಕೋಟೆ','ಶಕ್ತಿ ಕಳ್ಸು','ಸಣ್ಣ ಟಿಪ್ಸ್'],
+ th:{bg:'#0d3b36',bg2:'#1c6b5f',tx:'#effff9',acc:'#ffd66b',acc2:'#8fe0c0',hf:'Baloo Tamma 2'},amb:'sparkle',fin:'petal',cols:['#ffd66b','#8fe0c0','#effff9','#ff9eb5'],icon:'mug',
+ n:'ರಾಜು',f:'ನಿನ್ನ ಗೆಳೆಯ',
+ intro:{k:'envelope',h:'{n}, ಹೇಗಿದೀಯಾ?',p:'ನಿನಗಾಗಿ ಒಂದು ಸಣ್ಣ ಔಷಧಿ ಕಳ್ಸಿದೀನಿ...',b:'ತೆರೆಯಲು ಇಲ್ಲಿ ಒತ್ತು 🌼'},
+ tones:{poetry:['ಬೇಗ ಹುಷಾರಾಗು {n}','ಮಳೆ ನಿಂತ ಮೇಲೆ ಬಿಸಿಲು ಬರೋ ಹಾಗೆ, ಈ ಸುಸ್ತು ಹೋಗಿ ಹೊಸ ಶಕ್ತಿ ಬರಲಿ.'],
+  filmy:['{n}, ಹೀರೋ ಸ್ವಲ್ಪ ರೆಸ್ಟ್ ತಗೊಂಡು ಡಬಲ್ ಪವರ್‌ನಲ್ಲಿ ಬರ್ತಾರೆ!','ಕಮ್‌ಬ್ಯಾಕ್ ಗ್ರ್ಯಾಂಡ್ ಆಗಿರಲಿ.'],
+  meme:['ಹುಷಾರಿಲ್ಲ ಅಂತ ಆಫೀಸ್‌ಗೆ ರಜೆ, ಆದ್ರೆ ನನ್ ಮೆಸೇಜ್‌ಗೆ ರಿಪ್ಲೈ ಕಡ್ಡಾಯ {n} 😄','ಕಷಾಯ ಕುಡಿ, ಮುಖ ಸಿಂಡರಿಸಬೇಡ!'],
+  slang:['ಬೇಗ ಫಿಟ್ ಆಗು {n}, ನೀನಿಲ್ದೆ ಗ್ಯಾಂಗ್ ಡಲ್ ಗುರು!','ರೆಸ್ಟ್ ಮಾಡು, ಆಮೇಲೆ ಫುಲ್ ಜೋಶ್‌ನಲ್ಲಿ ಬಾ.']},
+ hero:'heart',hk:'ಹೃದಯದ ಮೇಲೆ ಒತ್ತಿ ಹಿಡಿ, ಶಕ್ತಿ ಕಳ್ಸು',hd:'ಶಕ್ತಿ ತಲುಪಿತು! ಬೇಗ ಹುಷಾರಾಗು 💪',lH:'ನಿನಗಾಗಿ ಒಂದಿಷ್ಟು ಮಾತು...',
+ L:['ಪ್ರೀತಿಯ {n},','ನಿನಗೆ ಹುಷಾರಿಲ್ಲ ಅಂತ ಗೊತ್ತಾದಾಗಿಂದ ಮನಸ್ಸು ಸರಿ ಇಲ್ಲ. ಯಾವಾಗಲೂ ಎಲ್ಲರನ್ನೂ ನಗಿಸೋದು ನೀನೇ, ಈಗ ರೆಸ್ಟ್ ತಗೊಳ್ಳೋ ಸರದಿ ನಿನ್ನದು.','ಡಾಕ್ಟರ್ ಹೇಳಿದ ಹಾಗೆ ಮಾತ್ರೆ ತಗೋ, ಬಿಸಿ ಬಿಸಿ ಗಂಜಿ ಕುಡಿ, ಮೊಬೈಲ್ ಸ್ವಲ್ಪ ಪಕ್ಕಕ್ಕಿಡು. ಕೆಲಸ ಎಲ್ಲಾ ಕಾಯುತ್ತೆ.','ನೀನು ಬೇಗ ಎದ್ದು ಬಂದ್ರೆ ಮೊದಲ ಮಸಾಲೆ ದೋಸೆ ನನ್ ಕಡೆಯಿಂದ. ಪ್ರಾಮಿಸ್.'],
+ sig:'ಕಾಳಜಿಯಿಂದ, {f}',gH:'ನಗು ತರೋ ನೆನಪುಗಳು',caps:['ಟ್ರಿಪ್ ದಿನ','ಹರಟೆ ಕಟ್ಟೆ','ಆ ತಮಾಷೆ','ಗ್ಯಾಂಗ್ ಫೋಟೋ','ಹಬ್ಬದ ದಿನ','ಮುಂದಿನ ಟ್ರಿಪ್'],
+ sH:'ಬೇಗ ಹುಷಾರಾಗೋಕೆ ಸಣ್ಣ ಟಿಪ್ಸ್',sk:'reasons',rl:'ಟಿಪ್',rd:'ಎಲ್ಲಾ ಟಿಪ್ಸ್ ಓದಿದೆ, ಈಗ ನಿದ್ದೆ ಮಾಡು 😴',
+ S:['ಸಾಕಷ್ಟು ನೀರು ಕುಡಿ.','ಚೆನ್ನಾಗಿ ನಿದ್ದೆ ಮಾಡು, ರೀಲ್ಸ್ ಆಮೇಲೆ.','ಅಮ್ಮನ ಕೈ ಅಡುಗೆ, ಅದೇ ಮೊದಲ ಔಷಧಿ.','ಡಾಕ್ಟರ್ ಮಾತು ಕೇಳು, ಗೂಗಲ್ ಮಾತು ಅಲ್ಲ 😄','ನಾವೆಲ್ಲ ನಿನಗಾಗಿ ಕಾಯ್ತಿದೀವಿ, ಅದನ್ನ ಮರೀಬೇಡ.'],
+ fH:'ಬೇಗ ಎದ್ದು ಬಾ, ಮುಂದಿನ ಟ್ರಿಪ್ ಕಾಯ್ತಿದೆ!',fB:'ಬೇಗ ಹುಷಾರಾಗು {n} 🌼'},
+
+baby:{kn:'ಪುಟ್ಟ ಕಂದ',en:'New baby, naming',tags:['ಸುರುಳಿ ಪತ್ರ','ತೊಟ್ಟಿಲು ಆಶೀರ್ವಾದ','ಉಡುಗೊರೆ'],
+ th:{bg:'#2a2152',bg2:'#4a3d8f',tx:'#fff7fb',acc:'#ffd66b',acc2:'#ffc2d1',hf:'Baloo Tamma 2'},amb:'stars',fin:'heart',cols:['#ffc2d1','#ffd66b','#b7a3ff','#fff7fb','#8fe0c0'],icon:'cradle',
+ n:'ಪುಟ್ಟಿ',f:'ಅತ್ತೆ',
+ intro:{k:'scroll',h:'ಪುಟ್ಟ ಅತಿಥಿಗೆ ಒಂದು ಪತ್ರ',p:'ನಿಧಾನವಾಗಿ ಬಿಚ್ಚು, ಮಗು ಮಲಗಿದೆ...',b:'ಬಿಚ್ಚು',sc:'ಪುಟ್ಟ {n}ಗೆ,<br>ನಮ್ಮ ಮನೆಗೆ ಸ್ವಾಗತ!<br>ಎಲ್ಲರ ಆಶೀರ್ವಾದ ನಿನಗೆ.'},
+ tones:{poetry:['ಪುಟ್ಟ ಕಂದ {n}ಗೆ ಸ್ವಾಗತ','ನಿನ್ನ ನಗು ಮನೆಯ ದೀಪ, ನಿನ್ನ ಅಳು ಮನೆಯ ಹಾಡು. ನೂರ್ಕಾಲ ಸುಖವಾಗಿ ಬೆಳಿ.'],
+  filmy:['ಮನೆಗೆ ಹೊಸ ಸೂಪರ್‌ಸ್ಟಾರ್ ಎಂಟ್ರಿ: {n}!','ಫಸ್ಟ್ ಡೇ ಫಸ್ಟ್ ಶೋನಿಂದಲೇ ಎಲ್ಲರ ಮನಸ್ಸು ಗೆದ್ದಾಯ್ತು.'],
+  meme:['ಮನೆಯ ಹೊಸ ಬಾಸ್ ಬಂದಾಯ್ತು: {n} 😄','ಇನ್ಮೇಲೆ ಎಲ್ಲರ ನಿದ್ದೆ ಇವರ ಟೈಮ್‌ಟೇಬಲ್ ಪ್ರಕಾರ.'],
+  slang:['ವೆಲ್‌ಕಮ್ ಪುಟ್ಟ {n}, ಸಕ್ಕತ್ ಕ್ಯೂಟ್ ಗುರು!','ಫ್ಯಾಮಿಲಿ ಗ್ಯಾಂಗ್‌ಗೆ ಹೊಸ ಮೆಂಬರ್, ಫುಲ್ ಖುಷಿ.']},
+ hero:'akshate',stg:'cradle',hk:'ತೊಟ್ಟಿಲ ಮೇಲೆ ಒತ್ತಿ ಆಶೀರ್ವಾದ ಹಾಕು',hd:'ಎಲ್ಲರ ಆಶೀರ್ವಾದ ತಲುಪಿತು! ನೂರ್ಕಾಲ ಸುಖವಾಗಿ ಬೆಳಿ 🙏',lH:'ಪುಟ್ಟ ಕಂದನಿಗೆ ಒಂದಿಷ್ಟು ಮಾತು...',
+ L:['ಪ್ರೀತಿಯ {n},','ನೀನು ಬಂದ ದಿನದಿಂದ ಮನೆಯಲ್ಲಿ ಎಲ್ಲರೂ ಬದಲಾಗಿದ್ದಾರೆ. ಅಜ್ಜ ಹಾಡು ಹೇಳ್ತಾರೆ, ಅಜ್ಜಿ ದೃಷ್ಟಿ ತೆಗೀತಾರೆ, ಅಪ್ಪ-ಅಮ್ಮ ನಿನ್ನ ಒಂದು ನಗುಗಾಗಿ ಗಂಟೆಗಟ್ಟಲೆ ಕಾಯ್ತಾರೆ.','ನೀನು ಬೆಳೆದ ಮೇಲೆ ಈ ಪುಟ ಓದಿದ್ರೆ ಗೊತ್ತಾಗಲಿ, ನೀನು ಹುಟ್ಟಿದಾಗ ಎಷ್ಟು ಜನ ನಿನ್ನನ್ನ ಪ್ರೀತಿಸ್ತಿದ್ರು ಅಂತ.','ಆರೋಗ್ಯ, ನಗು, ಕುತೂಹಲ, ಧೈರ್ಯ ಎಲ್ಲವೂ ನಿನ್ನ ಜೊತೆಗಿರಲಿ. ಮನೆಗೆ ಸ್ವಾಗತ, ಪುಟ್ಟ ಜೀವವೇ.'],
+ sig:'ಮುದ್ದಿನಿಂದ, {f}',gH:'ಪುಟ್ಟ ಕಂದನ ಮೊದಲ ಪುಟಗಳು',caps:['ಮೊದಲ ಫೋಟೋ','ಪುಟ್ಟ ಕೈ','ಪುಟ್ಟ ಕಾಲು','ತೊಟ್ಟಿಲು','ನಾಮಕರಣ','ಮೊದಲ ನಗು'],
+ sH:'ಪುಟ್ಟ ಕಂದನಿಗೆ ಮೂರು ಉಡುಗೊರೆ',sk:'gifts',
+ S:[{n:'ಒಂದು ಹಾರೈಕೆ',g:'#ffc2d1',r:'#b7a3ff',t:'ನಿನ್ನ ಪ್ರತಿ ಹೆಜ್ಜೆಯೂ ಸುರಕ್ಷಿತವಾಗಿರಲಿ, ಪ್ರತಿ ದಿನ ಹೊಸ ಆಟ ತರಲಿ.'},{n:'ಒಂದು ಲಾಲಿ',g:'#b7a3ff',r:'#ffd66b',t:'ಲಾಲಿ ಹಾಡೋಕೆ ನಾನು ರೆಡಿ, ನಿದ್ದೆ ಮಾಡೋಕೆ ನೀನು ರೆಡಿನಾ? 😄'},{n:'ಒಂದು ಪ್ರಾಮಿಸ್',g:'#ffd66b',r:'#4a3d8f',t:'ಮೊದಲ ಸೈಕಲ್ ನಾನೇ ಕಲಿಸ್ತೀನಿ.'}],
+ fH:'ಪುಟ್ಟ ಕಂದ, ನೀನೇ ನಮ್ಮ ಮನೆಯ ಹೊಸ ಬೆಳಕು!',fB:'ಸ್ವಾಗತ ಪುಟ್ಟ {n} 👶'},
+
+ganesha:{kn:'ಗೌರಿ ಗಣೇಶ',en:'Gowri Ganesha',tags:['ಬಾಗಿಲು ತೆರೆ','ಹೂವು ಹಾಕು','ಪ್ರಸಾದ'],
+ th:{bg:'#4a1206',bg2:'#8a2a0c',tx:'#fff4dc',acc:'#ffb02e',acc2:'#ff6f61',hf:'Noto Serif Kannada'},amb:'petals',fin:'petal',cols:['#ffb02e','#ff6f61','#fff4dc','#f4c542','#e0344a'],icon:'modak',
+ n:'ಅರ್ಜುನ್',f:'ನಿನ್ನ ದೋಸ್ತ್',
+ intro:{k:'doors',bt:'ಗೌರಿ<br>ಗಣೇಶ',h:'ಗಣಪ ಬಂದ, ಬಾ {n}!',p:'ಮಂಟಪದ ಬಾಗಿಲು ತೆರೆ...',b:'ಬಾಗಿಲು ತೆರೆ'},
+ tones:{poetry:['ಗೌರಿ ಗಣೇಶ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು {n}','ವಿಘ್ನಗಳೆಲ್ಲ ದೂರಾಗಲಿ, ಹಿಡಿದ ಕೆಲಸವೆಲ್ಲ ಸುಗಮವಾಗಲಿ.'],
+  filmy:['{n}, ಈ ವರ್ಷ ನಿನ್ ಲೈಫ್‌ಗೆ ಗಣಪನ ಮಾಸ್ ಬ್ಲೆಸ್ಸಿಂಗ್!','ಅಡ್ಡಿ ಆತಂಕ ಎಲ್ಲಾ ಔಟ್, ಸಕ್ಸಸ್ ಮಾತ್ರ ಇನ್.'],
+  meme:['ಮೋದಕ ಗಣಪನಿಗೆ ನೈವೇದ್ಯ, ಉಳಿದಿದ್ದು ನಮಗೆ 😄','ಹ್ಯಾಪಿ ಗಣೇಶ ಹಬ್ಬ {n}! ಕಡುಬಿನ ಪಾಲು ಮರೀಬೇಡ.'],
+  slang:['ಹ್ಯಾಪಿ ಗಣೇಶ ಹಬ್ಬ {n}, ಫುಲ್ ಹಬ್ಬದ ವೈಬ್ ಗುರು!','ಪೆಂಡಾಲ್ ಸುತ್ತೋದು ಯಾವಾಗ? ಗ್ಯಾಂಗ್ ರೆಡಿ.']},
+ hero:'akshate',hl:'ಗಣಪ',hk:'ಮಂಟಪದ ಮೇಲೆ ಒತ್ತಿ ಹೂವು ಹಾಕು',hc:'ಹೂವು',hd:'ಗಣಪ ಖುಷಿಯಾದ! ವಿಘ್ನಗಳೆಲ್ಲ ದೂರ 🙏',lH:'ಹಬ್ಬಕ್ಕೆ ಒಂದಿಷ್ಟು ಮಾತು...',
+ L:['ಪ್ರೀತಿಯ {n},','ಗಣಪನನ್ನ ಮನೆಗೆ ಕರ್ಕೊಂಡು ಬರೋ ಸಂಭ್ರಮ, ಗೌರಿ ಹಬ್ಬದ ಬಾಗಿನ, ಕಡುಬು-ಮೋದಕದ ಘಮ, ರಾತ್ರಿ ಬೀದಿ ಬೀದಿ ಪೆಂಡಾಲ್ ಸುತ್ತೋದು — ಈ ಹಬ್ಬ ಬಂದ್ರೆ ಊರೇ ಹಬ್ಬ.','ಈ ವರ್ಷ ನಿನ್ನ ದಾರಿಯಲ್ಲಿರೋ ಅಡ್ಡಿಗಳೆಲ್ಲ ದೂರಾಗಲಿ. ಹೊಸ ಕೆಲಸ, ಹೊಸ ಕನಸು ಎಲ್ಲಾ ಸುಗಮವಾಗಿ ನಡೀಲಿ.','ಮನೆ ತುಂಬಾ ಸಿಹಿ, ಮನಸ್ಸು ತುಂಬಾ ಭಕ್ತಿ, ಬದುಕು ತುಂಬಾ ಖುಷಿ.'],
+ sig:'— {f}',gH:'ಹಬ್ಬದ ನೆನಪುಗಳು',caps:['ಗಣಪನ ಆಗಮನ','ಗೌರಿ ಬಾಗಿನ','ಮಂಟಪ','ಕಡುಬು ಮೋದಕ','ಪೆಂಡಾಲ್','ವಿಸರ್ಜನೆ'],
+ sH:'ಗಣಪನ ಮೂರು ಪ್ರಸಾದ',sk:'gifts',
+ S:[{n:'ಮೋದಕ',g:'#fff4dc',r:'#ff6f61',t:'ಬದುಕು ಮೋದಕದ ಹೂರಣದ ಹಾಗೆ ಸಿಹಿಯಾಗಿರಲಿ.'},{n:'ಗರಿಕೆ',g:'#8fd16a',r:'#ffb02e',t:'ಗರಿಕೆಯಂತೆ ಎಲ್ಲೆಡೆ ಹಬ್ಬಿ ಬೆಳೆ, ಸದಾ ಹಸಿರಾಗಿರು.'},{n:'ಆಶೀರ್ವಾದ',g:'#ffb02e',r:'#8a2a0c',t:'ಹಿಡಿದ ಕೆಲಸವೆಲ್ಲ ನಿರ್ವಿಘ್ನವಾಗಿ ಮುಗಿಯಲಿ.'}],
+ fH:'ವಿಘ್ನಗಳೆಲ್ಲ ದೂರ, ಸಂಭ್ರಮ ಮಾತ್ರ ಹತ್ತಿರ!',fB:'ಗೌರಿ ಗಣೇಶ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು {n} 🌺'},
+
+dasara:{kn:'ದಸರಾ',en:'Dasara',tags:['ಮೊದಲ ದೀಪ','ಅರಮನೆ ದೀಪ','ಒಂಬತ್ತು ದಿನ'],
+ th:{bg:'#1b0b2e',bg2:'#3e1a5e',tx:'#fff3d6',acc:'#ffcf6b',acc2:'#ff8f5c',hf:'Noto Serif Kannada'},amb:'embers',fin:'spark',cols:['#ffcf6b','#ff8f5c','#fff3d6','#ff4fa3','#7fe0ff'],icon:'palace',
+ n:'ದೀಪಾ',f:'ನಿನ್ನ ಗೆಳತಿ',
+ intro:{k:'diya',h:'ನಾಡಹಬ್ಬಕ್ಕೆ ಬಾ {n}',p:'ಮೊದಲ ದೀಪ ನೀನೇ ಹಚ್ಚು...',b:'ದೀಪ ಹಚ್ಚು'},
+ tones:{poetry:['ನಾಡಹಬ್ಬ ದಸರಾದ ಶುಭಾಶಯಗಳು {n}','ಒಳ್ಳೆಯದು ಗೆಲ್ಲುವ ಈ ಹಬ್ಬ ನಿನ್ನ ಬದುಕಲ್ಲೂ ಗೆಲುವು ತರಲಿ.'],
+  filmy:['{n}, ಇದು ನಾಡಹಬ್ಬದ ಗ್ರ್ಯಾಂಡ್ ಕ್ಲೈಮ್ಯಾಕ್ಸ್!','ಕೆಟ್ಟದ್ದು ಔಟ್, ಒಳ್ಳೆಯದೇ ಹೀರೋ. ಈ ಸಲ ನಿನ್ನದೇ ವಿಜಯ.'],
+  meme:['ಅರಮನೆ ಲೈಟಿಂಗ್ ನೋಡೋಕೆ ಹೋಗಿ ಟ್ರಾಫಿಕ್‌ನಲ್ಲೇ ಹಬ್ಬ ಮುಗಿತು 😄','ಹ್ಯಾಪಿ ದಸರಾ {n}! ಈ ಸಲ ಬೇಗ ಹೊರಡೋಣ.'],
+  slang:['ಹ್ಯಾಪಿ ದಸರಾ {n}, ಫುಲ್ ರಾಯಲ್ ವೈಬ್ ಗುರು!','ಬೊಂಬೆ, ಲೈಟಿಂಗ್, ಜಂಬೂ ಸವಾರಿ, ಎಲ್ಲಾ ಸಕ್ಕತ್.']},
+ hero:'diyas',hk:'ಒಂದೊಂದೇ ದೀಪ ಒತ್ತಿ ಅರಮನೆ ಬೆಳಗಿಸು',hd:'ಅರಮನೆ ಬೆಳಗಿತು! ✨',lH:'ನಾಡಹಬ್ಬಕ್ಕೆ ಒಂದಿಷ್ಟು ಮಾತು...',
+ L:['ಪ್ರೀತಿಯ {n},','ಮನೆಯಲ್ಲಿ ಬೊಂಬೆ ಕೂರಿಸೋದು, ಪಟ್ಟದ ಬೊಂಬೆಗಳಿಗೆ ಹೊಸ ಬಟ್ಟೆ, ಆಯುಧ ಪೂಜೆಗೆ ಸ್ಕೂಟರ್‌ಗೂ ಹೂವಿನ ಹಾರ, ವಿಜಯದಶಮಿಗೆ ಬನ್ನಿ ಕೊಡೋದು — ದಸರಾ ಅಂದ್ರೆ ಒಂದಲ್ಲ, ಹತ್ತು ಹಬ್ಬ.','ಈ ವರ್ಷ ನಿನ್ನ ಎಲ್ಲಾ ಹೋರಾಟಗಳಲ್ಲೂ ಗೆಲುವು ನಿನ್ನದಾಗಲಿ. ಒಳ್ಳೆ ಮನಸ್ಸು ಯಾವಾಗಲೂ ಗೆಲ್ಲುತ್ತೆ.','ಬನ್ನಿ ತಗೊಂಡು ಬಂಗಾರದ ಹಾಗೆ ಇರು!'],
+ sig:'— {f}',gH:'ಹಬ್ಬದ ನೆನಪುಗಳು',caps:['ಬೊಂಬೆ ಕೂರಿಸೋದು','ಅರಮನೆ ಲೈಟಿಂಗ್','ಆಯುಧ ಪೂಜೆ','ಜಂಬೂ ಸವಾರಿ','ಬನ್ನಿ ವಿನಿಮಯ','ಕುಟುಂಬ'],
+ sH:'ನವರಾತ್ರಿ: ಒಂಬತ್ತು ದಿನ, ಒಂಬತ್ತು ಹಾರೈಕೆ',sk:'steps',stl:'ನೇ ದಿನ',sti:'diya',
+ S:['ಧೈರ್ಯ ಸದಾ ಜೊತೆಗಿರಲಿ.','ಮನೆಯಲ್ಲಿ ನೆಮ್ಮದಿ ಇರಲಿ.','ಓದು, ಕಲಿಕೆ ನಿಲ್ಲದಿರಲಿ.','ಕೆಲಸದಲ್ಲಿ ಯಶಸ್ಸು ಸಿಗಲಿ.','ಆರೋಗ್ಯ ಗಟ್ಟಿಯಾಗಿರಲಿ.','ಗೆಳೆಯರ ಬಳಗ ದೊಡ್ಡದಾಗಲಿ.','ಕೋಪ ಕಡಿಮೆ, ನಗು ಜಾಸ್ತಿ ಆಗಲಿ.','ಕಷ್ಟದಲ್ಲಿರೋರಿಗೆ ಕೈ ಚಾಚುವ ಮನಸ್ಸು ಇರಲಿ.','ಪ್ರತಿ ಹೋರಾಟದಲ್ಲೂ ವಿಜಯ ನಿನ್ನದಾಗಲಿ.'],
+ fH:'ವಿಜಯದಶಮಿಯ ಗೆಲುವು ನಿನ್ನ ಪ್ರತಿ ದಿನದಲ್ಲೂ ಇರಲಿ!',fB:'ನಾಡಹಬ್ಬ ದಸರಾದ ಶುಭಾಶಯಗಳು {n} 🪔'}
+
+};
+const ORDER=['birthday','deepavali','ugadi','sankranti','rajyotsava','wedding','thanks','newjob','exam','gruha','anniv','getwell','baby','ganesha','dasara'];
+const ALIAS={anniversary:'anniv',congrats:'newjob'};const tidOf=x=>T[x]?x:ALIAS[x]||'';
+
+/* ---------- sound (synthesised) ---------- */
+let AC,snd=true;
+function ac(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.state==='suspended'&&AC.resume()}catch(e){}return AC}
+function tone(f,d=.25,type='sine',v=.08,at=0){if(!snd)return;const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d)}
+function noise(d=.5,v=.15){if(!snd)return;const c=ac();if(!c)return;const n=c.sampleRate*d,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(R()*2-1)*(1-i/n)*.4;const s=c.createBufferSource(),g=c.createGain();g.gain.value=v;s.buffer=b;s.connect(g).connect(c.destination);s.start()}
+const chime=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.5,'sine',.07,i*.1));
+const bell=()=>{tone(880,1.4,'sine',.06);tone(1320,1,'sine',.03,.02);tone(660,1.6,'triangle',.03)};
+const pop=()=>tone(220,.12,'triangle',.12);
+$('#snd').onclick=e=>{snd=!snd;e.currentTarget.setAttribute('aria-pressed',snd);$('#wave').style.display=snd?'':'none';if(snd){ac();chime()}};
+
+/* ---------- ambient canvas ---------- */
+const amb=$('#amb'),ax=amb.getContext('2d');let A=[],aT='',W=innerWidth,H=innerHeight;
+function aSize(){W=amb.width=innerWidth;H=amb.height=innerHeight;fxc.width=W;fxc.height=H;seedA()}
+function seedA(){const n=aT==='stars'?Math.min(110,W/4):aT?Math.min(26,W/16):0;A=Array.from({length:n},()=>({x:R()*W,y:R()*H,r:R()*1.4+.3,p:R()*6,v:R()*.4+.15,s:R()*.6+.6,a:R()*6}))}
+function heartPath(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.3);c.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);c.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);c.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);c.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);c.fill()}
+(function aLoop(t){requestAnimationFrame(aLoop);ax.clearRect(0,0,W,H);if(!aT)return;
+ for(const s of A){ax.globalAlpha=1;
+  if(aT==='stars'||aT==='sparkle'){s.y-=s.v*.3;if(s.y<0)s.y=H;ax.globalAlpha=.3+.6*Math.abs(Math.sin(t/1200+s.p));ax.fillStyle=aT==='stars'?(s.r>1.1?'#ffe9b0':'#fff'):['#ffcf3f','#7fe0ff','#ff7d9c'][Math.floor(s.p)%3];ax.beginPath();ax.arc(s.x,s.y,aT==='sparkle'?s.r*1.4:s.r,0,7);ax.fill()}
+  else if(aT==='embers'){s.y-=s.v*1.2;s.x+=Math.sin(t/900+s.p)*.3;if(s.y<-10){s.y=H+10;s.x=R()*W}ax.globalAlpha=.25+.5*Math.abs(Math.sin(t/700+s.p));ax.fillStyle='#ffb02e';ax.beginPath();ax.arc(s.x,s.y,s.r*1.5,0,7);ax.fill()}
+  else if(aT==='hearts'){s.y-=s.v*.8;s.x+=Math.sin(t/1100+s.p)*.3;if(s.y<-20){s.y=H+20;s.x=R()*W}ax.globalAlpha=.18;ax.fillStyle='#ff8fa8';heartPath(ax,s.x,s.y,10*s.s+4)}
+  else{s.y+=s.v*.9;s.x+=Math.sin(t/1300+s.p)*.5;s.a+=.01;if(s.y>H+20){s.y=-20;s.x=R()*W}ax.save();ax.translate(s.x,s.y);ax.rotate(s.a);ax.globalAlpha=.45;
+   if(aT==='petals'){ax.fillStyle=s.p>3?'#ff9f43':'#f4c542';ax.beginPath();ax.ellipse(0,0,6*s.s,3.4*s.s,0,0,7);ax.fill()}
+   else{ax.fillStyle=s.p>3?'#3f9a3c':'#6fb34a';ax.beginPath();ax.ellipse(0,0,10*s.s,3.6*s.s,0,0,7);ax.fill()}ax.restore()}}})(0);
+
+/* ---------- particles ---------- */
+const fxc=$('#fx'),cx=fxc.getContext('2d');let P=[],run=false,COL=['#d4b06a','#f2b6c4','#fff'],SHAPE='rect';
+function burst(x=W/2,y=H/2,n=120,o={}){const sh=o.shape||SHAPE,cols=o.cols||COL,sp=o.speed||9;for(let i=0;i<n;i++){const a=o.dir!=null?o.dir+(R()-.5)*(o.spread||1):R()*Math.PI*2,v=R()*sp+(o.min??3);P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(o.up??6),w:R()*8+4,h:R()*5+3,r:R()*6,vr:R()*.3-.15,c:cols[i%cols.length],l:1,s:sh,g:o.grav??.22,d:o.dec??.004})}go()}
+function fire(x,y){burst(x,y,70,{shape:'spark',speed:5,min:1,up:0,grav:.04,dec:.011});tone(140,.3,'triangle',.08);setTimeout(()=>noise(.4,.08),80)}
+function go(){if(run)return;run=true;(function f(){cx.clearRect(0,0,W,H);P=P.filter(p=>p.l>0&&p.y<H+20);for(const p of P){p.vy+=p.g;p.vx*=.99;if(p.s==='petal'||p.s==='leaf'||p.s==='heart'||p.s==='grain'){p.vx*=.97;p.vy=Math.min(p.vy,2.6)}p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=p.d;cx.save();cx.globalAlpha=Math.min(1,p.l*2);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;
+  if(p.s==='petal'){cx.beginPath();cx.ellipse(0,0,p.w*.8,p.h*.7,0,0,7);cx.fill()}
+  else if(p.s==='leaf'){cx.beginPath();cx.ellipse(0,0,p.w*1.3,p.h*.6,0,0,7);cx.fill()}
+  else if(p.s==='heart'){heartPath(cx,0,-p.w/2,p.w*1.4)}
+  else if(p.s==='grain'){cx.beginPath();cx.ellipse(0,0,3.2,1.6,0,0,7);cx.fill()}
+  else if(p.s==='spark'){cx.globalCompositeOperation='lighter';cx.beginPath();cx.arc(0,0,2.2,0,7);cx.fill();cx.globalAlpha*=.3;cx.beginPath();cx.arc(0,0,6,0,7);cx.fill()}
+  else cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}if(P.length)requestAnimationFrame(f);else{run=false;cx.clearRect(0,0,W,H)}})()}
+function sparkle(x,y,c,k){const s=document.createElement('div');s.className='spark';s.style.cssText=`left:${x}px;top:${y}px;background:${c};box-shadow:0 0 10px ${c}`;document.body.appendChild(s);const a=k/16*Math.PI*2+R(),dist=60+R()*70;s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist-40}px) scale(0)`,opacity:0}],{duration:1100,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>s.remove()}
+aSize();addEventListener('resize',aSize);
+
+/* ---------- state ---------- */
+let tid='birthday',D=null,mode='edit',gen=0,IV=[],TH=null,opened=false;
+const PH={};
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function newD(id){const t=T[id];return {t:id,n:t.n,f:t.f,o:'poetry',L:null,d:t.d||''}}
+const sub=(s,d=D)=>s.replaceAll('{n}',d.n).replaceAll('{f}',d.f);
+const fx=s=>s.replaceAll('{n}',esc(D.n)).replaceAll('{f}',esc(D.f));
+const photos=()=>PH[tid]||(PH[tid]=Array(6).fill(''));
+const later=(fn,ms)=>{const g=gen;const h=setTimeout(()=>{if(g===gen)fn()},ms);IV.push(()=>clearTimeout(h))};
+const every=(fn,ms)=>{const h=setInterval(fn,ms);IV.push(()=>clearInterval(h))};
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.2});
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
+
+/* ---------- gallery ---------- */
+function renderHome(){mch('#hMch','ಯಾರಿಗೆ ವಿಶ್ ಮಾಡ್ತಿದೀಯ '+cl()+'? ಒಂದು ಪುಟ ಆರಿಸು, ಹೆಸರು ಹಾಕು, ಲಿಂಕ್ ಕಳ್ಸು. ಅವರು ತೆರೆದಾಗ ಸರ್ಪ್ರೈಸ್ ಶುರು!');
+ $('#grid').innerHTML=ORDER.map(id=>{const t=T[id];return `<a class="card" href="#t-${id}"><div class="pv" style="--c1:${t.th.bg};--c2:${t.th.bg2}">${t.badge?`<span class="badge">${t.badge}</span>`:''}${SV[t.icon]}</div><div class="bd"><b>${t.kn}</b><small>${t.en}</small><div class="chips">${t.tags.map(x=>`<span>${x}</span>`).join('')}</div></div></a>`}).join('')}
+
+/* ---------- build template ---------- */
+function teardown(){gen++;IV.forEach(f=>f());IV=[];if(TH){try{TH.dispose()}catch(e){}TH=null}P=[];hideLb();document.body.classList.remove('locked')}
+function setTheme(t){const r=document.documentElement.style;for(const[k,v]of Object.entries(t.th))r.setProperty('--'+k,k==='hf'?`'${v}'`:v);document.body.style.background=t.th.bg;aT=t.amb;seedA();COL=t.cols;SHAPE=t.fin}
+
+function introHTML(t){const i=t.intro;let p='';
+ if(i.k==='envelope')p=`<div class="piece env" id="env" role="button" tabindex="0" aria-label="ಲಕೋಟೆ ತೆರೆಯಿರಿ"><div class="env-back paper"></div><div class="letter hand">${fx('{n}ಗೆ,')}<br>ಪ್ರೀತಿಯಿಂದ ❤</div><div class="pocket paper"></div><div class="flap paper"></div><div class="seal hand">${esc(first(D.n))}</div></div>`;
+ if(i.k==='doors')p=`<div class="piece doors" id="env" role="button" tabindex="0" aria-label="ಬಾಗಿಲು ತೆರೆಯಿರಿ"><div class="behind"><span>${i.bt||'ಶುಭ<br>ವಿವಾಹ'}</span></div><div class="door l"><i></i></div><div class="door r"><i></i></div><div class="toran">${TORAN}</div></div>`;
+ if(i.k==='diya')p=`<div class="piece diya1" id="env" role="button" tabindex="0" aria-label="ದೀಪ ಹಚ್ಚಿ">${DIYA}</div>`;
+ if(i.k==='scroll')p=`<div class="piece scroll" id="env" role="button" tabindex="0" aria-label="ಸುರುಳಿ ಬಿಚ್ಚಿ"><b class="rod"></b><div class="sp paper hand"><div>${fx(i.sc)}</div></div><b class="rod"></b></div>`;
+ if(i.k==='locket'){const ph=photos(),sl=(k,ch)=>`<span>${ph[k]?`<img src="${ph[k]}" alt="">`:esc(ch)}</span>`;p=`<div class="piece locket" id="env" role="button" tabindex="0" aria-label="ಲಾಕೆಟ್ ತೆರೆಯಿರಿ"><i class="chain"></i><div class="lk"><div class="lk-in">${sl(0,first(D.n))}${sl(1,'❤')}</div><div class="lk-lid"><svg viewBox="0 0 100 92"><path d="${HEART}" fill="none" stroke="#8a5d17" stroke-width="4"/><path d="${HEART}" fill="#ffffff22" transform="translate(12 11) scale(.76)"/></svg></div></div></div>`}
+ if(i.k==='scratch')p=`<div class="piece scratch" id="env"><div class="prize">${SV[t.icon]||SV.trophy}<span>${i.pz||'ಅಭಿನಂದನೆಗಳು'}<br>${esc(D.n)}!</span></div><canvas id="scr" aria-label="ಗೀರಿ ನೋಡಿ"></canvas></div>`;
+ return `<div id="intro"><h1>${fx(i.h)}</h1><p class="hand">${fx(i.p)}</p>${p}<button class="gold-btn" id="openBtn">${i.b}</button></div>`}
+
+function heroHTML(t){const tn=t.tones[D.o]||t.tones.poetry;let c='';
+ if(t.hero==='cake')c=`<div class="cake-wrap" id="cake" role="button" tabindex="0" aria-label="ಮೇಣದಬತ್ತಿಗಳನ್ನು ಆರಿಸಿ"><canvas id="c3d" aria-hidden="true"></canvas></div><p class="hand tip" id="rotTip">← ಎಳೆದು ಕೇಕ್ ತಿರುಗಿಸು →</p><p id="hint" class="hand" aria-live="polite">ಮೇಣದಬತ್ತಿಗಳನ್ನು ಒತ್ತು ಅಥವಾ ಊದು!</p><div class="ctrl"><button class="gold-btn" id="blow">💨 ಊದು</button><button class="ghost" id="relight">ಮತ್ತೆ ಹಚ್ಚು</button></div>`;
+ if(t.hero==='akshate')c=`<div class="stage${t.stg?' st2':''}" id="stage" role="button" tabindex="0" aria-label="${esc(t.hk||'ಅಕ್ಷತೆ ಹಾಕಿ')}">${t.stg?SV[t.stg]:MANTAPA}<div class="couple">${esc(t.hl||D.n)}</div></div><p id="hint" class="hand" aria-live="polite">${t.hk||'ಅಕ್ಷತೆ ಹಾಕಲು ಮಂಟಪದ ಮೇಲೆ ಒತ್ತಿ'}</p><div class="ctrl"><span class="cnt" id="cnt">${t.hc||'ಆಶೀರ್ವಾದ'}: ೦</span></div>`;
+ if(t.hero==='diyas')c=`<div class="dwrap"><div class="rg">${RANGOLI}</div><div class="diyas" id="diyas">${Array.from({length:7},(_,i)=>`<button style="--y:${(3-Math.abs(i-3))*10}px" aria-label="ಹಣತೆ ${kd(i+1)}">${DIYA}</button>`).join('')}</div></div><p id="hint" class="hand" aria-live="polite">${t.hk||'ಒಂದೊಂದೇ ಹಣತೆ ಒತ್ತಿ ಹಚ್ಚು'}</p><div class="ctrl"><button class="gold-btn" id="allD">ಎಲ್ಲಾ ಹಚ್ಚು</button><button class="ghost" id="rstD">ಆರಿಸು</button></div>`;
+ if(t.hero==='bowl')c=`<div class="uruli" id="uruli"><svg viewBox="0 0 120 90" id="bowl"><ellipse cx="60" cy="26" rx="46" ry="12" fill="#5a3416"/><g id="mix"></g><path d="M14 26 Q16 70 60 70 Q104 70 106 26 Q60 42 14 26Z" fill="#c9962f"/><path d="M24 44 Q60 60 96 44" stroke="#8a5d17" stroke-width="2" fill="none"/><ellipse cx="60" cy="26" rx="46" ry="12" fill="none" stroke="#e8bd55" stroke-width="4"/><ellipse cx="60" cy="74" rx="20" ry="4" fill="#8a5d17"/></svg></div><div class="taste" id="taste" aria-live="polite"></div><div class="ings" id="ings">${(t.ing||ING).map((g,i)=>`<button class="ing" data-i="${i}"><svg viewBox="0 0 48 48">${g.i}</svg>${g.k}<small>${g.s}</small></button>`).join('')}</div><p id="hint" class="hand" aria-live="polite">${t.hk||'ಒಂದೊಂದೇ ರುಚಿ ಒತ್ತಿ ಬೇವು-ಬೆಲ್ಲ ಮಾಡು'}</p>`;
+ if(t.hero==='heart')c=`<div class="hheart" id="hh" role="button" tabindex="0" aria-label="ಹೃದಯ ತುಂಬಿಸಿ"><svg viewBox="0 0 100 92"><defs><clipPath id="hc"><path d="${HEART}"/></clipPath></defs><path d="${HEART}" fill="#ffffff10"/><rect id="hfill" x="0" y="92" width="100" height="92" fill="var(--acc2)" clip-path="url(#hc)"/><path d="${HEART}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0 7"/></svg></div><p id="hint" class="hand" aria-live="polite">${t.hk||'ಹೃದಯದ ಮೇಲೆ ಒತ್ತಿ ಹಿಡಿ'}</p><p class="slabel" id="slab"></p><div class="since" id="since"></div>`;
+ if(t.hero==='trophy')c=`<div class="tro" id="tro" role="button" tabindex="0" aria-label="ಟ್ರೋಫಿ ಒತ್ತಿ">${SV.trophy}</div><div class="meter" aria-hidden="true"><i id="mfill"></i></div><p id="hint" class="hand" aria-live="polite">ಟ್ರೋಫಿ ಒತ್ತಿ ಒತ್ತಿ ಹುರಿದುಂಬಿಸು!</p>`;
+ return `<section id="hero"><h1 class="rv">${fx(tn[0])}</h1><p class="sub rv hand">${fx(tn[1])}</p>${c}</section>`}
+
+function letterHTML(t){const L=D.L?D.L.map(esc):t.L.map(fx);return `<section id="letter"><h2 class="rv">${t.lH}</h2><div class="note rv"><i class="tape" aria-hidden="true"></i>${L.map(p=>`<p>${p}</p>`).join('')}<p class="sig">${fx(t.sig)}</p></div></section>`}
+function galleryHTML(t){return `<section id="gallery"><h2 class="rv">${t.gH}</h2><div class="rail" id="rail" tabindex="0" aria-label="ಫೋಟೋ ಗ್ಯಾಲರಿ"></div><div class="rail-nav"><button class="ghost" id="rp" aria-label="ಹಿಂದಿನ ಫೋಟೋ">‹</button><button class="ghost" id="rn" aria-label="ಮುಂದಿನ ಫೋಟೋ">›</button></div></section>`}
+function surpriseHTML(t){let c='';
+ if(t.sk==='gifts')c='<div class="gifts" id="gifts"></div>';
+ if(t.sk==='steps')c=`<div class="steps" id="steps">${t.S.map((s,i)=>`<div class="stp ${i%2?'r':'l'}${i?'':' nx'}"><button class="foot${t.sti?' fd':''}" aria-label="${kd(i+1)}${t.stl||'ನೇ ಹೆಜ್ಜೆ'}">${t.sti?DIYA:FOOT}</button><div class="smsg"><b>${kd(i+1)}${t.stl||'ನೇ ಹೆಜ್ಜೆ'}</b><span class="hand">${s}</span></div></div>`).join('')}</div>`;
+ if(t.sk==='lanterns')c=`<div class="lans">${t.S.map(s=>`<div class="gcol lcol"><button class="lan" style="--c:${s.c}" aria-label="${s.n} ${t.lsn||'ಆಕಾಶಬುಟ್ಟಿ'}">${t.ls==='kite'?KITE:LANTERN}</button><div class="gname">${s.n}</div><div class="gmsg hand">${s.t}</div></div>`).join('')}</div>`;
+ if(t.sk==='reasons')c=`<div class="deck" id="deck">${t.S.map((s,i)=>`<button class="rc" style="--rot:${(R()*6-3).toFixed(1)}deg;--k:${i};z-index:${t.S.length-i}"><small>${t.rl||'ಕಾರಣ'} ${kd(i+1)}</small><p class="hand">${s}</p></button>`).join('')}</div><div class="dnav"><p class="hand tip" id="dh">ಕಾರ್ಡ್ ಒತ್ತು, ಮುಂದಿನದು ನೋಡು</p><button class="ghost" id="dr" hidden>ಮತ್ತೆ ನೋಡು</button></div>`;
+ return `<section id="surprise"><h2 class="rv">${t.sH}</h2>${c}</section>`}
+function finalHTML(t){const ic=t.icon==='cake'||t.icon==='locket'?`<svg class="ico" viewBox="0 0 100 92" aria-hidden="true"><path d="${HEART}" fill="var(--acc2)"/></svg>`:SV[t.icon].replace('<svg','<svg class="ico" aria-hidden="true"');
+ return `<section id="final">${ic}<h2 class="rv">${fx(t.fH)}</h2><p class="big rv hand">${fx(t.fB)}</p><button class="gold-btn" id="again">ಮತ್ತೊಮ್ಮೆ ನೋಡೋಣ</button>${mode==='view'?`<a class="mk" href="${APP?MAIN:BASE}"${APP?'':' target="_blank" rel="noopener"'}>ನೀವೂ ಒಂದು ವಿಶ್ ಮಾಡಿ · ಲಿಪಿ</a>`:''}</section>`}
+
+function build(skipIntro){teardown();const t=T[tid];setTheme(t);opened=false;
+ $('#home').hidden=true;$('#tp').hidden=false;$('#bar').hidden=false;
+ $('#editB').hidden=$('#shareB').hidden=$('#back').hidden=mode==='view';
+ $('#tp').innerHTML=introHTML(t)+'<main id="main">'+heroHTML(t)+letterHTML(t)+galleryHTML(t)+surpriseHTML(t)+finalHTML(t)+'</main>';
+ let wi=0;$$('.note p').forEach(p=>{p.innerHTML=p.textContent.trim().split(/\s+/).map(w=>`<span class="w" style="--i:${wi++};--y:${(R()*3-1.5).toFixed(1)}px;--r:${(R()*3-1.5).toFixed(1)}deg">${esc(w)}</span>`).join(' ')});
+ initIntro(t);HERO[t.hero](t);initGallery(t);SUR[t.sk](t);initFinal(t);
+ if(skipIntro){opened=true;$('#intro').classList.add('gone');showMain(t,true)}else{document.body.classList.add('locked');scrollTo(0,0)}}
+
+/* ---------- intro ---------- */
+function showMain(t,quiet){$('#main').classList.add('show');$('#intro').classList.add('gone');document.body.classList.remove('locked');if(!quiet)scrollTo(0,0);$$('.rv').forEach(el=>io.observe(el));if(!quiet)burst(W/2,H*.4,70);
+ if(t.hero==='cake')spawnBalloons();HERO_START[t.hero]&&HERO_START[t.hero]()}
+const HERO_START={};
+function initIntro(t){const k=t.intro.k,env=$('#env');
+ const open=()=>{if(opened)return;opened=true;ac();let d=2000;
+  if(k==='envelope'){env.classList.add('open');noise();later(chime,900);d=2700}
+  if(k==='doors'){env.classList.add('open');bell();later(()=>burst(W/2,H*.35,60),900);d=2300}
+  if(k==='diya'){env.classList.add('lit');tone(330,.4,'triangle',.06);later(()=>{$('#intro').classList.add('flood');chime()},600);d=2200}
+  if(k==='scroll'){env.classList.add('open');noise(.8,.1);later(chime,1200);d=3000}
+  if(k==='locket'){env.classList.add('open');tone(1200,.2,'sine',.05);later(chime,700);d=2600}
+  if(k==='scratch'){$('#scr').classList.add('gone');chime();later(()=>burst(W/2,H*.5,120),200);d=2000}
+  later(()=>showMain(t),d)};
+ $('#openBtn').onclick=open;
+ if(k!=='scratch'){env.onclick=open;env.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}}
+ else{const cv=$('#scr'),c=cv.getContext('2d'),r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);cv.width=r.width*dpr;cv.height=r.height*dpr;c.scale(dpr,dpr);
+  const g=c.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#c9ccd3');g.addColorStop(.5,'#f1f2f5');g.addColorStop(1,'#a9adb6');c.fillStyle=g;c.fillRect(0,0,r.width,r.height);
+  c.fillStyle='#0002';for(let i=0;i<400;i++)c.fillRect(R()*r.width,R()*r.height,2,2);c.fillStyle='#555b66';c.font='700 22px "Baloo Tamma 2","Noto Sans Kannada",sans-serif';c.textAlign='center';c.fillText('ಇಲ್ಲಿ ಗೀರು ✨',r.width/2,r.height/2+8);
+  c.globalCompositeOperation='destination-out';c.lineCap='round';c.lineWidth=46;let down=false,lx=0,ly=0,n=0;
+  const pt=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  cv.onpointerdown=e=>{down=true;[lx,ly]=pt(e);cv.setPointerCapture(e.pointerId);ac()};
+  cv.onpointermove=e=>{if(!down||opened)return;const[x,y]=pt(e);c.beginPath();c.moveTo(lx,ly);c.lineTo(x,y);c.stroke();lx=x;ly=y;if(++n%6===0){noise(.05,.05);const d=c.getImageData(0,0,cv.width,cv.height).data;let clr=0,tot=0;for(let i=3;i<d.length;i+=64){tot++;if(d[i]<100)clr++}if(clr/tot>.5)open()}};
+  cv.onpointerup=cv.onpointercancel=()=>down=false}}
+
+/* ---------- heroes ---------- */
+function spawnBalloons(){const h=$('#hero');if(h.querySelector('.balloon'))return;['#e0607e','#d4b06a','#7fb2e5','#f2b6c4','#9b7fe0','#f6ecd6'].forEach((c,i)=>{const b=document.createElement('div');b.className='balloon';b.style.cssText=`--c:${c};left:${6+i*16}%;animation-duration:${14+i*2.5}s;animation-delay:${-i*3}s;opacity:.85`;h.appendChild(b)})}
+let threeP=null;
+function loadThree(){return threeP||(threeP=new Promise((ok,no)=>{if(window.THREE)return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)}))}
+const HERO={
+cake(t){const g=gen,cake=$('#cake'),OUT=[0,0,0,0,0];let lit=5,moved=0,wobT=0;const st={get wob(){return wobT},set wob(v){wobT=v}};
+ const flames2d=()=>$$('#cake .flame');
+ function snuff(i){if(OUT[i])return;OUT[i]=1;lit--;const f=flames2d()[i];f&&f.classList.add('out');tone(300-lit*40,.2,'triangle',.07);
+  if(!lit){$('#hint').textContent=`ಹ್ಯಾಪಿ ಬರ್ತ್‌ಡೇ ${D.n}! 🎉`;chime();const r=cake.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.3,180)}}
+ function wobble(){wobT=1;cake.classList.remove('wob');void cake.offsetWidth;cake.classList.add('wob')}
+ cake.onclick=()=>{if(moved>6)return;wobble();const i=OUT.indexOf(0);if(i>-1)snuff(i)};
+ cake.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cake.click()}};
+ $('#blow').onclick=()=>{if(!lit)return;noise(.7,.2);wobble();OUT.forEach((_,i)=>later(()=>snuff(i),200+i*170))};
+ $('#relight').onclick=()=>{OUT.fill(0);lit=5;flames2d().forEach(f=>f.classList.remove('out'));$('#hint').textContent='ಮೇಣದಬತ್ತಿಗಳನ್ನು ಒತ್ತು ಅಥವಾ ಊದು!';tone(660,.2)};
+ const fallback=()=>{if(g!==gen)return;$('#c3d').remove();$('#rotTip').hidden=true;const xs=[38,49,60,71,82],cc=['#ff9eb5','#b7a3ff','#ffd66b','#8fe0c0','#ff9eb5'];
+  cake.insertAdjacentHTML('afterbegin',`<svg class="cake2d" viewBox="0 0 120 120"><ellipse cx="60" cy="104" rx="54" ry="8" fill="#f7f3ee"/><rect x="18" y="64" width="84" height="38" rx="6" fill="#c8b0ea"/><path d="M18 72h84" stroke="#dccdf5" stroke-width="4"/><rect x="28" y="40" width="64" height="28" rx="6" fill="#fbd3de"/><path d="M28 46q8 9 16 0t16 0 16 0 16 0" stroke="#f48fb1" stroke-width="5" fill="none" stroke-linecap="round"/>${xs.map((x,i)=>`<rect x="${x-2}" y="${i%2?24:28}" width="4" height="${i%2?17:13}" rx="2" fill="${cc[i]}"/>`).join('')}<g fill="#ffb830">${xs.map((x,i)=>`<ellipse class="flame" cx="${x}" cy="${i%2?18:22}" rx="3" ry="5.5"/>`).join('')}</g></svg>`);
+  const f=flames2d();OUT.forEach((o,i)=>o&&f[i]&&f[i].classList.add('out'))};
+ loadThree().then(()=>{if(g!==gen)return;try{
+ const cv=$('#c3d'),Rn=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});TH=Rn;
+ Rn.setPixelRatio(Math.min(devicePixelRatio,2));Rn.shadowMap.enabled=true;Rn.shadowMap.type=THREE.PCFSoftShadowMap;Rn.outputEncoding=THREE.sRGBEncoding;Rn.toneMapping=THREE.ACESFilmicToneMapping;Rn.toneMappingExposure=1.15;
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,.1,60);cam.position.set(0,4.6,10.5);cam.lookAt(0,2.1,0);
+ sc.add(new THREE.HemisphereLight(0xfff1e8,0xa58bc4,.85));
+ const key=new THREE.DirectionalLight(0xffffff,.95);key.position.set(4,9,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-4,right:4,top:6,bottom:-2});key.shadow.bias=-.0005;sc.add(key);
+ const rim=new THREE.DirectionalLight(0xffd9b0,.5);rim.position.set(-6,4,-5);sc.add(rim);
+ const gr=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.ShadowMaterial({opacity:.4}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;sc.add(gr);
+ const G=new THREE.Group();sc.add(G);
+ const M=(c,r=.55,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+ const add=(g,m,x,y,z,p=G)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+ const PC=[0xf6c9a0,0xa8dcc0,0xf49aa8,0xf3d27a,0xb9a6ea];
+ const sm=M(0xf7f3ee,.22,.05);sm.side=2;
+ add(new THREE.LatheGeometry([[0,0],[1,0],[1,.07],[.55,.15],[.32,.4],[.32,.85],[.7,.95],[2.5,1],[2.62,1.04],[2.62,1.1],[0,1.1]].map(a=>new THREE.Vector2(a[0],a[1])),72),sm,0,0,0);
+ add(new THREE.CylinderGeometry(1.95,1.95,1.1,72),M(0xc8b0ea,.7),0,1.65,0);
+ add(new THREE.CylinderGeometry(1.4,1.4,.95,72),M(0xfbd3de,.65),0,2.675,0);
+ add(new THREE.CylinderGeometry(1.98,1.98,.08,72),M(0xdccdf5,.6),0,2.2,0);
+ add(new THREE.CylinderGeometry(1.43,1.43,.1,72),M(0xf9bfd0,.5),0,3.17,0);
+ const dm=M(0xf48fb1,.4);
+ for(let i=0;i<16;i++){const a=i/16*6.283+R()*.1,h=.25+R()*.5,x=Math.cos(a)*1.42,z=Math.sin(a)*1.42;add(new THREE.CylinderGeometry(.11,.11,h,16),dm,x,3.17-h/2,z);add(new THREE.SphereGeometry(.11,16,12),dm,x,3.17-h,z)}
+ for(let i=0;i<44;i++){const a=i/44*6.283;add(new THREE.SphereGeometry(.075,12,10),M(0xdccdf5,.3),Math.cos(a)*1.98,1.18,Math.sin(a)*1.98)}
+ for(let i=0;i<32;i++){const a=i/32*6.283;add(new THREE.SphereGeometry(.06,12,10),M(0xf9bfd0,.3),Math.cos(a)*1.42,2.23,Math.sin(a)*1.42)}
+ for(let i=0;i<70;i++){const a=R()*6.283,o=add(new THREE.BoxGeometry(.03,.03,.12),M(PC[i%5],.5),Math.cos(a)*1.97,1.35+R()*.8,Math.sin(a)*1.97);o.rotation.set(0,-a,R()*3)}
+ function mac(x,y,z,c,s=1){const g2=new THREE.Group(),m=M(c,.5);add(new THREE.SphereGeometry(.2,24,12),m,0,.07,0,g2).scale.set(1,.4,1);add(new THREE.SphereGeometry(.2,24,12),m,0,-.07,0,g2).scale.set(1,.4,1);add(new THREE.CylinderGeometry(.185,.185,.09,24),M(0xfff6ea,.8),0,0,0,g2);g2.position.set(x,y,z);g2.scale.setScalar(s);g2.rotation.set(R()*.5-.25,R()*3,R()*.5-.25);G.add(g2)}
+ const kiss=(x,y,z)=>add(new THREE.ConeGeometry(.12,.32,16),M(0xfffaf4,.7),x,y,z);
+ for(let i=0;i<10;i++){const a=i/10*6.283;mac(Math.cos(a)*1.62,2.34,Math.sin(a)*1.62,PC[i%5],1.15);const b=a+.31;kiss(Math.cos(b)*1.62,2.38,Math.sin(b)*1.62)}
+ for(let i=0;i<7;i++){const a=i/7*6.283+.2;mac(Math.cos(a)*1.14,3.3,Math.sin(a)*1.14,PC[(i+2)%5],1);const b=a+.45;kiss(Math.cos(b)*1.14,3.35,Math.sin(b)*1.14)}
+ add(new THREE.SphereGeometry(.2,24,16),M(0xd62846,.3),0,3.35,0).scale.set(1,1.1,1);add(new THREE.ConeGeometry(.12,.06,6),M(0x3a9d5d,.6),0,3.58,0);
+ const cvs=document.createElement('canvas');cvs.width=cvs.height=64;const x2=cvs.getContext('2d'),gg=x2.createRadialGradient(32,32,0,32,32,32);gg.addColorStop(0,'rgba(255,200,100,.9)');gg.addColorStop(1,'rgba(255,150,50,0)');x2.fillStyle=gg;x2.fillRect(0,0,64,64);
+ const tex=new THREE.CanvasTexture(cvs),CC=[0xff9eb5,0xb7a3ff,0xffd66b,0x8fe0c0,0xff9eb5],fl=[];
+ const lt=new THREE.PointLight(0xffa550,.9,7,2);lt.position.set(0,4.3,0);G.add(lt);
+ for(let i=0;i<5;i++){const a=i/5*6.283+.6,x=Math.cos(a)*.62,z=Math.sin(a)*.62;
+  add(new THREE.CylinderGeometry(.055,.055,.7,16),M(CC[i],.5),x,3.57,z);add(new THREE.CylinderGeometry(.01,.01,.08,6),M(0x222222),x,3.96,z);
+  const f=new THREE.Group();f.position.set(x,4.1,z);const o=new THREE.Mesh(new THREE.SphereGeometry(.085,16,12),new THREE.MeshBasicMaterial({color:0xffb830}));o.scale.set(1,1.9,1);f.add(o);
+  const c=new THREE.Mesh(new THREE.SphereGeometry(.04,12,10),new THREE.MeshBasicMaterial({color:0xfffbe0}));c.scale.set(1,1.8,1);c.position.y=-.03;f.add(c);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,blending:THREE.AdditiveBlending,depthWrite:false}));sp.scale.set(.9,.9,1);f.add(sp);G.add(f);fl.push(f)}
+ let rot=.4,vel=0,drag=false,lx=0,vis=true;
+ cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;moved=0;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);vel=dx*.012;rot+=vel});
+ ['pointerup','pointercancel'].forEach(ty=>cv.addEventListener(ty,()=>{drag=false}));
+ const vo=new IntersectionObserver(e=>vis=e[0].isIntersecting);vo.observe(cv);IV.push(()=>vo.disconnect());
+ (function L(tt){if(g!==gen)return;requestAnimationFrame(L);if(!vis)return;const w=cv.clientWidth,h=cv.clientHeight,pr=Rn.getPixelRatio();
+  if(w&&cv.width!==Math.round(w*pr)){Rn.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  if(!drag){vel*=.95;rot+=vel+.003}wobT*=.92;const s=1+Math.sin(tt/55)*wobT*.04;G.scale.set(1/s,s,1/s);G.rotation.y=rot;
+  fl.forEach((f,i)=>{const on=!OUT[i];f.visible=on;if(on){const k=1+Math.sin(tt/70+i*2)*.1+Math.sin(tt/37+i)*.05;f.scale.set(1/k,k,1/k);f.rotation.z=Math.sin(tt/160+i)*.08}});
+  lt.intensity=.9*lit/5*(1+Math.sin(tt/60)*.08);Rn.render(sc,cam)})(0);
+ }catch(e){fallback()}}).catch(fallback)},
+
+akshate(t){const st=$('#stage');let n=0;
+ const throwAt=(x,y)=>{ac();n++;$('#cnt').textContent=(t.hc||'ಆಶೀರ್ವಾದ')+': '+kd(n);burst(x,y,22,{shape:'grain',cols:['#f4c542','#ffd84d','#e8b830'],speed:6,up:5,grav:.16});burst(x,y,5,{shape:'petal',cols:['#ff9f43','#e0344a','#fff3dc'],speed:4,up:4,grav:.08});tone(1200+R()*400,.15,'sine',.04);
+  if(n===11){bell();$('#hint').textContent=t.hd||'ಆಶೀರ್ವಾದ ತಲುಪಿತು! ನೂರು ಕಾಲ ಸುಖವಾಗಿರಿ 🙏';for(let k=0;k<6;k++)later(()=>burst(R()*W,-10,26,{speed:2,up:-1,grav:.05,dec:.003}),k*250)}};
+ st.onpointerdown=e=>throwAt(e.clientX,e.clientY);
+ st.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const r=st.getBoundingClientRect();throwAt(r.left+r.width/2,r.top+r.height/2)}}},
+
+diyas(t){const bs=$$('#diyas button');let n=0;
+ const light=b=>{if(b.classList.contains('on'))return;b.classList.add('on');n++;ac();tone(392*Math.pow(1.122,n),.35,'sine',.06);const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.35,10,{shape:'spark',speed:3,min:1,up:2,grav:.03,dec:.02});
+  if(n===7){$('#hero').classList.add('bright');$('#hint').textContent=t.hd||'ಮನೆ ಬೆಳಗಿತು! ✨';later(chime,200);later(()=>fire(W*.3,H*.25),400);later(()=>fire(W*.7,H*.2),900)}};
+ bs.forEach(b=>b.onclick=()=>light(b));
+ $('#allD').onclick=()=>bs.forEach((b,i)=>later(()=>light(b),i*160));
+ $('#rstD').onclick=()=>{bs.forEach(b=>b.classList.remove('on'));n=0;$('#hero').classList.remove('bright');$('#hint').textContent=t.hk||'ಒಂದೊಂದೇ ಹಣತೆ ಒತ್ತಿ ಹಚ್ಚು'}},
+
+bowl(t){let n=0;const mix=$('#mix'),ts=$('#taste');
+ $$('#ings .ing').forEach(b=>b.onclick=()=>{if(b.classList.contains('used'))return;const IG=t.ing||ING,g=IG[b.dataset.i];b.classList.add('used');ac();pop();
+  const s=b.querySelector('svg').getBoundingClientRect(),u=$('#bowl').getBoundingClientRect(),cl=b.querySelector('svg').cloneNode(true);
+  cl.style.cssText=`position:fixed;left:${s.left}px;top:${s.top}px;width:${s.width}px;z-index:61;pointer-events:none`;document.body.appendChild(cl);
+  cl.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${(u.left+u.width/2-s.left-s.width/2)/2}px,${u.top-s.top-80}px) scale(1.1) rotate(90deg)`,offset:.5},{transform:`translate(${u.left+u.width/2-s.left-s.width/2}px,${u.top+u.height*.2-s.top-s.height/2}px) scale(.4) rotate(200deg)`,opacity:.6}],{duration:800,easing:'ease-in'}).onfinish=()=>{cl.remove();if(!document.body.contains(mix))return;
+   for(let k=0;k<9;k++){const a=R()*Math.PI*2,rr=Math.sqrt(R());mix.insertAdjacentHTML('beforeend',`<circle cx="${(60+Math.cos(a)*40*rr).toFixed(1)}" cy="${(26+Math.sin(a)*9*rr).toFixed(1)}" r="${(2+R()*2.5).toFixed(1)}" fill="${g.c}"/>`)}
+   n++;tone(500+n*60,.25,'sine',.06);ts.innerHTML=`<b>${g.k} · ${g.s}</b><br>${g.w}`;ts.classList.add('on');
+   if(n===IG.length){$('#hint').textContent=t.hd||'ಬೇವು-ಬೆಲ್ಲ ರೆಡಿ! ಎಲ್ಲಾ ರುಚಿಗಳಿಂದ ತುಂಬಿದ ವರ್ಷ ನಿನ್ನದಾಗಲಿ.';chime();const r=$('#bowl').getBoundingClientRect();burst(r.left+r.width/2,r.top+20,90)}}})},
+
+heart(t){const hh=$('#hh'),rf=$('#hfill');let v=0,hold=false,done=false;const g=gen;
+ const on=e=>{hold=true;ac();tone(440,.2,'sine',.05);e&&e.preventDefault()},off=()=>hold=false;
+ hh.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(k=>hh.addEventListener(k,off));
+ hh.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();v=Math.min(1,v+.2)}};
+ (function L(){if(g!==gen)return;requestAnimationFrame(L);v=Math.max(0,Math.min(1,v+(hold?.012:done?0:-.004)));rf.setAttribute('y',(92*(1-v)).toFixed(1));
+  if(v>=1&&!done){done=true;hh.classList.add('full');chime();$('#hint').textContent=t.hd||'ಹೃದಯ ತುಂಬಿತು ❤️';const r=hh.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,80,{shape:'heart',speed:7})}})();
+ if(!t.d){$('#slab').textContent='';return}const s=new Date((D.d||t.d)+'T00:00:00');
+ if(isNaN(s)){$('#slab').textContent='';return}
+ $('#slab').textContent=`${kd(s.getDate())}-${kd(s.getMonth()+1)}-${kd(s.getFullYear())} ರಿಂದ ನಾವು ಜೊತೆಯಾಗಿ`;
+ const tick=()=>{const now=new Date();let y=now.getFullYear()-s.getFullYear();const an=new Date(s);an.setFullYear(s.getFullYear()+y);if(an>now){y--;an.setFullYear(s.getFullYear()+y)}y=Math.max(0,y);
+  let ms=Math.max(0,now-an);const dd=Math.floor(ms/864e5);ms%=864e5;const hr=Math.floor(ms/36e5);ms%=36e5;const mi=Math.floor(ms/6e4),se=Math.floor(ms%6e4/1e3);
+  $('#since').innerHTML=[[y,'ವರ್ಷ'],[dd,'ದಿನ'],[hr,'ಗಂಟೆ'],[mi,'ನಿಮಿಷ'],[se,'ಸೆಕೆಂಡ್']].map(([a,b])=>`<div><b>${kd(a)}</b><small>${b}</small></div>`).join('')};
+ tick();every(tick,1000)},
+
+trophy(t){const tr=$('#tro'),mf=$('#mfill');let v=0,won=false;const g=gen;const MS=['ಟ್ರೋಫಿ ಒತ್ತಿ ಒತ್ತಿ ಹುರಿದುಂಬಿಸು!','ಇನ್ನೂ ಜೋರಾಗಿ! 👏','ಸೂಪರ್, ಬಂತು ಬಂತು!','ಇನ್ನೊಂದೇ ಸ್ವಲ್ಪ!'];
+ const hit=()=>{if(won)return;ac();v=Math.min(1,v+.09);tone(300+v*600,.12,'triangle',.08);tr.classList.remove('hit');void tr.offsetWidth;tr.classList.add('hit');const r=tr.getBoundingClientRect();sparkle(r.left+r.width/2,r.top+r.height*.3,COL[Math.floor(R()*COL.length)],Math.floor(R()*16));
+  $('#hint').textContent=MS[Math.min(3,Math.floor(v*4))];
+  if(v>=1){won=true;tr.classList.add('win');$('#hint').textContent=`ಲೆವೆಲ್ ಅಪ್! 🎉 ${D.n} ಗೆದ್ದಾಯ್ತು!`;chime();burst(0,H,90,{dir:-Math.PI/3,spread:.7,speed:16,min:8,up:0});burst(W,H,90,{dir:-Math.PI*2/3,spread:.7,speed:16,min:8,up:0})}};
+ tr.onclick=hit;tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit()}};
+ (function L(){if(g!==gen)return;requestAnimationFrame(L);if(!won)v=Math.max(0,v-.0015);mf.style.width=(v*100)+'%'})()}
+};
+
+/* ---------- gallery ---------- */
+let cur=0;
+const polHTML=(src,cap,i)=>`<div class="ph">${src?`<img src="${src}" alt="${esc(cap)}">`:`<span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6b5a3c" stroke-width="1.6"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><br>ನಿಮ್ಮ ಫೋಟೋ ${kd(i+1)}</span>`}</div><div class="cap">${esc(cap)}</div>`;
+function initGallery(t){const rail=$('#rail'),ph=photos();
+ rail.innerHTML=t.caps.map((c,i)=>`<button class="pol" data-i="${i}" aria-label="${esc(c)}">${polHTML(ph[i],c,i)}</button>`).join('');
+ rail.querySelectorAll('.pol').forEach(b=>b.onclick=()=>showLb(+b.dataset.i));
+ const step=d=>rail.scrollBy({left:d*(rail.querySelector('.pol').offsetWidth+26),behavior:'smooth'});
+ $('#rp').onclick=()=>step(-1);$('#rn').onclick=()=>step(1);
+ rail.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}}
+function showLb(i){const t=T[tid],n=t.caps.length;cur=(i+n)%n;$('#lbcard').innerHTML=polHTML(photos()[cur],t.caps[cur],cur);$('#lbup').hidden=mode==='view';$('#lb').classList.add('on');document.body.classList.add('locked');noise(.3,.08);$('#lbclose').focus()}
+function hideLb(){$('#lb').classList.remove('on');if(opened)document.body.classList.remove('locked')}
+$('#lbclose').onclick=hideLb;$('#lbprev').onclick=()=>showLb(cur-1);$('#lbnext').onclick=()=>showLb(cur+1);
+$('#lb').onclick=e=>{if(e.target.id==='lb')hideLb()};
+addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')hideLb();if(e.key==='ArrowLeft')showLb(cur-1);if(e.key==='ArrowRight')showLb(cur+1)});
+$('#lbup').onkeydown=e=>{if(e.key==='Enter')$('#lbfile').click()};
+$('#lbfile').onchange=e=>{const f=e.target.files[0];if(!f)return;setPhoto(cur,f);showLb(cur);const t=T[tid];const b=$(`#rail .pol[data-i="${cur}"]`);if(b)b.innerHTML=polHTML(photos()[cur],t.caps[cur],cur);e.target.value=''};
+function setPhoto(i,f){const ph=photos();if(ph[i])URL.revokeObjectURL(ph[i]);ph[i]=URL.createObjectURL(f)}
+
+/* ---------- surprises ---------- */
+const cub=(w,h,d,f,c,x='')=>`<div class="cb ${c}" style="--w:${w}px;--h:${h}px;--d:${d}px">${f.map(k=>`<i class="${k}"></i>`).join('')}${x}</div>`;
+const BOW='<b class="bw" style="margin-left:-24px"></b><b class="bw" style="margin-left:-1px"></b>';
+const SUR={
+gifts(t){const gw=$('#gifts');t.S.forEach((g,i)=>{const d=document.createElement('div');d.className='gcol';
+ d.innerHTML=`<button class="gift" style="--g:${g.g};--r:${g.r}" aria-label="${g.n} ತೆರೆಯಿರಿ"><div class="scn">${cub(92,66,92,["fr","bk","rt","lf","bt"],"base")}<div class="hinge">${cub(100,26,100,["fr","bk","rt","lf","tp","bt"],"lid",BOW)}</div></div></button><div class="gname">${g.n}</div><div class="gmsg hand"></div>`;
+ d.querySelector('.gmsg').textContent=g.t;
+ d.querySelector('.gift').onclick=e=>{const b=e.currentTarget;if(d.classList.contains('open'))return;d.classList.add('open');b.classList.add('open');pop();later(chime,300);const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+20;
+  if(i===0)for(let k=0;k<10;k++)sparkle(x,y,t.th.tx,k);
+  if(i===1)for(let k=0;k<16;k++)sparkle(x,y,t.th.acc,k);
+  if(i===2)burst(x,y,110)};
+ gw.appendChild(d)})},
+steps(t){const ss=$$('#steps .stp');let n=0;
+ ss.forEach((s,i)=>s.querySelector('.foot').onclick=e=>{if(s.classList.contains('on'))return;s.classList.add('on');s.classList.remove('nx');n++;ac();tone(523*Math.pow(1.06,i*2),.4,'sine',.06);const r=e.currentTarget.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,10,{shape:'petal',speed:4,up:3,grav:.08});
+  const nx=ss.find(x=>!x.classList.contains('on'));if(nx)nx.classList.add('nx');
+  if(n===ss.length){bell();for(let k=0;k<5;k++)later(()=>burst(R()*W,-10,24,{speed:2,up:-1,grav:.05,dec:.003}),k*300)}})},
+lanterns(t){$$('.lcol').forEach(d=>d.querySelector('.lan').onclick=e=>{if(d.classList.contains('open'))return;d.classList.add('open');ac();tone(660,.5,'sine',.06);later(chime,250);const r=e.currentTarget.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,40,{shape:'spark',speed:4,min:1,up:1,grav:.03,dec:.014})})},
+reasons(t){const cs=$$('#deck .rc');let i=0;
+ cs.forEach(c=>c.onclick=()=>{c.classList.add('gone');i++;ac();tone(500+i*70,.2,'sine',.06);const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,14,{shape:'heart',speed:5});
+  if(i===cs.length){$('#dh').textContent=t.rd||'ಇನ್ನೂ ಸಾವಿರ ಕಾರಣ ಇದೆ, ಆದ್ರೆ ಕಾರ್ಡ್ ಮುಗಿತು 😄';$('#dr').hidden=false;chime()}else cs[i].focus()});
+ $('#dr').onclick=()=>{cs.forEach(c=>c.classList.remove('gone'));i=0;$('#dr').hidden=true;$('#dh').textContent='ಕಾರ್ಡ್ ಒತ್ತು, ಮುಂದಿನದು ನೋಡು'}}
+};
+
+/* ---------- final ---------- */
+function initFinal(t){let fin=null;const g=gen;
+ const fo=new IntersectionObserver(es=>es.forEach(e=>{clearInterval(fin);if(g!==gen)return;if(e.isIntersecting){const f=()=>t.fin==='spark'?fire(W*(.2+R()*.6),H*(.15+R()*.2)):burst(R()*W,H*.2,45);f();fin=setInterval(f,t.fin==='spark'?1300:2600)}}),{threshold:.5});
+ fo.observe($('#final'));IV.push(()=>{clearInterval(fin);fo.disconnect()});
+ $('#again').onclick=()=>build(false)}
+
+/* ---------- editor ---------- */
+function openEd(){const t=T[tid];$('#eN').value=D.n;$('#eF').value=D.f;$('#eD').value=D.d||'';$('#eDw').hidden=!t.d;$('#ePn').textContent=APP?'ಫೋಟೋಗಳೂ ಲಿಂಕ್ ಜೊತೆ ಹೋಗ್ತವೆ (ಚಿಕ್ಕದು ಮಾಡಿ ಉಳಿಸ್ತೀವಿ).':'ಫೋಟೋಗಳು ನಿನ್ನ ಫೋನ್‌ನಲ್ಲೇ ಇರ್ತವೆ, ಲಿಂಕ್ ಜೊತೆ ಇನ್ನೂ ಹೋಗಲ್ಲ.';
+ $('#eT').innerHTML=TONES.map(([k,l])=>`<button data-k="${k}" aria-pressed="${D.o===k}">${l}</button>`).join('');
+ $$('#eT button').forEach(b=>b.onclick=()=>{$$('#eT button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+ $('#eL').value=(D.L||t.L.map(s=>sub(s))).join('\n\n');
+ renderEph();$('#ed').hidden=false;$('#eN').focus()}
+function renderEph(){const t=T[tid],ph=photos();$('#eP').innerHTML=t.caps.map((c,i)=>`<label tabindex="0">${ph[i]?`<img src="${ph[i]}" alt="${esc(c)}">`:esc(c)}<input type="file" accept="image/*" hidden data-i="${i}"></label>`).join('');
+ $$('#eP input').forEach(inp=>inp.onchange=e=>{const f=e.target.files[0];if(f){setPhoto(+inp.dataset.i,f);renderEph()}});
+ $$('#eP label').forEach(l=>l.onkeydown=e=>{if(e.key==='Enter')l.querySelector('input').click()})}
+function readEd(){const t=T[tid],def=t.L.map(s=>sub(s)).join('\n\n'),txt=$('#eL').value.trim();
+ D.n=$('#eN').value.trim()||t.n;D.f=$('#eF').value.trim()||t.f;D.d=$('#eD').value||t.d||'';
+ const ob=$('#eT [aria-pressed=true]');D.o=ob?ob.dataset.k:'poetry';
+ D.L=(txt===def.trim()||!txt)?null:txt.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+ store('lipi-tpl-'+tid,D)}
+$('#edx').onclick=()=>$('#ed').hidden=true;
+$('#eLr').onclick=()=>{const t=T[tid];const tmp={...D,n:$('#eN').value.trim()||t.n,f:$('#eF').value.trim()||t.f};$('#eL').value=t.L.map(s=>sub(s,tmp)).join('\n\n')};
+$('#eOk').onclick=()=>{readEd();$('#ed').hidden=true;build(true);scrollTo({top:0});toast('ಬದಲಾಯಿಸಲಾಗಿದೆ ✓')};
+$('#eSh').onclick=()=>{readEd();$('#ed').hidden=true;build(true);share()};
+$('#editB').onclick=openEd;$('#shareB').onclick=share;
+const hex=s=>[...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const unhex=h=>new TextDecoder().decode(new Uint8Array(h.match(/../g).map(x=>parseInt(x,16))));
+function shrink(u){return new Promise(ok=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{ok(c.toDataURL('image/jpeg',.78))}catch(e){ok(null)}};im.onerror=()=>ok(null);im.src=u})}
+function shareSheet(url){$('#shL').value=url;mch('#sMch',`ರೆಡಿ ${cl()}! ಈ ಲಿಂಕ್ ${D.n} ಗೆ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳ್ಸು.`);$('#shW').href='https://wa.me/?text='+encodeURIComponent(sub(T[tid].fB)+' '+url);
+ $('#shN').textContent=APP?(url.includes('/p/')?'ಹೆಸರು, ಪತ್ರ, ಫೋಟೋ ಎಲ್ಲಾ ಈ ಲಿಂಕ್‌ನಲ್ಲಿ ಉಳೀತು.':'ಸರ್ವರ್ ಸಿಗಲಿಲ್ಲ, ಹಾಗಾಗಿ ಫೋಟೋ ಇಲ್ಲದ ಉದ್ದ ಲಿಂಕ್ ಕೊಟ್ಟಿದೀನಿ.'):'ಹೆಸರು, ಶೈಲಿ, ಪತ್ರ ಲಿಂಕ್‌ನಲ್ಲೇ ಇವೆ. ಫೋಟೋಗಳು ಇನ್ನೂ ಹೋಗಲ್ಲ. Whoever opens it needs this page shared with them.';
+ $('#shv').hidden=false;copy(url)}
+async function share(){const t=T[tid],p={t:tid,n:D.n,f:D.f,o:D.o};if(D.L)p.L=D.L;if(t.d)p.d=D.d;const h=hex(JSON.stringify(p));
+ if(!APP)return shareSheet(BASE+'#p-'+h);
+ let url=location.origin+'/page.html#w-'+h;toast('ಲಿಂಕ್ ರೆಡಿ ಮಾಡ್ತಿದೀನಿ…');
+ try{const ph=await Promise.all(photos().map(u=>u?shrink(u):null));const r=await fetch('/api/page',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({page:p,photos:ph})});if(r.ok){const j=await r.json();if(j.id)url=location.origin+'/p/'+j.id}}catch(e){}
+ shareSheet(url)}
+async function copy(u){try{await navigator.clipboard.writeText(u);toast('ಲಿಂಕ್ ಕಾಪಿ ಆಯ್ತು ✓')}catch(e){$('#shL').select();toast('ಲಿಂಕ್ ಆರಿಸಿ ಕಾಪಿ ಮಾಡಿ')}}
+$('#shC').onclick=()=>copy($('#shL').value);
+$('#shx').onclick=()=>$('#shv').hidden=true;
+$$('.ovl').forEach(o=>o.onclick=e=>{if(e.target===o)o.hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape')$$('.ovl').forEach(o=>o.hidden=true)});
+
+/* ---------- routing ---------- */
+function viewFrom(p,ph){const id=tidOf(p.t);if(!id)throw 0;tid=id;D={...newD(tid),...p,t:tid};D.L=Array.isArray(p.L)?p.L.map(String):null;if(ph)PH[tid]=ph.concat(Array(6).fill('')).slice(0,6);mode='view';build(false)}
+function route(){const h=location.hash.slice(1);$$('.ovl').forEach(o=>o.hidden=true);
+ if(h.startsWith('w-')){try{viewFrom(JSON.parse(unhex(h.slice(2))));return}catch(e){}}
+ if(h.startsWith('v-')&&APP){$('#home').hidden=true;toast('ತೆರೆಯುತ್ತಿದೆ…');fetch('/api/page?id='+encodeURIComponent(h.slice(2))).then(r=>r.ok?r.json():Promise.reject()).then(j=>viewFrom(j.page,j.photos||[])).catch(()=>{toast('ಸಾರಿ, ಈ ವಿಶ್ ಪುಟ ಸಿಗಲಿಲ್ಲ');location.hash='home'});return}
+ if(h.startsWith('e-')){try{const p=JSON.parse(unhex(h.slice(2))),id=tidOf(p.t);if(!id)throw 0;tid=id;const s=store('lipi-tpl-'+tid),b=s&&s.t===tid?{...newD(tid),...s}:newD(tid);D={...b,n:p.n||b.n,f:p.f||b.f,o:TONES.some(x=>x[0]===p.o)?p.o:b.o};store('lipi-tpl-'+tid,D);try{history.replaceState(null,'','#t-'+tid)}catch(e){}mode='edit';build(false);later(()=>toast('✏️ ಬದಲಿಸು ಒತ್ತಿ ಪತ್ರ, ಫೋಟೋ ಸೇರಿಸು'),600);return}catch(e){}}
+ if(h.startsWith('t-')&&tidOf(h.slice(2))){tid=tidOf(h.slice(2));const s=store('lipi-tpl-'+tid)||store('lipi-tpl-'+h.slice(2));D=s?{...newD(tid),...s,t:tid}:newD(tid);mode='edit';build(false);return}
+ teardown();aT='';seedA();document.body.style.background='#fbf35a';$('#tp').hidden=true;$('#tp').innerHTML='';$('#bar').hidden=true;$('#home').hidden=false;renderHome();scrollTo(0,0)}
+$('#toMain').href=MAIN;$('#toMain2').href=MAIN+'#create';
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>

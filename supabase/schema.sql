@@ -27,3 +27,14 @@ revoke all on function public.bump_reaction(text, text, integer) from public, an
 -- Public bucket for poster images (read by WhatsApp previews and the wish page).
 insert into storage.buckets (id, name, public) values ('posters', 'posters', true)
 on conflict (id) do nothing;
+
+-- Wish web pages (public/page.html): the page settings, plus up to 6 photos in the 'photos' bucket at <id>/<n>.jpg.
+create table if not exists public.wish_pages (
+  id text primary key,
+  data jsonb not null,
+  created_at timestamptz not null default now()
+);
+alter table public.wish_pages enable row level security;
+
+insert into storage.buckets (id, name, public) values ('photos', 'photos', true)
+on conflict (id) do nothing;
