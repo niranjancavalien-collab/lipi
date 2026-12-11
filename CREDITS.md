@@ -34,3 +34,11 @@ Archivo, Inter, Baloo Tamma 2, Noto Sans Kannada, Noto Serif Kannada.
 - Machha (guide character): original SVG and lines written for lipi. Before launch, check "Machha" isn't a registered trademark in the app or greeting categories.
 - Emoji come from the viewer's own device font. They are not bundled.
 - Before bundling an emoji set, add its licence here.
+
+## lipi Studio (2026-12-11, public/studio.html)
+
+- Fonts added (Google Fonts, SIL Open Font License): Anek Kannada, Tiro Kannada, Akaya Kanadaka, Playfair Display.
+- Ornaments (rangoli, diya, toran, kalasha, corner, divider, sun, marigold, lotus, bunting, confetti, leaf): original SVG drawn for lipi.
+- Template texts, Machha's line bank and sample names/addresses/prices: original writing for lipi. Needs native speaker review.
+- Literature quotes: 12 vachanas taken verbatim from the lipi open dataset (Vachana Sanchaya edition of the Govt of Karnataka 2014 Samagra Vachana Samputa, public domain text). Quote designs carry the credit "ಮೂಲ: ವಚನ ಸಂಚಯ".
+- Designs and uploaded photos are saved only in the user's browser (localStorage). Nothing is uploaded.

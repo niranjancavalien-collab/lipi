@@ -118,7 +118,7 @@ textarea{min-height:76px;resize:vertical}
 .wish>img{display:block;width:100%;border:1.5px solid var(--ink);box-shadow:var(--sh);transform:rotate(-.8deg)}
 .wish .note{margin-top:26px}
 .wish .row{justify-content:center}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1.5px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1.5px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs a{display:grid;justify-items:center;gap:2px;padding:8px 0 10px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;min-height:58px;border-left:1.5px solid var(--ink)}
 .tabs a:first-child{border-left:0}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -216,6 +216,9 @@ textarea{min-height:76px;resize:vertical}
 .wpi b{font:800 18px/1.2 "Baloo Tamma 2",sans-serif}
 .wpi small{font-size:13px;opacity:.85;line-height:1.3}
 .wpi:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.occ a{display:flex;align-items:center;gap:10px;min-height:60px;border:1.5px solid var(--ink);background:#fff;text-align:start;padding:8px 12px;line-height:1.2;color:var(--ink);text-decoration:none}
+.occ a em{font-style:normal;font-size:26px;flex:none}.occ a b{display:block;font:800 18px/1.15 "Baloo Tamma 2",sans-serif}.occ a small{font-size:13px;color:var(--mut)}
+.occ a:focus-visible{outline:3px solid #2e46d6;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -226,7 +229,7 @@ textarea{min-height:76px;resize:vertical}
 <div class="mch" id="homeMch"></div>
 <div class="hero">
 <div><h1 data-t="heroH">ಶುಭಾಶಯ ಹೇಳಿ, ಕನ್ನಡದಲ್ಲಿ</h1><p class="lead" data-t="heroP"></p>
-<div class="row"><a class="btn p" href="#create" data-t="start">ಶುಭಾಶಯ ರಚಿಸಿ</a><a class="btn" href="#read" data-t="tRead">ಸಾಹಿತ್ಯ</a></div></div>
+<div class="row"><a class="btn p" href="#create" data-t="start">ಶುಭಾಶಯ ರಚಿಸಿ</a><a class="btn" href="#read" data-t="tRead">ಸಾಹಿತ್ಯ</a><a class="btn" href="studio.html" data-t="stGo">ಸ್ಟುಡಿಯೋ</a></div></div>
 <div class="stage"><div class="bar" data-t="todayH">ಇಂದಿನ ನುಡಿ</div><div class="wall" id="wall"></div><div class="pop" aria-hidden="true">😍</div><div class="bub" id="bub"></div></div>
 </div>
 <h2 data-t="todayH">ಇಂದಿನ ನುಡಿ</h2>
@@ -236,6 +239,9 @@ textarea{min-height:76px;resize:vertical}
 <h2 data-t="wpH">ವಿಶ್ ಪುಟಗಳು</h2>
 <p class="lead" data-t="wpP" style="margin:0 0 12px"></p>
 <div class="wprail" id="wprail"></div>
+<h2 data-t="stH">ಏನಾದರೂ ವಿನ್ಯಾಸ ಮಾಡಿ</h2>
+<p class="lead" data-t="stP" style="margin:0 0 12px"></p>
+<div class="occ" id="stCats"></div>
 <h2 data-t="recent">ನೀವು ಮಾಡಿದ ಶುಭಾಶಯಗಳು</h2>
 <ul class="list" id="recent"></ul>
 </section>
@@ -245,7 +251,7 @@ textarea{min-height:76px;resize:vertical}
 <div class="seg fmt" id="fmt" role="group" aria-label="Format"><button type="button" data-fmt="poster" aria-pressed="true" data-t="fPoster">ಪೋಸ್ಟರ್</button><button type="button" data-fmt="page" aria-pressed="false" data-t="fPage">ವಿಶ್ ಪುಟ</button></div>
 <div class="create">
 <div class="pv"><div id="pvPage" hidden></div><div id="pvPoster"><img id="pimg" alt="Poster preview">
-<div class="row"><button class="btn p" id="bCopy" data-t="copy">ಲಿಂಕ್ ನಕಲಿಸಿ</button><button class="btn" id="bSave" hidden data-t="save">ಚಿತ್ರ ಉಳಿಸಿ</button><a class="btn" id="bOpen" data-t="open">ಶುಭಾಶಯ ಪುಟ</a></div>
+<div class="row"><button class="btn p" id="bCopy" data-t="copy">ಲಿಂಕ್ ನಕಲಿಸಿ</button><button class="btn" id="bSave" hidden data-t="save">ಚಿತ್ರ ಉಳಿಸಿ</button><a class="btn" id="bOpen" data-t="open">ಶುಭಾಶಯ ಪುಟ</a><a class="btn" id="bStudio" href="studio.html" data-t="studio">ಸ್ಟುಡಿಯೋದಲ್ಲಿ ತಿದ್ದಿ</a></div>
 <p class="hint" id="hold" data-t="hold"></p>
 <div class="sharebox" id="sharebox" hidden><input id="shareUrl" readonly aria-label="Wish link"><div class="row"><a class="btn p" id="waBtn" target="_blank" rel="noopener">WhatsApp</a><button class="btn" id="cpBtn" data-t="copy2"></button><button class="btn" id="shBtn" hidden data-t="share"></button></div></div></div></div>
 <form id="f" autocomplete="off">
@@ -279,6 +285,7 @@ textarea{min-height:76px;resize:vertical}
 <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="tHome">ಮನೆ</span></a>
 <a href="#create" data-v="create"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg><span data-t="tCreate">ರಚಿಸು</span></a>
 <a href="#read" data-v="read"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg><span data-t="tRead">ಸಾಹಿತ್ಯ</span></a>
+<a href="studio.html" data-v="studio"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/><circle cx="18" cy="18" r="2.5"/></svg><span data-t="tStudio">ಸ್ಟುಡಿಯೋ</span></a>
 </nav>
 <div class="ob" id="ob" hidden role="dialog" aria-modal="true" aria-label="lipi">
 <div class="obtop"><span class="logo"><i>ಲಿ</i>lipi</span><div class="seg" role="group" aria-label="Language"><button data-lang="kn" aria-pressed="true">ಕನ್ನಡ</button><button data-lang="en" aria-pressed="false">EN</button></div><button class="skip" id="obSkip" data-t="skip">ಬಿಡಿ</button></div>
@@ -416,6 +423,8 @@ function rec(o){const p=persona||'classic';const ln=k=>LN.filter(x=>x.k===k&&x.o
 const own=p==='classic'?cl:ln(p);const oth=['classic','filmy','meme','slang'].filter(k=>k!==p).map(k=>k==='classic'?cl[0]:ln(k)[0]).filter(Boolean);return {own,oth}}
 Object.assign(TX.kn,{fPoster:'ಪೋಸ್ಟರ್',fPage:'ವಿಶ್ ಪುಟ ✨',wpOpen:'ವಿಶ್ ಪುಟ ತೆರೆ ✨',wpH:'ವಿಶ್ ಪುಟಗಳು',wpP:'ಲಕೋಟೆ ತೆರೆಯೋದು, ದೀಪ ಹಚ್ಚೋದು, ಕೇಕ್ ಊದೋದು. ಪತ್ರ, ಫೋಟೋ ಸೇರಿಸಿ ಒಂದು ಪೂರ್ತಿ ವಿಶ್ ವೆಬ್ ಪುಟ ಕಳ್ಸಿ.',wpNote:'ಮುಂದಿನ ಪುಟದಲ್ಲಿ ✏️ ಬದಲಿಸು ಒತ್ತಿ ಪತ್ರ, ಫೋಟೋ ಸೇರಿಸಿ, ನಂತರ ಕಳ್ಸಿ.',wpKind:'ವಿಶ್ ಪುಟ',wpTone:'ಮೊದಲ ಸಾಲು ನಿಮ್ಮ ಸ್ಟೈಲ್‌ನಲ್ಲಿ',heroH:'ಗೆಳೆಯರಿಗೆ ವಿಶ್ ಮಾಡಿ, ಸ್ಟೈಲಾಗಿ',heroP:'ಸಂದರ್ಭ ಆರಿಸಿ, ಹೆಸರು ಹಾಕಿ. ನಿಮ್ಮ ಸ್ಟೈಲ್‌ಗೆ ತಕ್ಕ ಸಾಲನ್ನು ನಾವು ಹುಡುಕುತ್ತೇವೆ: ವಚನ, ಫಿಲ್ಮಿ ಪಂಚ್, ಮೀಮ್ ಮಸ್ತಿ ಅಥವಾ ವ್ಲಾಗರ್ ಸ್ಲ್ಯಾಂಗ್.',start:'ಗೆಳೆಯರಿಗೆ ವಿಶ್ ಮಾಡಿ',createH:'ಗೆಳೆಯರಿಗೆ ವಿಶ್ ಮಾಡಿ',verse:'ನಿಮಗಾಗಿ ಉತ್ತಮ ಸಾಲುಗಳು',mine:'ನಿಮ್ಮ ಸ್ಟೈಲ್',other:'ಬೇರೆ ಸ್ಟೈಲ್',orig:'ಲಿಪಿ ಒರಿಜಿನಲ್',more:'ಅಥವಾ ಎಲ್ಲಾ ಸಾಲುಗಳಿಂದ ಆರಿಸಿ',obH:'ನಿಮ್ಮ ಸ್ಟೈಲ್ ಯಾವುದು?',copy2:'ನಕಲಿಸಿ',share:'ಹಂಚಿಕೊಳ್ಳಿ',making:'ಲಿಂಕ್ ರೆಡಿ ಮಾಡ್ತಿದ್ದೀನಿ {c}…',mHi:'ಹಾಯ್ {c}! ಇವತ್ತು ಯಾರಿಗೆ ವಿಶ್ ಮಾಡೋಣ? 😎',mLook:'ಸುಮ್ನೆ ನೋಡ್ತಿದ್ದೀಯಾ {c}? ಪರವಾಗಿಲ್ಲ, ಇವತ್ತಿನ ನುಡಿ ಓದು 👇',mTip:'{c}, ನಿನ್ನ ಸ್ಟೈಲ್‌ಗೆ ಈ ಸಾಲುಗಳು ಸಖತ್ ಸೂಟ್ ಆಗುತ್ತೆ 👇',copied:'ಲಿಂಕ್ ರೆಡಿ {c}! ಕಳಿಸು 🚀',fail:'ಸಾರಿ {c}, ಏನೋ ಎಡವಟ್ಟಾಯ್ತು. ಒಂದ್ಸಲ ಮತ್ತೆ ಟ್ರೈ ಮಾಡು 🙏',empty:'ಸಾರಿ {c}, ಏನೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಹಾಕಿ ನೋಡು.',saved:'ಚಿತ್ರ ಉಳೀತು {c}! 📸',none:'ಇನ್ನೂ ಯಾರಿಗೂ ವಿಶ್ ಮಾಡಿಲ್ಲ {c}. ಮೇಲೆ ಒಂದು ಸಂದರ್ಭ ಆರಿಸು!',mOb:'ನಮಸ್ಕಾರ! ನಾನು ಮಚ್ಚಾ, ನಿಮ್ಮ ವಿಶ್ ದೋಸ್ತ್ 👋 ಮೊದಲು ಒಂದು ಪ್ರಶ್ನೆ…',mOb2:'ಸೂಪರ್ {c}! ಈಗ ನಿನ್ನ ಸ್ಟೈಲ್ ಹೇಳು, ಅದಕ್ಕೆ ತಕ್ಕ ಸಾಲು ನಾನು ಹುಡುಕ್ತೀನಿ 😎',callQ:'ನಾನ್ ನಿಮ್ಗೆ ಏನ್ ಅಂತ ಕರೀಲಿ?',whoQ:'ಯಾರಿಗ್ ವಿಶ್ ಮಾಡಣ?',whoName:'ಅವರ ಹೆಸರು',friend:'ಗೆಳೆಯ',photos:'ಜನರ ಚಿತ್ರಗಳು Unsplash ಉಚಿತ ಪರವಾನಗಿಯವು: siddharth vyas, karnataka model (@kannada), Sabesh Photography, vivek (@vivekrb), Adesh Bankar, Prateek Saxena.',skip:'ಬಿಡಿ',next2:'ಮುಂದೆ',s1bar:'ಇಂದು 3 ಹುಟ್ಟುಹಬ್ಬಗಳು 🎂',s1h:'ಕನ್ನಡದಲ್ಲಿ ವಿಶ್ ಮಾಡಿ, ಮನಸಾರೆ',s1p:'ಹುಟ್ಟುಹಬ್ಬ, ಹಬ್ಬ, ಮದುವೆ. ನಿಮ್ಮವರಿಗೆ ಪೋಸ್ಟರ್ ಮತ್ತು ವಿಶ್ ಪುಟ, ಕೆಲವೇ ಸೆಕೆಂಡುಗಳಲ್ಲಿ.',s2tab:'ನಿಮಗಾಗಿ ಸಾಲುಗಳು',s2h:'ಸರಿಯಾದ ಸಾಲು, ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ',s2p:'ಬಸವಣ್ಣನ ವಚನವೋ, ಫಿಲ್ಮಿ ಪಂಚೋ, ಮೀಮ್ ಮಸ್ತಿಯೋ. ನಿಮ್ಮ ಸ್ಟೈಲ್‌ಗೆ ತಕ್ಕ ಸಾಲನ್ನು ಲಿಪಿ ಹುಡುಕುತ್ತೆ.',you:'ನೀವು',s3h:'ಗೆಳೆಯರ ಮುಖದಲ್ಲಿ ನಗು ತನ್ನಿ',s3p:'ಲಿಂಕ್ ಕಳುಹಿಸಿ ಅಥವಾ ಚಿತ್ರ ಉಳಿಸಿ. ಸ್ಟೇಟಸ್‌ಗೂ ರೆಡಿ.',bday:'ಅನುಗೆ ಇಂದು ಹುಟ್ಟುಹಬ್ಬ',replies:'2 ಪ್ರತಿಕ್ರಿಯೆಗಳು',obP:'ನಿಮ್ಮ ಗೆಳೆಯರಿಗೆ ಹೇಗೆ ವಿಶ್ ಮಾಡೋಕೆ ಇಷ್ಟ? ಅದಕ್ಕೆ ತಕ್ಕ ಸಾಲುಗಳನ್ನು ನಾವು ಸೂಚಿಸುತ್ತೇವೆ.',obName:'ನಿಮ್ಮ ಹೆಸರು (ಪೋಸ್ಟರ್‌ನಲ್ಲಿ ಬರುತ್ತೆ)',obGo:'ಶುರು ಮಾಡೋಣ'});
 Object.assign(TX.en,{fPoster:'Poster',fPage:'Wish page ✨',wpOpen:'Open wish page ✨',wpH:'Wish web pages',wpP:'Open an envelope, light diyas, blow out a cake. Add a letter and photos and send a whole wish web page.',wpNote:'On the next screen tap ✏️ to add your letter and photos, then send.',wpKind:'Wish page',wpTone:'First line in your style',start:'Wish a friend',createH:'Wish a friend',verse:'Best lines for you',mine:'Your style',other:'Another style',orig:'lipi original',more:'Or pick from every line',obH:'What is your style?',copy2:'Copy',share:'Share',making:'Making your link, {c}…',mHi:'Hi {c}! Who are we wishing today? 😎',mLook:'Just looking around, {c}? No problem, read today\'s line 👇',mTip:'{c}, these lines suit your style perfectly 👇',copied:'Link ready, {c}! Go send it 🚀',fail:'Sorry {c}, something went wrong. Try once more 🙏',empty:'Sorry {c}, nothing found. Try another word.',saved:'Image saved, {c}! 📸',none:'No wishes yet, {c}. Pick an occasion above!',mOb:'Namaskara! I am Machha, your wish buddy 👋 First, one question…',mOb2:'Super, {c}! Now tell me your style and I will find lines to match 😎',callQ:'What should I call you?',whoQ:'Who are we wishing?',whoName:'Their name',friend:'friend',photos:'People photos are free under the Unsplash License: siddharth vyas, karnataka model (@kannada), Sabesh Photography, vivek (@vivekrb), Adesh Bankar, Prateek Saxena.',skip:'Skip',next2:'Next',s1bar:'3 birthdays today 🎂',s1h:'Wish in Kannada, from the heart',s1p:'Birthdays, festivals, weddings. A poster and a wish page for your people, in seconds.',s2tab:'Lines for you',s2h:'The perfect line, one tap away',s2p:'A vachana by Basavanna, a filmy punch or a meme-style joke. lipi finds the line that fits your style.',you:'You',s3h:'Put a smile on your friends',s3p:'Send the link or save the image. Ready for your status too.',bday:'It is Anu\'s birthday today',replies:'2 replies',obP:'How do you like to wish your friends? We will suggest lines to match.',obName:'Your name (goes on the poster)',obGo:'Let\'s go'});
+Object.assign(TX.kn,{tStudio:'ಸ್ಟುಡಿಯೋ',stGo:'ಸ್ಟುಡಿಯೋ',studio:'ಸ್ಟುಡಿಯೋದಲ್ಲಿ ತಿದ್ದಿ',stH:'ಏನಾದರೂ ವಿನ್ಯಾಸ ಮಾಡಿ',stP:'ಆಮಂತ್ರಣ, ಸ್ಟೇಟಸ್, ಕರಪತ್ರ, ವಿಸಿಟಿಂಗ್ ಕಾರ್ಡ್, ಮೆನು, ಸ್ವವಿವರ. ಎಲ್ಲಾ ಕನ್ನಡದಲ್ಲಿ, ಎಳೆದು ಬಿಡುವಷ್ಟು ಸುಲಭ.'});
+Object.assign(TX.en,{tStudio:'Studio',stGo:'Studio',studio:'Edit in Studio',stH:'Design anything',stP:'Invitations, status posts, flyers, visiting cards, menus, resumes. All in Kannada, as easy as drag and drop.'});
 Object.assign(TX.en,{heroH:'Wish your friends, your style',heroP:'Pick the occasion, type a name. We find the line that fits your style: a vachana, a filmy punch, a meme-style joke or vlogger slang.',says:'says…',poets:'Poets',react:'Your reaction'});
 
 /* ---------- avatars ---------- */
@@ -499,7 +508,7 @@ $('#wall').innerHTML=PH.map((x,i)=>`<div class="tile" style="cursor:default">${p
 $('#bub').innerHTML=`${avatar(tv.a)}<span><b>${esc(an(tv.a))}</b> ${t('says')}</span>`;
 $('#today').innerHTML=verseCard(tv,{btns:1});
 $('#homeOcc').innerHTML=OC.map(o=>`<button data-occ="${o.id}"><em>${EM[o.id]}</em><span><b>${esc(o.kn)}</b><small>${esc(o.en)}</small></span></button>`).join('');
-$('#wprail').innerHTML=OC.map(o=>`<button class="wpi" data-wp="${o.id}" style="${wpStyle(o.id)}"><em>${EM[o.id]}</em><b>${esc(lang==='kn'?o.kn:o.en)}</b><small>${esc((WP[o.id]||WP.birthday)[lang==='kn'?2:3])}</small></button>`).join('');
+$('#wprail').innerHTML=OC.map(o=>`<button class="wpi" data-wp="${o.id}" style="${wpStyle(o.id)}"><em>${EM[o.id]}</em><b>${esc(lang==='kn'?o.kn:o.en)}</b><small>${esc((WP[o.id]||WP.birthday)[lang==='kn'?2:3])}</small></button>`).join('');$('#stCats').innerHTML=STC.map(c=>`<a href="studio.html#cat-${c[0]}"><em>${c[1]}</em><span><b>${esc(lang==='kn'?c[2]:c[3])}</b><small>${esc(lang==='kn'?c[4]:c[5])}</small></span></a>`).join('');
 const r=store('lipi-recent')||[];$('#recent').innerHTML=r.length?r.map(d=>`<li><a href="#${enc(d)}"><img data-wish="${esc(enc(d))}" alt=""><span><b>${esc((OI[d.o]||OC[0]).kn)}</b><br><span class="hint">${esc(d.to||'')}${d.fr?' · '+esc(d.fr):''}</span></span></a></li>`).join(''):`<li class="hint" style="text-align:start">${t('none')}</li>`;
 (async()=>{for(const im of document.querySelectorAll('#recent img')){const d=dec(im.dataset.wish.slice(2));if(d){const u=await draw(d,.6);if(u)im.src=u}}})()}
 function renderCreate(){$('#cOcc').innerHTML=OC.map(o=>`<button type="button" data-copt="${o.id}" aria-pressed="${o.id===S.o}"><em>${EM[o.id]}</em><span><b>${esc(o.kn)}</b><small>${esc(o.en)}</small></span></button>`).join('');
@@ -509,19 +518,21 @@ const opt=(id,mine)=>{const v=G(id);return `<button type="button" data-vo="${id}
 $('#vopt').innerHTML=r.own.map(id=>opt(id,1)).join('')+`<span class="hint" style="text-align:start;margin-top:6px">${t('other')}</span>`+r.oth.map(id=>opt(id,0)).join('');
 $('#vsel').innerHTML=[...V,...LN].map(v=>`<option value="${v.id}"${v.id===S.v?' selected':''}>${esc(WHO(v))}: ${esc(v.l[0].slice(0,34))}</option>`).join('');
 $('#iTo').value=S.to;$('#iFr').value=S.fr;$('#iMsg').value=S.m;$('#iTo').placeholder=lang==='kn'?'ಉದಾ: ಅಮ್ಮ':'e.g. Amma';$('#iFr').placeholder=lang==='kn'?'ನಿಮ್ಮ ಹೆಸರು':'Your name';
-$('#bOpen').href='#'+enc(S);applyFmt();preview()}
+$('#bOpen').href='#'+enc(S);$('#bStudio').href=studioHref(S);applyFmt();preview()}
 
 /* ---------- wish web pages (page.html) ---------- */
 const WP={birthday:['#0b1020','#1b2347','ಲಕೋಟೆ, 3D ಕೇಕ್, ಉಡುಗೊರೆ','Envelope, 3D cake, gift boxes'],deepavali:['#1a0a26','#3a1650','ಹಣತೆ ಸಾಲು, ಆಕಾಶಬುಟ್ಟಿ, ಪಟಾಕಿ','Diyas, lanterns, fireworks'],ugadi:['#0f3a1f','#1f5c2e','ಸುರುಳಿ ಪತ್ರ, ಬೇವು-ಬೆಲ್ಲ','Scroll, bevu-bella bowl'],sankranti:['#0c3557','#1d5f8f','ಎಳ್ಳು-ಬೆಲ್ಲ, ಗಾಳಿಪಟ','Ellu-bella, kites'],rajyotsava:['#5a0a0f','#a3141c','ಏಳು ದೀಪ, ಕನ್ನಡ ಕಾರ್ಡ್','Seven lamps, Kannada cards'],wedding:['#4a0a14','#7a1424','ಮಂಟಪ, ಅಕ್ಷತೆ, ಸಪ್ತಪದಿ','Temple doors, akshate, saptapadi'],thanks:['#14324a','#245a73','ಲಕೋಟೆ, ಹೃದಯ ತುಂಬಿಸು','Envelope, fill the heart'],newjob:['#0c3a3a','#13605a','ಸ್ಕ್ರ್ಯಾಚ್ ಕಾರ್ಡ್, ಟ್ರೋಫಿ','Scratch card, trophy'],exam:['#1d1640','#3b2f80','ಸ್ಕ್ರ್ಯಾಚ್ ಕಾರ್ಡ್, ಕಾರಣ ಕಾರ್ಡ್','Scratch card, reason cards'],gruha:['#3a1d0c','#6b3a17','ಬಾಗಿಲು, ಹೊಸ ಮನೆ ದೀಪ','Doors, lamps for the new home'],anniv:['#33091c','#5e1633','ಲಾಕೆಟ್, ದಿನಗಳ ಎಣಿಕೆ','Locket, days-together counter'],getwell:['#0d3b36','#1c6b5f','ಶಕ್ತಿ ಕಳ್ಸು, ಸಣ್ಣ ಟಿಪ್ಸ್','Send strength, little tips'],baby:['#2a2152','#4a3d8f','ತೊಟ್ಟಿಲು ಆಶೀರ್ವಾದ, ಉಡುಗೊರೆ','Cradle blessings, gifts'],ganesha:['#4a1206','#8a2a0c','ಹೂವು ಹಾಕು, ಪ್ರಸಾದ','Offer flowers, prasada'],dasara:['#1b0b2e','#3e1a5e','ಅರಮನೆ ದೀಪ, ನವರಾತ್ರಿ','Palace lights, nine nights']};
 const TONE={classic:'poetry',filmy:'filmy',meme:'meme',slang:'slang'};
 const hx=x=>[...new TextEncoder().encode(x)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const studioHref=d=>{const o=OI[d.o]||OC[0],v=G(d.v);return 'studio.html#from-'+hx(JSON.stringify({g:o.g,to:d.to,fr:d.fr,l:(v.p||v.l).join('\n')+(v.a&&AU[v.a]?'\n— '+AU[v.a][0]:''),e:EM[d.o]||'🎉'}))};
+const STC=[['invite','💌','ಆಮಂತ್ರಣ ಪತ್ರ','Invitations','ಮದುವೆ, ಗೃಹಪ್ರವೇಶ, ನಾಮಕರಣ','Wedding, housewarming, naming'],['status','📱','ಸ್ಟೇಟಸ್ & ಸ್ಟೋರಿ','Status & stories','ವಾಟ್ಸಾಪ್, ಇನ್‌ಸ್ಟಾಗ್ರಾಮ್','WhatsApp, Instagram'],['flyer','📣','ಕರಪತ್ರ & ಜಾಹೀರಾತು','Flyers & ads','ಅಂಗಡಿ, ಸೇಲ್, ಕಾರ್ಯಕ್ರಮ','Shop, sale, event'],['card','💼','ವಿಸಿಟಿಂಗ್ ಕಾರ್ಡ್','Visiting cards','ನಿಮ್ಮ ವ್ಯಾಪಾರಕ್ಕೆ','For your business'],['cert','🏅','ಪ್ರಮಾಣ ಪತ್ರ','Certificates','ಶಾಲೆ, ಸಂಘ, ಕಚೇರಿ','School, club, office'],['menu','🍛','ಮೆನು ಕಾರ್ಡ್','Menus','ಹೋಟೆಲ್, ದರ್ಶಿನಿ','Hotel, darshini'],['resume','📄','ಸ್ವವಿವರ','Resumes','ಕನ್ನಡದಲ್ಲಿ ರೆಸ್ಯೂಮ್','Resume in Kannada'],['quote','📜','ಸಾಹಿತ್ಯದ ನುಡಿ','Literature quotes','ವಚನಗಳ ಪೋಸ್ಟರ್','Vachana posters']];
 const pageHref=d=>'page.html#e-'+hx(JSON.stringify({t:d.o,n:d.to,f:d.fr,o:TONE[persona]||'poetry'}));
 let fmt=store('lipi-fmt')==='page'?'page':'poster';
 const wpStyle=(id)=>{const w=WP[id]||WP.birthday;return `--c1:${w[0]};--c2:${w[1]}`};
 function renderPage(){const o=OI[S.o]||OC[0],w=WP[o.id]||WP.birthday,pp=PI[persona||'classic'];
 $('#pvPage').innerHTML=`<div class="wpc" style="${wpStyle(o.id)}"><div class="art"><em>${EM[o.id]||'🎉'}</em><b>${esc(o.g)}${S.to?', '+esc(S.to):''}</b><span>${esc(lang==='kn'?w[2]:w[3])}</span></div><div class="bd"><p><b>${t('wpKind')}</b> · ${t('wpTone')}: ${pp?pp.e+' '+esc(lang==='kn'?pp.kn:pp.en):''}</p></div></div><div class="row"><a class="btn p" id="wpGo" href="${pageHref(S)}">${t('wpOpen')}</a></div><p class="hint">${t('wpNote')}</p>`}
 function applyFmt(){const pg=fmt==='page';document.querySelectorAll('[data-fmt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fmt===fmt));$('#pvPage').hidden=!pg;$('#pvPoster').hidden=pg;['#fVerse','#fMsg','#fTpl'].forEach(x=>$(x).hidden=pg);if(pg)renderPage()}
-let pt;function preview(){clearTimeout(pt);pt=setTimeout(()=>{store('lipi-draft',S);if(fmt==='page'){renderPage();return}render(S,$('#pimg'));$('#bOpen').href='#'+enc(S)},120)}
+let pt;function preview(){clearTimeout(pt);pt=setTimeout(()=>{store('lipi-draft',S);if(fmt==='page'){renderPage();return}render(S,$('#pimg'));$('#bOpen').href='#'+enc(S);$('#bStudio').href=studioHref(S)},120)}
 let kind='',poet='';
 function renderRead(){const cnt=a=>V.filter(v=>v.a===a).length;
 $('#poets').innerHTML=Object.keys(AU).map(a=>`<button class="poet" data-poet="${a}" aria-pressed="${poet===a}">${avatar(a)}<b>${esc(an(a))}</b><small>${esc(AU[a][lang==='kn'?2:3])} · ${cnt(a)}</small></button>`).join('');
