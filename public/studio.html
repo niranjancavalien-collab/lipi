@@ -28,6 +28,7 @@ button{cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .ib{min-width:40px;min-height:40px;border:1.5px solid var(--ink);background:#fff;display:inline-grid;place-items:center;font-size:18px;padding:0 8px}
 .ib:disabled{opacity:.35;cursor:default}
+.ib.tx{font-size:14px;font-weight:700}
 .ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:#fff;font-weight:600;text-decoration:none;color:var(--ink)}
 .btn.p{background:var(--ink);color:var(--bg)}
@@ -39,6 +40,7 @@ h1,h2{font-family:Archivo,"Baloo Tamma 2",sans-serif;font-weight:900;line-height
 h1{font-size:clamp(32px,8.5vw,52px)}
 h2{font-size:clamp(22px,5.6vw,28px);margin:30px 0 12px;display:flex;align-items:center;gap:10px}
 h2 em{font-style:normal}
+h2 .ci{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1.5px solid var(--ink);vertical-align:middle;margin-inline-end:10px}
 .lead{font-size:17px;margin:10px 0 0;max-width:36em}
 .mch{display:flex;align-items:flex-end;gap:10px;margin:0 0 16px}
 .mch svg{flex:none;width:54px;height:54px;border-radius:50%;border:1.5px solid var(--ink);background:#fff}
@@ -93,7 +95,7 @@ h2 em{font-style:normal}
 .shb{padding:12px 12px 18px;display:grid;gap:14px}
 #tbar{grid-area:tb;display:flex;overflow-x:auto;background:#fff;border-top:1.5px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px);scrollbar-width:none}
 #tbar::-webkit-scrollbar{display:none}
-#tbar button{flex:1 0 auto;min-width:64px;display:grid;justify-items:center;gap:2px;padding:7px 6px 8px;border:0;border-left:1.5px solid var(--ink);background:#fff;font-size:12px;font-weight:600;line-height:1.1}
+#tbar button{flex:1 0 auto;min-width:64px;font-size:14px!important;align-content:center;display:grid;justify-items:center;gap:2px;padding:7px 6px 8px;border:0;border-left:1.5px solid var(--ink);background:#fff;font-size:12px;font-weight:600;line-height:1.1}
 #tbar button:first-child{border-left:0}
 #tbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #tbar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -141,7 +143,7 @@ input[type=range]{width:100%;accent-color:#111;min-height:28px}
 .layer{display:flex;align-items:center;gap:8px;border:1.5px solid var(--ink);background:#fff;padding:4px 6px}
 .layer.on{box-shadow:inset 0 0 0 2.5px #8a2bd1;background:#f6efff}
 .layer .lt{flex:1;text-align:start;border:0;background:none;padding:6px 2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}
-.layer .ib{min-width:34px;min-height:34px;font-size:14px}
+.layer .ib{min-width:34px;min-height:34px;font-size:12px;font-weight:700;padding:0 6px}
 .layer i{font-style:normal;width:26px;text-align:center}
 .note{font-size:13px;color:var(--mut);margin:0}
 .modal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45);display:grid;place-items:end center}
@@ -175,18 +177,18 @@ input[type=range]{width:100%;accent-color:#111;min-height:28px}
 <!-- ================= EDITOR ================= -->
 <div id="ed" hidden>
 <header class="top">
-<button class="ib" id="bBack" aria-label="Back to templates"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="ib tx" id="bBack" aria-label="Back to templates"><span data-t="goBack"></span></button>
 <input class="nm" id="dname" aria-label="Design name" maxlength="60">
-<button class="ib" id="bUndo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
-<button class="ib" id="bRedo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
-<button class="btn p" id="bExport" style="min-height:40px;padding:0 14px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-t="export"></span></button>
+<button class="ib tx" id="bUndo" aria-label="Undo"><span data-t="undo"></span></button>
+<button class="ib tx" id="bRedo" aria-label="Redo"><span data-t="redo"></span></button>
+<button class="btn p" id="bExport" style="min-height:40px;padding:0 14px"><span data-t="export"></span></button>
 </header>
 <div id="stage">
 <div id="wrap"><canvas id="cv"></canvas><div id="ov"></div></div>
 <div class="fbar" id="fbar" hidden></div>
 <div class="zm"><button class="ib" id="zOut" aria-label="Zoom out">−</button><button class="ib" id="zFit" aria-label="Fit" style="font-size:12px">FIT</button><button class="ib" id="zIn" aria-label="Zoom in">+</button></div>
 </div>
-<section id="sheet" hidden><div class="shd"><b id="shT"></b><button class="ib" id="shX" aria-label="Close panel">✕</button></div><div class="shb" id="shB"></div></section>
+<section id="sheet" hidden><div class="shd"><b id="shT"></b><button class="ib tx" id="shX" aria-label="Close panel" data-t="close"></button></div><div class="shb" id="shB"></div></section>
 <nav id="tbar" aria-label="Tools"></nav>
 </div>
 
@@ -209,30 +211,30 @@ const QUOTES=[{"id": "lipi-004451", "a": "ಬಸವಣ್ಣ", "ae": "Basavanna"
 const TX={kn:{
 galH:'ಕನ್ನಡದಲ್ಲಿ ಏನು ಬೇಕಾದರೂ ವಿನ್ಯಾಸ ಮಾಡಿ',galP:'ಆಮಂತ್ರಣ, ಸ್ಟೇಟಸ್, ಕರಪತ್ರ, ವಿಸಿಟಿಂಗ್ ಕಾರ್ಡ್, ಪ್ರಮಾಣ ಪತ್ರ, ಮೆನು, ಸ್ವವಿವರ, ಸಾಹಿತ್ಯದ ನುಡಿ. ಟೆಂಪ್ಲೇಟ್ ಆರಿಸಿ, ಎಳೆದು ಬದಲಿಸಿ, ಚಿತ್ರ ಅಥವಾ PDF ಆಗಿ ಉಳಿಸಿ.',
 mHi:'ಏನ್ ಡಿಸೈನ್ ಮಾಡಣ, {c}? ಕೆಳಗೆ ಒಂದು ಟೆಂಪ್ಲೇಟ್ ಆರಿಸು.',mSug:'ಈ ಸಾಲುಗಳಲ್ಲಿ ಒಂದು ಹಾಕ್ಲಾ, {c}?',mQuote:'ನಮ್ಮ ಸಾಹಿತ್ಯದಿಂದ ಒಂದು ನುಡಿ ಹಾಕು, {c}.',
-blank:'ಖಾಲಿ ಕ್ಯಾನ್ವಾಸ್‌ನಿಂದ ಶುರು ಮಾಡಿ',mine:'ನನ್ನ ವಿನ್ಯಾಸಗಳು',fine:'ಎಲ್ಲಾ ಫಾಂಟ್‌ಗಳು SIL Open Font License ಅಡಿಯಲ್ಲಿ. ಫೋಟೋಗಳು Unsplash ಪರವಾನಗಿ. ಸಾಹಿತ್ಯದ ನುಡಿಗಳು ಸಾರ್ವಜನಿಕ ಸ್ವತ್ತು (ವಚನ ಸಂಚಯ). ನಿಮ್ಮ ವಿನ್ಯಾಸಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.',
+blank:'ಖಾಲಿ ಕ್ಯಾನ್ವಾಸ್‌ನಿಂದ ಶುರು ಮಾಡಿ',mine:'ನನ್ನ ವಿನ್ಯಾಸಗಳು',fine:'ಎಲ್ಲಾ ಫಾಂಟ್‌ಗಳು SIL Open Font License ಅಡಿಯಲ್ಲಿ. ಫೋಟೋಗಳು Unsplash ಮತ್ತು Pexels ಪರವಾನಗಿ. ಸಾಹಿತ್ಯದ ನುಡಿಗಳು ಸಾರ್ವಜನಿಕ ಸ್ವತ್ತು (ವಚನ ಸಂಚಯ). ನಿಮ್ಮ ವಿನ್ಯಾಸಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.',
 export:'ಉಳಿಸಿ',tpl:'ಟೆಂಪ್ಲೇಟ್',text:'ಅಕ್ಷರ',photo:'ಫೋಟೋ',shape:'ಆಕಾರ',sticker:'ಸ್ಟಿಕ್ಕರ್',bg:'ಹಿನ್ನೆಲೆ',layers:'ಪದರಗಳು',size:'ಗಾತ್ರ',
 addH:'ಶೀರ್ಷಿಕೆ ಸೇರಿಸಿ',addS:'ಉಪಶೀರ್ಷಿಕೆ ಸೇರಿಸಿ',addB:'ಸಣ್ಣ ಪಠ್ಯ ಸೇರಿಸಿ',newH:'ನಿಮ್ಮ ಶೀರ್ಷಿಕೆ',newS:'ಇಲ್ಲಿ ಬರೆಯಿರಿ',newB:'ಇನ್ನಷ್ಟು ವಿವರ ಇಲ್ಲಿ',
-machha:'ಮಚ್ಚನ ಸಲಹೆ',lit:'ಸಾಹಿತ್ಯದ ನುಡಿ',upload:'ನಿಮ್ಮ ಫೋಟೋ ಸೇರಿಸಿ',stock:'ಉಚಿತ ಫೋಟೋಗಳು',ornaments:'ಅಲಂಕಾರ',emoji:'ಎಮೋಜಿ',
+machha:'ಮಚ್ಚನ ಸಲಹೆ',lit:'ಸಾಹಿತ್ಯದ ನುಡಿ',upload:'ನಿಮ್ಮ ಫೋಟೋ ಸೇರಿಸಿ',stock:'ಉಚಿತ ಫೋಟೋಗಳು',ornaments:'ಅಲಂಕಾರ',emoji:'ಚಿತ್ರಗಳು',
 colour:'ಬಣ್ಣ',grads:'ಗ್ರೇಡಿಯಂಟ್',bgPhoto:'ಫೋಟೋ ಹಿನ್ನೆಲೆ',font:'ಫಾಂಟ್',fsize:'ಅಕ್ಷರ ಗಾತ್ರ',align:'ಜೋಡಣೆ',lh:'ಸಾಲು ಅಂತರ',outline:'ಅಂಚು',shadow:'ನೆರಳು',hl:'ಹಿನ್ನೆಲೆ ಪಟ್ಟಿ',op:'ಪಾರದರ್ಶಕತೆ',bold:'ದಪ್ಪ',
 fill:'ಬಣ್ಣ',stroke:'ಅಂಚಿನ ಬಣ್ಣ',sw:'ಅಂಚಿನ ದಪ್ಪ',radius:'ಮೂಲೆ ದುಂಡು',mask:'ಆಕಾರ',border:'ಅಂಚು',zoom:'ಜೂಮ್',replace:'ಫೋಟೋ ಬದಲಿಸಿ',setBg:'ಹಿನ್ನೆಲೆ ಮಾಡಿ',flip:'ತಿರುಗಿಸಿ',
-dup:'ನಕಲು',del:'ಅಳಿಸಿ',fwd:'ಮುಂದೆ',back:'ಹಿಂದೆ',lock:'ಲಾಕ್',unlock:'ಅನ್‌ಲಾಕ್',center:'ಮಧ್ಯಕ್ಕೆ',edit:'ತಿದ್ದಿ',
+dup:'ನಕಲು',del:'ಅಳಿಸಿ',fwd:'ಮುಂದೆ',back:'ಹಿಂದೆ',lock:'ಲಾಕ್',unlock:'ಅನ್‌ಲಾಕ್',center:'ಮಧ್ಯಕ್ಕೆ',edit:'ತಿದ್ದಿ',goBack:'ಹಿಂದೆ',undo:'ರದ್ದು',redo:'ಮತ್ತೆ',close:'ಮುಚ್ಚು',show:'ತೋರಿಸು',hide:'ಮರೆಮಾಡು',up:'ಮೇಲೆ',down:'ಕೆಳಗೆ',aLeft:'ಎಡ',aCenter:'ಮಧ್ಯ',aRight:'ಬಲ',mRect:'ಚೌಕ',mCircle:'ವೃತ್ತ',mArch:'ಕಮಾನು',mHeart:'ಹೃದಯ',ox:'ಅಡ್ಡ',oy:'ಉದ್ದ',
 resize:'ಈ ಗಾತ್ರಕ್ಕೆ ಬದಲಿಸಿ',cur:'ಈಗಿನ ಗಾತ್ರ',exH:'ವಿನ್ಯಾಸ ಉಳಿಸಿ',fmt:'ಫಾರ್ಮ್ಯಾಟ್',qual:'ಗುಣಮಟ್ಟ',std:'ಸಾಮಾನ್ಯ',hd:'HD (2x)',dl:'ಡೌನ್‌ಲೋಡ್',share:'ಶೇರ್ ಮಾಡಿ',
 saved:'ಉಳಿಸಲಾಗಿದೆ',fail:'ಆಗಲಿಲ್ಲ, ಕ್ಷಮಿಸಿ {c}. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸು.',full:'ಸಾಧನದ ಜಾಗ ತುಂಬಿದೆ. ಡೌನ್‌ಲೋಡ್ ಮಾಡಿಕೊಳ್ಳಿ.',pdfNote:'PDF ಮುದ್ರಣಕ್ಕೆ ಸರಿಯಾದ ಪುಟ ಗಾತ್ರದಲ್ಲಿ ಬರುತ್ತದೆ.',
-replaceQ:'ಈ ಟೆಂಪ್ಲೇಟ್ ಹಾಕಿದರೆ ಈಗಿನ ವಿನ್ಯಾಸ ಬದಲಾಗುತ್ತದೆ. ರದ್ದು ಮಾಡಲು ↶ ಒತ್ತಿ.',tplAll:'ಎಲ್ಲಾ ಟೆಂಪ್ಲೇಟ್‌ಗಳು',hidden:'ಮರೆಮಾಡಿದೆ',none:'ಏನೂ ಇಲ್ಲ',
+replaceQ:'ಈ ಟೆಂಪ್ಲೇಟ್ ಹಾಕಿದರೆ ಈಗಿನ ವಿನ್ಯಾಸ ಬದಲಾಗುತ್ತದೆ. ಹಿಂದಿನದು ಬೇಕಾದರೆ ‘ರದ್ದು’ ಒತ್ತಿ.',tplAll:'ಎಲ್ಲಾ ಟೆಂಪ್ಲೇಟ್‌ಗಳು',hidden:'ಮರೆಮಾಡಿದೆ',none:'ಏನೂ ಇಲ್ಲ',
 tapEdit:'ಪಠ್ಯ ತಿದ್ದಲು ಎರಡು ಬಾರಿ ಒತ್ತಿ',open:'ತೆರೆಯಿರಿ',delQ:'ಅಳಿಸಲಾಗಿದೆ',credit:'ಮೂಲ',src:'ವಚನ ಸಂಚಯ / ಕರ್ನಾಟಕ ಸರ್ಕಾರ',untitled:'ಹೆಸರಿಲ್ಲದ ವಿನ್ಯಾಸ',lines:'ಸಾಲು',empty:'ಏನೂ ಆಯ್ಕೆ ಮಾಡಿಲ್ಲ. ಕೆಳಗಿನ ಸಾಧನಗಳಿಂದ ಸೇರಿಸಿ.'},
 en:{
 galH:'Design anything, in Kannada',galP:'Invitations, WhatsApp status, flyers, visiting cards, certificates, menus, resumes and literature quotes. Pick a template, drag things around, save as an image or PDF.',
 mHi:'What are we designing today, {c}? Pick a template below.',mSug:'Want one of these lines, {c}?',mQuote:'Drop in a line from our literature, {c}.',
-blank:'Start from a blank canvas',mine:'My designs',fine:'All fonts are under the SIL Open Font License. Photos are under the Unsplash License. Literature quotes are public domain (Vachana Sanchaya). Your designs stay on this device.',
+blank:'Start from a blank canvas',mine:'My designs',fine:'All fonts are under the SIL Open Font License. Photos are under the Unsplash and Pexels Licenses. Literature quotes are public domain (Vachana Sanchaya). Your designs stay on this device.',
 export:'Save',tpl:'Templates',text:'Text',photo:'Photos',shape:'Shapes',sticker:'Stickers',bg:'Background',layers:'Layers',size:'Size',
 addH:'Add a heading',addS:'Add a subheading',addB:'Add body text',newH:'ನಿಮ್ಮ ಶೀರ್ಷಿಕೆ',newS:'ಇಲ್ಲಿ ಬರೆಯಿರಿ',newB:'ಇನ್ನಷ್ಟು ವಿವರ ಇಲ್ಲಿ',
-machha:"Machha's lines",lit:'Literature quotes',upload:'Add your photo',stock:'Free photos',ornaments:'Ornaments',emoji:'Emoji',
+machha:"Machha's lines",lit:'Literature quotes',upload:'Add your photo',stock:'Free photos',ornaments:'Ornaments',emoji:'Pictures',
 colour:'Colour',grads:'Gradients',bgPhoto:'Photo background',font:'Font',fsize:'Text size',align:'Align',lh:'Line spacing',outline:'Outline',shadow:'Shadow',hl:'Highlight',op:'Opacity',bold:'Bold',
 fill:'Fill',stroke:'Border colour',sw:'Border width',radius:'Corner radius',mask:'Shape',border:'Border',zoom:'Zoom',replace:'Replace photo',setBg:'Make background',flip:'Flip',
-dup:'Duplicate',del:'Delete',fwd:'Forward',back:'Backward',lock:'Lock',unlock:'Unlock',center:'Centre',edit:'Edit',
+dup:'Duplicate',del:'Delete',fwd:'Forward',back:'Backward',lock:'Lock',unlock:'Unlock',center:'Centre',edit:'Edit',goBack:'Back',undo:'Undo',redo:'Redo',close:'Close',show:'Show',hide:'Hide',up:'Up',down:'Down',aLeft:'Left',aCenter:'Centre',aRight:'Right',mRect:'Square',mCircle:'Circle',mArch:'Arch',mHeart:'Heart',ox:'Across',oy:'Up-down',
 resize:'Resize to this',cur:'Current size',exH:'Save your design',fmt:'Format',qual:'Quality',std:'Standard',hd:'HD (2x)',dl:'Download',share:'Share',
 saved:'Saved',fail:"That didn't work, sorry {c}. Try again.",full:'Device storage is full. Download your design instead.',pdfNote:'The PDF comes out at the right page size for printing.',
-replaceQ:'This template replaced your design. Press ↶ to undo.',tplAll:'All templates',hidden:'Hidden',none:'None',
+replaceQ:'This template replaced your design. Press Undo to go back.',tplAll:'All templates',hidden:'Hidden',none:'None',
 tapEdit:'Double-tap text to edit it',open:'Open',delQ:'Deleted',credit:'Source',src:'Vachana Sanchaya / Govt of Karnataka',untitled:'Untitled design',lines:'lines',empty:'Nothing selected. Add something with the tools below.'}};
 let lang=store('lipi-lang')||'kn';
 const persona=store('lipi-persona')||'classic';
@@ -263,25 +265,27 @@ const SIZES=[
 {id:'banner',kn:'ಫ್ಲೆಕ್ಸ್ ಬ್ಯಾನರ್ 6x2 ಅಡಿ',en:'Flex banner 6x2 ft',w:1800,h:600,mm:[1829,610]}];
 const SI=Object.fromEntries(SIZES.map(s=>[s.id,s]));
 const CATS=[
-{id:'wish',e:'🎉',kn:'ಶುಭಾಶಯ ಪೋಸ್ಟರ್',en:'Wish posters'},{id:'invite',e:'💌',kn:'ಆಮಂತ್ರಣ ಪತ್ರ',en:'Invitations'},{id:'status',e:'📱',kn:'ಸ್ಟೇಟಸ್ & ಸ್ಟೋರಿ',en:'Status & stories'},
-{id:'post',e:'📸',kn:'ಸೋಷಿಯಲ್ ಪೋಸ್ಟ್',en:'Social posts'},{id:'flyer',e:'📣',kn:'ಕರಪತ್ರ & ಜಾಹೀರಾತು',en:'Flyers & ads'},{id:'card',e:'💼',kn:'ವಿಸಿಟಿಂಗ್ ಕಾರ್ಡ್',en:'Visiting cards'},
-{id:'cert',e:'🏅',kn:'ಪ್ರಮಾಣ ಪತ್ರ',en:'Certificates'},{id:'menu',e:'🍛',kn:'ಮೆನು ಕಾರ್ಡ್',en:'Menus'},{id:'resume',e:'📄',kn:'ಸ್ವವಿವರ',en:'Resumes'},
-{id:'quote',e:'📜',kn:'ಸಾಹಿತ್ಯದ ನುಡಿ',en:'Literature quotes'},{id:'thumb',e:'▶️',kn:'ಥಂಬ್‌ನೈಲ್ & ಬ್ಯಾನರ್',en:'Thumbnails & banners'}];
+{id:'wish',e:'cake',kn:'ಶುಭಾಶಯ ಪೋಸ್ಟರ್',en:'Wish posters'},{id:'invite',e:'letter',kn:'ಆಮಂತ್ರಣ ಪತ್ರ',en:'Invitations'},{id:'status',e:'phone',kn:'ಸ್ಟೇಟಸ್ & ಸ್ಟೋರಿ',en:'Status & stories'},
+{id:'post',e:'dawn',kn:'ಸೋಷಿಯಲ್ ಪೋಸ್ಟ್',en:'Social posts'},{id:'flyer',e:'mega',kn:'ಕರಪತ್ರ & ಜಾಹೀರಾತು',en:'Flyers & ads'},{id:'card',e:'brief',kn:'ವಿಸಿಟಿಂಗ್ ಕಾರ್ಡ್',en:'Visiting cards'},
+{id:'cert',e:'trophy',kn:'ಪ್ರಮಾಣ ಪತ್ರ',en:'Certificates'},{id:'menu',e:'dosa',kn:'ಮೆನು ಕಾರ್ಡ್',en:'Menus'},{id:'resume',e:'grad',kn:'ಸ್ವವಿವರ',en:'Resumes'},
+{id:'quote',e:'books',kn:'ಸಾಹಿತ್ಯದ ನುಡಿ',en:'Literature quotes'},{id:'thumb',e:'film',kn:'ಥಂಬ್‌ನೈಲ್ & ಬ್ಯಾನರ್',en:'Thumbnails & banners'}];
 const CI=Object.fromEntries(CATS.map(c=>[c.id,c]));
-const EMOJI=[['🎉','🎊','🎂','🎁','🎈','🥳','✨','🎆','🪔','💥'],['❤️','💛','🧡','💐','🌹','🌸','🌼','💍','💌','🥰'],['🪷','🌿','🥭','🍬','🍯','🛕','🐘','🌾','☀️','🌙'],['☕','🍛','🥘','🍚','🧁','🍰','🍌','🥥','🫖','🍽️'],['😎','😂','🤩','😍','🙏','👏','💪','🔥','😱','👍'],['📢','📍','📞','✉️','🏡','🎓','🏅','⭐','🚀','💼']];
+const STK=["cake", "diya", "mango", "kite", "jasmine", "rings", "gift", "marigold", "balloon", "coffee", "dosa", "sparkle", "ganesha", "palace", "elephant", "house", "namaste", "grad", "baby", "film", "rose", "lotus", "cane", "mega", "letter", "mic", "confetti", "dawn", "books", "fruit", "phone", "brief", "trophy"];
+const EMAP={"\ud83c\udf82": "cake", "\u2728": "sparkle", "\ud83c\udf86": "sparkle", "\ud83d\udc9b": "marigold", "\u2764\ufe0f": "rose", "\ud83c\udfe1": "house", "\ud83d\udc76": "baby", "\ud83c\udf7c": "gift", "\ud83c\udf38": "jasmine", "\ud83c\udf88": "balloon", "\u2615": "coffee", "\ud83c\udf3f": "mango", "\ud83c\udf6f": "cane", "\ud83d\ude29": "coffee", "\ud83d\udce2": "mega", "\ud83c\udfad": "film", "\ud83c\udfa4": "mic", "\ud83e\udd41": "mega", "\ud83c\udf5b": "dosa", "\ud83c\udfc5": "trophy", "\ud83c\udf93": "grad", "\ud83d\ude31": "mega", "\ud83e\ude94": "diya", "\ud83c\udf89": "confetti", "\ud83c\udf81": "gift", "\ud83d\udc8d": "rings", "\ud83c\udf39": "rose", "\ud83c\udf3c": "marigold", "\ud83e\udd6d": "mango", "\ud83d\udc18": "elephant", "\ud83e\udeb7": "lotus", "\ud83d\ude4f": "namaste", "\ud83d\udcde": "phone", "\u2709\ufe0f": "letter", "\ud83d\udcbc": "brief", "\ud83d\udc8c": "letter"};
+const xsrc=k=>'img/x/'+k+'.jpg';
 /* Machha's line bank: original lines written for lipi (native speaker review pending). s = style */
 const LINES={
-wish:[['classic','ನಿಮ್ಮ ಬದುಕು ಹುಣ್ಣಿಮೆಯ ಬೆಳದಿಂಗಳಂತೆ ಬೆಳಗಲಿ'],['classic','ನಗು, ನೆಮ್ಮದಿ, ಆರೋಗ್ಯ ಸದಾ ನಿಮ್ಮ ಜೊತೆಗಿರಲಿ'],['filmy','ಈ ವರ್ಷ ನಿಂದೇ ಹವಾ, ಬಾಕಿ ಎಲ್ಲಾ ಟ್ರೈಲರ್ ಅಷ್ಟೇ'],['filmy','ಹೀರೋ ಎಂಟ್ರಿ ಆಯ್ತು, ಸೆಲೆಬ್ರೇಶನ್ ಶುರು!'],['meme','ವಿಶ್ ಫ್ರೀ, ಟ್ರೀಟ್ ಕಡ್ಡಾಯ! 🎂'],['meme','ವಯಸ್ಸು ಬರೀ ನಂಬರ್, ಪಾರ್ಟಿ ಮಾತ್ರ ಫಿಕ್ಸ್'],['slang','ಸಕ್ಕತ್ತಾಗಿ ಎಂಜಾಯ್ ಮಾಡು, ಇವತ್ತು ನಿಂದೇ ದಿನ'],['slang','ಬೊಂಬಾಟ್ ವರ್ಷ ಆಗ್ಲಿ ಮಗಾ!']],
-invite:[['classic','ತಾವು ಕುಟುಂಬ ಸಮೇತರಾಗಿ ಬಂದು ಶುಭ ಹಾರೈಸಬೇಕೆಂದು ಪ್ರೀತಿಯ ಆಮಂತ್ರಣ'],['classic','ನಿಮ್ಮ ಉಪಸ್ಥಿತಿಯೇ ನಮಗೆ ದೊಡ್ಡ ಉಡುಗೊರೆ'],['filmy','ಊಟ ರೆಡಿ, ಮಂಟಪ ರೆಡಿ, ನೀವು ಬಂದ್ರೆ ಕಾರ್ಯಕ್ರಮ ಸೂಪರ್ ಹಿಟ್'],['meme','ಬನ್ನಿ, ಊಟ ಮಾಡಿ, ಆಶೀರ್ವಾದ ಮಾಡಿ, ಫೋಟೋದಲ್ಲಿ ಬನ್ನಿ 📸'],['slang','ಮಿಸ್ ಮಾಡ್ಬೇಡಿ, ಸಕ್ಕತ್ ಮಜಾ ಇರುತ್ತೆ']],
-status:[['classic','ಶುಭೋದಯ! ಇಂದಿನ ದಿನ ನಿಮ್ಮದಾಗಲಿ'],['classic','ನಗುವೇ ನಿಮ್ಮ ಚೆಂದದ ಆಭರಣ'],['filmy','ಸೂರ್ಯ ಎದ್ದಾಯ್ತು, ನೀವೂ ಎದ್ದೇಳಿ, ಗೆಲ್ಲೋಕೆ ಹೊರಡಿ'],['meme','ಕಾಫಿ ಕುಡಿದ ಮೇಲೇ ನಾನು ಮನುಷ್ಯ ☕'],['meme','ಸೋಮವಾರ ಮತ್ತೆ ಬಂತು 😩'],['slang','ಮೂಡ್ ಸಕ್ಕತ್ತಾಗಿದೆ, ಯಾರೂ ಡಿಸ್ಟರ್ಬ್ ಮಾಡ್ಬೇಡಿ']],
-post:[['classic','ನಮ್ಮೂರು, ನಮ್ಮ ಕನ್ನಡ, ನಮ್ಮ ಹೆಮ್ಮೆ'],['classic','ಹೊಸ ಸುದ್ದಿ! ನಮ್ಮ ಜೊತೆ ಇರಿ'],['filmy','ಇದು ಶುರು ಅಷ್ಟೇ, ಮುಂದೆ ಇನ್ನೂ ಇದೆ'],['meme','ಲೈಕ್ ಮಾಡಿ, ಶೇರ್ ಮಾಡಿ, ಮರೀಬೇಡಿ 😄'],['slang','ಗೆಳೆತನ ಅಂದ್ರೆ ಇದೇ ಗುರು']],
-flyer:[['classic','ಎಲ್ಲರಿಗೂ ಆತ್ಮೀಯ ಸ್ವಾಗತ'],['classic','ಗುಣಮಟ್ಟಕ್ಕೆ ಇನ್ನೊಂದು ಹೆಸರು'],['filmy','ಒಮ್ಮೆ ಬನ್ನಿ, ಮತ್ತೆ ಮತ್ತೆ ಬರ್ತೀರಾ'],['meme','ಸ್ಟಾಕ್ ಇರುವವರೆಗೆ ಮಾತ್ರ! ಬೇಗ ಬನ್ನಿ 🏃'],['slang','ಭರ್ಜರಿ ರಿಯಾಯಿತಿ, ಇವತ್ತೇ ಬನ್ನಿ']],
+wish:[['classic','ನಿಮ್ಮ ಬದುಕು ಹುಣ್ಣಿಮೆಯ ಬೆಳದಿಂಗಳಂತೆ ಬೆಳಗಲಿ'],['classic','ನಗು, ನೆಮ್ಮದಿ, ಆರೋಗ್ಯ ಸದಾ ನಿಮ್ಮ ಜೊತೆಗಿರಲಿ'],['filmy','ಈ ವರ್ಷ ನಿಂದೇ ಹವಾ, ಬಾಕಿ ಎಲ್ಲಾ ಟ್ರೈಲರ್ ಅಷ್ಟೇ'],['filmy','ಹೀರೋ ಎಂಟ್ರಿ ಆಯ್ತು, ಸೆಲೆಬ್ರೇಶನ್ ಶುರು!'],['meme','ವಿಶ್ ಫ್ರೀ, ಟ್ರೀಟ್ ಕಡ್ಡಾಯ!'],['meme','ವಯಸ್ಸು ಬರೀ ನಂಬರ್, ಪಾರ್ಟಿ ಮಾತ್ರ ಫಿಕ್ಸ್'],['slang','ಸಕ್ಕತ್ತಾಗಿ ಎಂಜಾಯ್ ಮಾಡು, ಇವತ್ತು ನಿಂದೇ ದಿನ'],['slang','ಬೊಂಬಾಟ್ ವರ್ಷ ಆಗ್ಲಿ ಮಗಾ!']],
+invite:[['classic','ತಾವು ಕುಟುಂಬ ಸಮೇತರಾಗಿ ಬಂದು ಶುಭ ಹಾರೈಸಬೇಕೆಂದು ಪ್ರೀತಿಯ ಆಮಂತ್ರಣ'],['classic','ನಿಮ್ಮ ಉಪಸ್ಥಿತಿಯೇ ನಮಗೆ ದೊಡ್ಡ ಉಡುಗೊರೆ'],['filmy','ಊಟ ರೆಡಿ, ಮಂಟಪ ರೆಡಿ, ನೀವು ಬಂದ್ರೆ ಕಾರ್ಯಕ್ರಮ ಸೂಪರ್ ಹಿಟ್'],['meme','ಬನ್ನಿ, ಊಟ ಮಾಡಿ, ಆಶೀರ್ವಾದ ಮಾಡಿ, ಫೋಟೋದಲ್ಲಿ ಬನ್ನಿ'],['slang','ಮಿಸ್ ಮಾಡ್ಬೇಡಿ, ಸಕ್ಕತ್ ಮಜಾ ಇರುತ್ತೆ']],
+status:[['classic','ಶುಭೋದಯ! ಇಂದಿನ ದಿನ ನಿಮ್ಮದಾಗಲಿ'],['classic','ನಗುವೇ ನಿಮ್ಮ ಚೆಂದದ ಆಭರಣ'],['filmy','ಸೂರ್ಯ ಎದ್ದಾಯ್ತು, ನೀವೂ ಎದ್ದೇಳಿ, ಗೆಲ್ಲೋಕೆ ಹೊರಡಿ'],['meme','ಕಾಫಿ ಕುಡಿದ ಮೇಲೇ ನಾನು ಮನುಷ್ಯ'],['meme','ಸೋಮವಾರ ಮತ್ತೆ ಬಂತು'],['slang','ಮೂಡ್ ಸಕ್ಕತ್ತಾಗಿದೆ, ಯಾರೂ ಡಿಸ್ಟರ್ಬ್ ಮಾಡ್ಬೇಡಿ']],
+post:[['classic','ನಮ್ಮೂರು, ನಮ್ಮ ಕನ್ನಡ, ನಮ್ಮ ಹೆಮ್ಮೆ'],['classic','ಹೊಸ ಸುದ್ದಿ! ನಮ್ಮ ಜೊತೆ ಇರಿ'],['filmy','ಇದು ಶುರು ಅಷ್ಟೇ, ಮುಂದೆ ಇನ್ನೂ ಇದೆ'],['meme','ಲೈಕ್ ಮಾಡಿ, ಶೇರ್ ಮಾಡಿ, ಮರೀಬೇಡಿ'],['slang','ಗೆಳೆತನ ಅಂದ್ರೆ ಇದೇ ಗುರು']],
+flyer:[['classic','ಎಲ್ಲರಿಗೂ ಆತ್ಮೀಯ ಸ್ವಾಗತ'],['classic','ಗುಣಮಟ್ಟಕ್ಕೆ ಇನ್ನೊಂದು ಹೆಸರು'],['filmy','ಒಮ್ಮೆ ಬನ್ನಿ, ಮತ್ತೆ ಮತ್ತೆ ಬರ್ತೀರಾ'],['meme','ಸ್ಟಾಕ್ ಇರುವವರೆಗೆ ಮಾತ್ರ! ಬೇಗ ಬನ್ನಿ'],['slang','ಭರ್ಜರಿ ರಿಯಾಯಿತಿ, ಇವತ್ತೇ ಬನ್ನಿ']],
 card:[['classic','ನಂಬಿಕೆಯ ಸೇವೆ, ನಗುಮುಖದ ಸ್ವಾಗತ'],['classic','ನಿಮ್ಮ ಕನಸಿನ ಮನೆ, ನಮ್ಮ ಜವಾಬ್ದಾರಿ'],['filmy','ರುಚಿಗೆ ರಾಜಿ ಇಲ್ಲ'],['slang','ಕೆಲಸ ಪಕ್ಕಾ, ಟೈಮ್ ಪಕ್ಕಾ']],
 cert:[['classic','ತಮ್ಮ ಅಮೂಲ್ಯ ಸೇವೆಗಾಗಿ ಹೃತ್ಪೂರ್ವಕ ಅಭಿನಂದನೆಗಳು'],['classic','ಉತ್ತಮ ಸಾಧನೆಗಾಗಿ ಈ ಪ್ರಶಂಸಾ ಪತ್ರವನ್ನು ನೀಡಲಾಗಿದೆ'],['classic','ಕಾರ್ಯಕ್ರಮದಲ್ಲಿ ಸಕ್ರಿಯವಾಗಿ ಭಾಗವಹಿಸಿದ್ದಕ್ಕಾಗಿ']],
-menu:[['classic','ಮನೆ ರುಚಿ, ಹೋಟೆಲ್ ಶುಚಿ'],['classic','ಬಿಸಿ ಬಿಸಿ ತಿಂಡಿ, ಫಿಲ್ಟರ್ ಕಾಫಿ ಜೊತೆ'],['meme','ಡಯಟ್ ನಾಳೆಯಿಂದ, ಇವತ್ತು ಮಸಾಲೆ ದೋಸೆ 😋'],['slang','ಇವತ್ತಿನ ಸ್ಪೆಷಲ್, ಮಿಸ್ ಮಾಡ್ಬೇಡಿ']],
+menu:[['classic','ಮನೆ ರುಚಿ, ಹೋಟೆಲ್ ಶುಚಿ'],['classic','ಬಿಸಿ ಬಿಸಿ ತಿಂಡಿ, ಫಿಲ್ಟರ್ ಕಾಫಿ ಜೊತೆ'],['meme','ಡಯಟ್ ನಾಳೆಯಿಂದ, ಇವತ್ತು ಮಸಾಲೆ ದೋಸೆ'],['slang','ಇವತ್ತಿನ ಸ್ಪೆಷಲ್, ಮಿಸ್ ಮಾಡ್ಬೇಡಿ']],
 resume:[['classic','ಕಲಿಯುವ ಆಸಕ್ತಿ, ಕೆಲಸದಲ್ಲಿ ಶ್ರದ್ಧೆ'],['classic','ತಂಡದೊಂದಿಗೆ ಕೆಲಸ ಮಾಡುವುದು ನನ್ನ ಶಕ್ತಿ'],['classic','ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ, ಗುಣಮಟ್ಟದ ಕೆಲಸ']],
 quote:[],
-thumb:[['meme','ಇದನ್ನ ನೋಡಿದ್ರೆ ಶಾಕ್ ಆಗ್ತೀರಾ! 😱'],['filmy','ಹೊಸ ವಿಡಿಯೋ ಬಂತು, ಕೊನೆವರೆಗೂ ನೋಡಿ'],['slang','ಸಿಂಪಲ್ ಟಿಪ್ಸ್, ಸೂಪರ್ ರಿಸಲ್ಟ್'],['classic','ಹಾರ್ದಿಕ ಸ್ವಾಗತ']]};
+thumb:[['meme','ಇದನ್ನ ನೋಡಿದ್ರೆ ಶಾಕ್ ಆಗ್ತೀರಾ!'],['filmy','ಹೊಸ ವಿಡಿಯೋ ಬಂತು, ಕೊನೆವರೆಗೂ ನೋಡಿ'],['slang','ಸಿಂಪಲ್ ಟಿಪ್ಸ್, ಸೂಪರ್ ರಿಸಲ್ಟ್'],['classic','ಹಾರ್ದಿಕ ಸ್ವಾಗತ']]};
 const STY={classic:['ಕಾವ್ಯ','Poetic'],filmy:['ಫಿಲ್ಮಿ','Filmy'],meme:['ಮೀಮ್','Meme'],slang:['ಸ್ಲ್ಯಾಂಗ್','Slang']};
 
 /* ---------- ornaments (original SVG drawn for lipi). C = recolourable main colour ---------- */
@@ -307,7 +311,7 @@ const TX_=(text,x,y,w,o={})=>({type:'text',text,x,y,w,h:0,font:'Noto Sans Kannad
 const C=(text,y,o={})=>{const m=o.m??80;delete o.m;return TX_(text,m,y,W-2*m,o)};
 const R=(x,y,w,h,o={})=>({type:'shape',shape:'rect',x,y,w,h,fill:'#ffffff',stroke:'',sw:0,radius:0,...o});
 const SH=(shape,x,y,w,h,o={})=>R(x,y,w,h,{shape,...o});
-const EM=(ch,x,y,s,o={})=>({type:'emoji',ch,x,y,w:s,h:s,...o});
+const EM=(ch,x,y,s,o={})=>IM(xsrc(STK.includes(ch)?ch:'gift'),x,y,s,s,{mask:'circle',border:'#ffffff',bw:Math.round(s*.05),...o});
 const AR=(k,x,y,w,c,o={})=>({type:'art',k,x,y,w,h:w/ART[k].ar,color:c||ART[k].c,...o});
 const IM=(src,x,y,w,h,o={})=>({type:'image',src,x,y,w,h,mask:'rect',radius:0,border:'',bw:0,zoom:1,...o});
 const gr=(c1,c2,a=180)=>({type:'grad',c1,c2,a});
@@ -316,13 +320,13 @@ const TPL=[
 /* wish posters */
 {id:'bday',cat:'wish',s:'portrait',kn:'ಹುಟ್ಟುಹಬ್ಬ',en:'Birthday',b:()=>({bg:gr('#ff6b4a','#ffb15c',160),els:[
  AR('kolam',760,-150,460,'#ffffff',{op:.35}),AR('kolam',-170,1060,420,'#ffffff',{op:.3}),AR('toran',0,0,1080,'#2e7d32'),
- IM('img/p2.jpg',330,230,420,420,{mask:'circle',border:'#ffffff',bw:14}),EM('🎂',680,520,150),EM('✨',220,300,90),
+ IM('img/p2.jpg',330,230,420,420,{mask:'circle',border:'#ffffff',bw:14}),EM('cake',680,520,150),EM('sparkle',220,300,90),
  C('ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯಗಳು',700,{font:'Baloo Tamma 2',weight:800,size:96,color:'#ffffff',shadow:1,lh:1.15}),
  C('ಪ್ರೀತಿಯ ಅನು',940,{font:'Hubballi',weight:400,size:70,color:'#1b1b1b'}),
  C('ನಗು, ನೆಮ್ಮದಿ, ಆರೋಗ್ಯ ಸದಾ ನಿನ್ನ ಜೊತೆಗಿರಲಿ',1050,{font:'Noto Serif Kannada',weight:500,size:44,color:'#ffffff'}),
  C('– ರವಿ',1225,{size:38,weight:700,color:'#1b1b1b'})]})},
 {id:'deepa',cat:'wish',s:'portrait',kn:'ದೀಪಾವಳಿ',en:'Deepavali',b:()=>({bg:gr('#1a0b2e','#4a0f24',180),els:[
- AR('toran',0,0,1080,'#2e7d32'),EM('✨',120,260,80),EM('✨',880,330,70),EM('🎆',840,170,110,{op:.9}),
+ AR('toran',0,0,1080,'#2e7d32'),EM('sparkle',120,260,80),EM('sparkle',880,330,70),EM('sparkle',840,170,110,{op:.9}),
  C('ದೀಪಾವಳಿ',250,{font:'Akaya Kanadaka',weight:400,size:170,color:'#ffcf5c',lh:1.1}),
  C('ಹಬ್ಬದ ಶುಭಾಶಯಗಳು',470,{font:'Baloo Tamma 2',weight:800,size:76,color:'#ffffff'}),
  C('ಮನೆ ಮನದಲ್ಲಿ ಬೆಳಕು ತುಂಬಲಿ, ಸಿಹಿ ನಗು ಸದಾ ಇರಲಿ',600,{font:'Noto Serif Kannada',weight:500,size:44,color:'#ffe9b0'}),
@@ -333,7 +337,7 @@ const TPL=[
  C('ನವೆಂಬರ್ 1',190,{size:40,weight:700,color:'#7a1a12'}),
  C('ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವದ ಶುಭಾಶಯಗಳು',260,{font:'Baloo Tamma 2',weight:800,size:88,color:'#111111',lh:1.15}),
  C('ಕನ್ನಡವೇ ನಮ್ಮ ಉಸಿರು,\nಕನ್ನಡವೇ ನಮ್ಮ ಹೆಸರು',600,{font:'Noto Serif Kannada',weight:700,size:56,color:'#ffffff'}),
- EM('💛',380,800,110),EM('❤️',590,800,110),
+ EM('marigold',380,800,110),EM('rose',590,800,110),
  C('– ನಿಮ್ಮ ಹೆಸರು',960,{size:38,weight:400,color:'#ffffff'})]})},
 /* invitations */
 {id:'wed',cat:'invite',s:'a5',kn:'ಮದುವೆ ಆಮಂತ್ರಣ',en:'Wedding invitation',b:()=>({bg:col('#fff8ec'),els:[
@@ -350,55 +354,55 @@ const TPL=[
  C('ಆಹ್ವಾನಿಸುವವರು: ಶ್ರೀ ಮತ್ತು ಶ್ರೀಮತಿ ರಾವ್ ಕುಟುಂಬ',1520,{m:150,size:34,weight:400,color:'#555555'})]})},
 {id:'gruha',cat:'invite',s:'a5',kn:'ಗೃಹಪ್ರವೇಶ',en:'Housewarming',b:()=>({bg:gr('#fff3d6','#ffd9a0',180),els:[
  AR('toran',0,0,1240,'#2e7d32'),AR('kolam',455,1250,330,'#c2185b'),
- EM('🏡',520,260,200),
+ EM('house',520,260,200),
  C('ಗೃಹಪ್ರವೇಶ',500,{font:'Baloo Tamma 2',weight:800,size:140,color:'#7a2e0e'}),
  C('ನಮ್ಮ ಹೊಸ ಮನೆಯ ಗೃಹಪ್ರವೇಶಕ್ಕೆ ತಮಗೆ ಪ್ರೀತಿಯ ಆಮಂತ್ರಣ',700,{m:140,font:'Noto Serif Kannada',weight:500,size:48,color:'#3d2a14',lh:1.5}),
  R(220,900,800,250,{fill:'#ffffff',stroke:'#7a2e0e',sw:4,radius:24}),
  C('ಗುರುವಾರ, 12 ಮಾರ್ಚ್\nಬೆಳಿಗ್ಗೆ 7 ರಿಂದ 9 ಗಂಟೆ',935,{m:240,size:44,weight:700,color:'#7a2e0e',lh:1.5}),
- C('📍 #24, 3ನೇ ಕ್ರಾಸ್, ವಿಜಯನಗರ, ಬೆಂಗಳೂರು',1190,{m:140,size:36,weight:400,color:'#3d2a14'}),
+ C('#24, 3ನೇ ಕ್ರಾಸ್, ವಿಜಯನಗರ, ಬೆಂಗಳೂರು',1190,{m:140,size:36,weight:400,color:'#3d2a14'}),
  C('ಶ್ರೀಮತಿ ಮತ್ತು ಶ್ರೀ ಗೌಡ ಕುಟುಂಬ',1620,{size:36,weight:700,color:'#7a2e0e'})]})},
 {id:'nama',cat:'invite',s:'a5',kn:'ನಾಮಕರಣ',en:'Naming ceremony',b:()=>({bg:gr('#fdeef4','#ffd6e5',180),els:[
  AR('flower',-80,-80,300),AR('flower',1020,-80,300),AR('flower',-80,1530,300),AR('flower',1020,1530,300),
- EM('👶',520,230,200),EM('🍼',780,330,90),EM('🌸',380,330,80),
+ EM('baby',520,230,200),EM('gift',780,330,90),EM('jasmine',380,330,80),
  C('ನಾಮಕರಣ ಮಹೋತ್ಸವ',480,{font:'Baloo Tamma 2',weight:800,size:110,color:'#c2185b'}),
  C('ನಮ್ಮ ಮುದ್ದು ಮಗುವಿನ ನಾಮಕರಣದ ಶುಭ ಸಂದರ್ಭಕ್ಕೆ ತಾವು ಬಂದು ಮಗುವನ್ನು ಹರಸಬೇಕೆಂದು ವಿನಂತಿ',790,{m:150,font:'Noto Serif Kannada',weight:500,size:44,color:'#4a2233',lh:1.55}),
  AR('divider',420,1030,400,'#c2185b'),
  C('ಭಾನುವಾರ, 22 ಮಾರ್ಚ್ • ಬೆಳಿಗ್ಗೆ 11 ಗಂಟೆ',1110,{size:42,weight:700,color:'#c2185b'}),
- C('📍 ಶ್ರೀ ರಾಮ ಸಭಾಂಗಣ, ಹುಬ್ಬಳ್ಳಿ',1200,{size:38,weight:400,color:'#4a2233'}),
+ C('ಶ್ರೀ ರಾಮ ಸಭಾಂಗಣ, ಹುಬ್ಬಳ್ಳಿ',1200,{size:38,weight:400,color:'#4a2233'}),
  C('ಪ್ರೀತಿಯ ಅಪ್ಪ ಅಮ್ಮ\nಸಂದೀಪ್ & ದಿವ್ಯಾ',1360,{font:'Hubballi',weight:400,size:58,color:'#4a2233',lh:1.4})]})},
 {id:'party',cat:'invite',s:'portrait',kn:'ಬರ್ತ್‌ಡೇ ಪಾರ್ಟಿ',en:'Birthday party',b:()=>({bg:gr('#8a2bd1','#ff9eb5',160),els:[
- AR('confetti',0,0,1080,'#fbf35a',{op:.9}),EM('🎈',90,120,170,{rot:-12}),EM('🎈',830,90,150,{rot:10}),
+ AR('confetti',0,0,1080,'#fbf35a',{op:.9}),EM('balloon',90,120,170,{rot:-12}),EM('balloon',830,90,150,{rot:10}),
  C('ಬರ್ತ್‌ಡೇ ಪಾರ್ಟಿಗೆ ಬನ್ನಿ!',360,{font:'Anek Kannada',weight:800,size:110,color:'#ffffff',lh:1.1,sc:'#111111',sw:10}),
  R(240,640,600,150,{fill:'#fbf35a',stroke:'#111111',sw:5,radius:20,rot:-3}),
  C('ಅನು 25 ಆಯ್ತು!',665,{size:76,weight:900,color:'#111111',rot:-3}),
  C('ಶನಿವಾರ ಸಂಜೆ 7 ಗಂಟೆ\nಕೋರಮಂಗಲ, ಬೆಂಗಳೂರು',880,{size:52,weight:700,color:'#ffffff',lh:1.45}),
- C('ಕೇಕ್ ನಮ್ದು, ಮಸ್ತಿ ನಿಮ್ದು 😎',1120,{font:'Baloo Tamma 2',weight:800,size:58,color:'#111111',bgc:'#ffffff',pad:18,m:120})]})},
+ C('ಕೇಕ್ ನಮ್ದು, ಮಸ್ತಿ ನಿಮ್ದು',1120,{font:'Baloo Tamma 2',weight:800,size:58,color:'#111111',bgc:'#ffffff',pad:18,m:120})]})},
 /* status & stories */
 {id:'morning',cat:'status',s:'story',kn:'ಶುಭೋದಯ',en:'Good morning',b:()=>({bg:gr('#ffb15c','#ff6b4a',180),els:[
  AR('sun',290,260,500,'#fff3b0'),
  C('ಶುಭೋದಯ',860,{m:40,font:'Baloo Tamma 2',weight:800,size:150,color:'#ffffff',shadow:1}),
  C('ಹೊಸ ದಿನ, ಹೊಸ ನಗು. ಇಂದಿನ ದಿನ ನಿಮ್ಮದಾಗಲಿ!',1120,{m:120,font:'Noto Serif Kannada',weight:700,size:60,color:'#3d1a00',lh:1.5}),
- EM('☕',440,1420,200),C('– ನಿಮ್ಮ ಹೆಸರು',1700,{size:42,weight:400,color:'#3d1a00'})]})},
+ EM('coffee',440,1420,200),C('– ನಿಮ್ಮ ಹೆಸರು',1700,{size:42,weight:400,color:'#3d1a00'})]})},
 {id:'ugadi',cat:'status',s:'story',kn:'ಯುಗಾದಿ',en:'Ugadi',b:()=>({bg:gr('#2e7d32','#c9ec7a',170),els:[
  AR('toran',0,0,1080,'#1b5e20'),AR('toran',0,180,1080,'#43a047',{op:.8}),
  C('ಯುಗಾದಿ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು',560,{font:'Baloo Tamma 2',weight:800,size:120,color:'#ffffff',lh:1.15,shadow:1}),
  C('ಬೇವು ಬೆಲ್ಲದಂತೆ ಬದುಕಿನಲ್ಲಿ ಎಲ್ಲವೂ ಇರಲಿ, ಕೊನೆಗೆ ಸಿಹಿಯೇ ಗೆಲ್ಲಲಿ',940,{m:110,font:'Noto Serif Kannada',weight:700,size:58,color:'#13310f',lh:1.5}),
- EM('🌿',300,1300,160),EM('🍯',620,1300,160),AR('kolam',290,1500,500,'#ffffff')]})},
+ EM('mango',300,1300,160),EM('cane',620,1300,160),AR('kolam',290,1500,500,'#ffffff')]})},
 {id:'monday',cat:'status',s:'story',kn:'ಮೂಡ್ ಸ್ಟೇಟಸ್',en:'Mood status',b:()=>({bg:col('#111111'),els:[
- EM('😩',390,420,300),
+ EM('coffee',390,420,300),
  C('ಸೋಮವಾರ ಮತ್ತೆ ಬಂತು',820,{font:'Anek Kannada',weight:800,size:120,color:'#fbf35a',lh:1.1}),
- C('ಆದ್ರೂ ಕೆಲಸ ಮಾಡ್ಬೇಕು ಗುರು. ಕಾಫಿ ಎಲ್ಲಿ? ☕',1120,{m:120,size:60,weight:700,color:'#ffffff',lh:1.4}),
+ C('ಆದ್ರೂ ಕೆಲಸ ಮಾಡ್ಬೇಕು ಗುರು. ಕಾಫಿ ಎಲ್ಲಿ?',1120,{m:120,size:60,weight:700,color:'#ffffff',lh:1.4}),
  R(340,1500,400,90,{fill:'#fbf35a',radius:45}),C('#ಸೋಮವಾರ',1515,{size:44,weight:900,color:'#111111'})]})},
 /* social posts */
 {id:'announce',cat:'post',s:'ig',kn:'ಹೊಸ ಸುದ್ದಿ',en:'Announcement',b:()=>({bg:col('#fbf35a'),els:[
- SH('frame',40,40,1000,1000,{fill:'',stroke:'#111111',sw:6}),EM('📢',430,120,220),
+ SH('frame',40,40,1000,1000,{fill:'',stroke:'#111111',sw:6}),EM('mega',430,120,220),
  C('ಹೊಸ ಸುದ್ದಿ!',380,{font:'Anek Kannada',weight:800,size:150,color:'#111111'}),
  C('ನಮ್ಮ ಅಂಗಡಿ ಈಗ ಆನ್‌ಲೈನ್‌ನಲ್ಲೂ ಸಿಗುತ್ತೆ. ಮನೆಯಲ್ಲೇ ಕೂತು ಆರ್ಡರ್ ಮಾಡಿ.',600,{m:120,size:50,weight:700,color:'#111111',lh:1.45}),
  R(290,840,500,110,{fill:'#111111',radius:0}),C('ಈಗಲೇ ಆರ್ಡರ್ ಮಾಡಿ',865,{m:290,size:48,weight:700,color:'#fbf35a'})]})},
 {id:'friends',cat:'post',s:'ig',kn:'ಫೋಟೋ ಪೋಸ್ಟ್',en:'Photo post',b:()=>({bg:col('#111111'),els:[
  IM('img/p5.jpg',0,0,1080,1080),R(0,700,1080,380,{fill:'#000000aa'}),
  C('ಗೆಳೆತನ ಅಂದ್ರೆ ಇದೇ ಗುರು',760,{font:'Baloo Tamma 2',weight:800,size:84,color:'#ffffff'}),
- C('ನಗು, ಹರಟೆ, ಚಹಾ ಮತ್ತು ನೀವು ❤️',900,{size:46,weight:400,color:'#fbf35a'})]})},
+ C('ನಗು, ಹರಟೆ, ಚಹಾ ಮತ್ತು ನೀವು',900,{size:46,weight:400,color:'#fbf35a'})]})},
 /* flyers */
 {id:'opening',cat:'flyer',s:'a4',kn:'ಶುಭಾರಂಭ',en:'Shop opening',b:()=>({bg:col('#fff3c4'),els:[
  AR('toran',0,0,1240,'#2e7d32'),AR('toran',0,1580,1240,'#2e7d32',{rot:180}),
@@ -406,7 +410,7 @@ const TPL=[
  C('ಶ್ರೀ ಲಕ್ಷ್ಮಿ ಸ್ವೀಟ್ಸ್ & ಬೇಕರಿ',540,{font:'Anek Kannada',weight:800,size:96,color:'#111111',lh:1.15}),
  C('ನಮ್ಮ ಹೊಸ ಅಂಗಡಿಯ ಉದ್ಘಾಟನೆಗೆ ತಮಗೆ ಆತ್ಮೀಯ ಸ್ವಾಗತ',800,{m:160,font:'Noto Serif Kannada',weight:500,size:48,color:'#333333',lh:1.5}),
  SH('burst',380,960,480,480,{fill:'#d7261e'}),C('ಮೊದಲ 100 ಗ್ರಾಹಕರಿಗೆ ಸಿಹಿ ಉಚಿತ!',1110,{m:440,size:46,weight:900,color:'#ffffff',lh:1.25}),
- C('ದಿನಾಂಕ: 14 ಜನವರಿ • ಬೆಳಿಗ್ಗೆ 9 ಗಂಟೆ\n📍 ಮುಖ್ಯ ರಸ್ತೆ, ಶಿವಮೊಗ್ಗ • 📞 98450 00000',1460,{size:40,weight:700,color:'#111111',lh:1.6})]})},
+ C('ದಿನಾಂಕ: 14 ಜನವರಿ • ಬೆಳಿಗ್ಗೆ 9 ಗಂಟೆ\nಮುಖ್ಯ ರಸ್ತೆ, ಶಿವಮೊಗ್ಗ • ಫೋನ್ 98450 00000',1460,{size:40,weight:700,color:'#111111',lh:1.6})]})},
 {id:'sale',cat:'flyer',s:'a4',kn:'ಭರ್ಜರಿ ಸೇಲ್',en:'Big sale',b:()=>({bg:col('#d7261e'),els:[
  AR('confetti',0,0,1240,'#fbf35a',{op:.5}),
  C('ಭರ್ಜರಿ ದಸರಾ ಸೇಲ್',200,{font:'Anek Kannada',weight:800,size:130,color:'#ffffff',lh:1.1}),
@@ -414,15 +418,15 @@ const TPL=[
  C('50%',650,{m:300,font:'Archivo',weight:900,size:190,color:'#d7261e'}),C('ವರೆಗೆ ರಿಯಾಯಿತಿ',870,{m:300,size:58,weight:900,color:'#111111'}),
  C('ಸೀರೆ • ಚೂಡಿದಾರ • ಮಕ್ಕಳ ಉಡುಪು',1250,{size:56,weight:700,color:'#ffffff'}),
  R(170,1380,900,120,{fill:'#ffffff',radius:60}),C('ಅಕ್ಟೋಬರ್ 1 ರಿಂದ 15 ರವರೆಗೆ',1410,{m:190,size:50,weight:900,color:'#d7261e'}),
- C('ಶ್ರೀ ದುರ್ಗಾ ಟೆಕ್ಸ್‌ಟೈಲ್ಸ್, ಮೈಸೂರು • 📞 99000 00000',1580,{size:38,weight:700,color:'#ffffff'})]})},
+ C('ಶ್ರೀ ದುರ್ಗಾ ಟೆಕ್ಸ್‌ಟೈಲ್ಸ್, ಮೈಸೂರು • ಫೋನ್ 99000 00000',1580,{size:38,weight:700,color:'#ffffff'})]})},
 {id:'event',cat:'flyer',s:'a4',kn:'ಕಾರ್ಯಕ್ರಮ',en:'Event',b:()=>({bg:col('#ffd400'),els:[
  R(0,880,1240,874,{fill:'#d7261e'}),AR('bunting',0,0,1240),
  C('ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ',240,{font:'Baloo Tamma 2',weight:800,size:130,color:'#111111'}),
  C('ಸಾಂಸ್ಕೃತಿಕ ಕಾರ್ಯಕ್ರಮ',430,{font:'Anek Kannada',weight:800,size:100,color:'#d7261e'}),
  C('ನೃತ್ಯ • ಹಾಡು • ಯಕ್ಷಗಾನ • ಭಾಷಣ ಸ್ಪರ್ಧೆ',620,{size:52,weight:700,color:'#111111'}),
- EM('🎭',300,700,150),EM('🎤',545,700,150),EM('🥁',790,700,150),
+ EM('film',300,700,150),EM('mic',545,700,150),EM('mega',790,700,150),
  C('1 ನವೆಂಬರ್, ಸಂಜೆ 5 ಗಂಟೆ',990,{size:70,weight:900,color:'#ffffff'}),
- C('📍 ಸರ್ಕಾರಿ ಪ್ರೌಢಶಾಲೆ ಮೈದಾನ, ತುಮಕೂರು',1120,{size:48,weight:700,color:'#ffffff'}),
+ C('ಸರ್ಕಾರಿ ಪ್ರೌಢಶಾಲೆ ಮೈದಾನ, ತುಮಕೂರು',1120,{size:48,weight:700,color:'#ffffff'}),
  C('ಎಲ್ಲರಿಗೂ ಆತ್ಮೀಯ ಸ್ವಾಗತ',1400,{font:'Hubballi',weight:400,size:96,color:'#ffd400'}),
  C('ಆಯೋಜಕರು: ಕನ್ನಡ ಯುವಕ ಸಂಘ',1600,{size:38,weight:400,color:'#ffffff'})]})},
 /* visiting cards */
@@ -433,14 +437,14 @@ const TPL=[
  TX_('ಅನಿಲ್ ಕುಮಾರ್',380,90,620,{font:'Baloo Tamma 2',weight:800,size:66,align:'left',color:'#111111'}),
  TX_('ಸಿವಿಲ್ ಇಂಜಿನಿಯರ್ & ಗುತ್ತಿಗೆದಾರ',380,180,620,{size:32,weight:400,align:'left',color:'#12706f'}),
  R(380,250,120,6,{fill:'#12706f'}),
- TX_('📞  98450 00000\n✉  anil@example.com\n📍  ಜಯನಗರ, ಬೆಂಗಳೂರು',380,300,640,{size:32,weight:400,align:'left',color:'#333333',lh:1.7})]})},
+ TX_('ಫೋನ್ 98450 00000\nಇಮೇಲ್ anil@example.com\nಜಯನಗರ, ಬೆಂಗಳೂರು',380,300,640,{size:32,weight:400,align:'left',color:'#333333',lh:1.7})]})},
 {id:'vcard2',cat:'card',s:'card',kn:'ಬೋಲ್ಡ್ ಕಾರ್ಡ್',en:'Bold card',b:()=>({bg:col('#111111'),els:[
- EM('🍛',820,40,170),
+ EM('dosa',820,40,170),
  TX_('ರುಚಿ ಕ್ಯಾಟರಿಂಗ್',70,80,760,{font:'Anek Kannada',weight:800,size:84,align:'left',color:'#fbf35a'}),
  TX_('ರುಚಿಗೆ ರಾಜಿ ಇಲ್ಲ',70,200,700,{font:'Hubballi',weight:400,size:44,align:'left',color:'#ffffff'}),
  TX_('ಮದುವೆ • ಗೃಹಪ್ರವೇಶ • ಹುಟ್ಟುಹಬ್ಬ • ಸಭೆ ಸಮಾರಂಭ',70,300,900,{size:32,weight:700,align:'left',color:'#ffb15c'}),
  R(70,390,910,3,{fill:'#fbf35a'}),
- TX_('ಮಂಜುನಾಥ್ • 📞 99000 00000\n📍 ಗಾಂಧಿ ಬಜಾರ್, ಬೆಂಗಳೂರು',70,420,910,{size:32,weight:400,align:'left',color:'#ffffff',lh:1.6})]})},
+ TX_('ಮಂಜುನಾಥ್ • ಫೋನ್ 99000 00000\nಗಾಂಧಿ ಬಜಾರ್, ಬೆಂಗಳೂರು',70,420,910,{size:32,weight:400,align:'left',color:'#ffffff',lh:1.6})]})},
 /* certificates */
 {id:'appre',cat:'cert',s:'a4l',kn:'ಪ್ರಶಂಸಾ ಪತ್ರ',en:'Appreciation',b:()=>({bg:col('#fffdf5'),els:[
  SH('frame',50,50,1654,1140,{fill:'',stroke:'#b8860b',sw:10}),AR('corner',80,80,200),AR('corner',1474,80,200,null,{rot:90}),AR('corner',80,960,200,null,{rot:270}),AR('corner',1474,960,200,null,{rot:180}),
@@ -449,12 +453,12 @@ const TPL=[
  C('ಈ ಪ್ರಶಂಸಾ ಪತ್ರವನ್ನು',420,{size:40,weight:400,color:'#555555'}),
  C('ಶ್ರೀಮತಿ ಕಾವ್ಯ ಎಸ್.',490,{font:'Hubballi',weight:400,size:100,color:'#111111'}),
  C('ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ ಕಾರ್ಯಕ್ರಮದ ಯಶಸ್ಸಿಗೆ ನೀಡಿದ ಅಮೂಲ್ಯ ಸೇವೆಗಾಗಿ ಹೃತ್ಪೂರ್ವಕವಾಗಿ ನೀಡಲಾಗಿದೆ',660,{m:260,font:'Noto Serif Kannada',weight:500,size:44,color:'#333333',lh:1.6}),
- SH('burst',777,860,200,200,{fill:'#b8860b'}),EM('🏅',817,900,120),
+ SH('burst',777,860,200,200,{fill:'#b8860b'}),EM('trophy',817,900,120),
  R(240,1010,380,3,{fill:'#333333'}),TX_('ಕಾರ್ಯದರ್ಶಿ',240,1030,380,{size:36,weight:700,color:'#333333'}),
  R(1134,1010,380,3,{fill:'#333333'}),TX_('ಅಧ್ಯಕ್ಷರು',1134,1030,380,{size:36,weight:700,color:'#333333'}),
  C('ದಿನಾಂಕ: 01-11-2026',1100,{size:30,weight:400,color:'#777777'})]})},
 {id:'particip',cat:'cert',s:'a4l',kn:'ಭಾಗವಹಿಸುವಿಕೆ',en:'Participation',b:()=>({bg:col('#ffffff'),els:[
- R(0,0,420,1240,{fill:'#2e46d6'}),AR('kolam',-120,-120,560,'#ffffff',{op:.2}),AR('kolam',40,880,400,'#ffffff',{op:.2}),EM('🎓',110,480,200),
+ R(0,0,420,1240,{fill:'#2e46d6'}),AR('kolam',-120,-120,560,'#ffffff',{op:.2}),AR('kolam',40,880,400,'#ffffff',{op:.2}),EM('grad',110,480,200),
  TX_('ಪ್ರಮಾಣ ಪತ್ರ',520,160,1140,{font:'Anek Kannada',weight:800,size:120,align:'left',color:'#2e46d6'}),
  TX_('ಭಾಗವಹಿಸುವಿಕೆ',520,320,1140,{size:56,weight:700,align:'left',color:'#111111'}),
  TX_('ಈ ಪ್ರಮಾಣ ಪತ್ರವನ್ನು ಹೆಮ್ಮೆಯಿಂದ ನೀಡಲಾಗುತ್ತಿದೆ',520,470,1140,{size:40,weight:400,align:'left',color:'#555555'}),
@@ -468,7 +472,7 @@ const TPL=[
   TX_(items.map(i=>i[0]).join('\n'),120,y+120,700,{size:44,weight:500,align:'left',color:'#222222',lh:1.6}),
   TX_(items.map(i=>'₹'+i[1]).join('\n'),820,y+120,300,{size:44,weight:700,align:'right',color:'#222222',lh:1.6})];
  return {bg:col('#fff8ec'),els:[
- R(0,0,1240,300,{fill:'#12706f'}),EM('☕',1020,70,150),EM('🍛',70,70,150),
+ R(0,0,1240,300,{fill:'#12706f'}),EM('coffee',1020,70,150),EM('dosa',70,70,150),
  C('ಶ್ರೀ ಗಣೇಶ ದರ್ಶಿನಿ',70,{font:'Baloo Tamma 2',weight:800,size:96,color:'#ffffff'}),
  C('ಮನೆ ರುಚಿ, ಹೋಟೆಲ್ ಶುಚಿ',200,{font:'Hubballi',weight:400,size:44,color:'#fbf35a'}),
  ...sec('ಉಪಹಾರ',360,[['ಇಡ್ಲಿ ವಡೆ',40],['ಮಸಾಲೆ ದೋಸೆ',60],['ಸೆಟ್ ದೋಸೆ',55],['ರವೆ ಇಡ್ಲಿ',45],['ಖಾರಾ ಬಾತ್ / ಕೇಸರಿ ಬಾತ್',35]]),
@@ -484,7 +488,7 @@ const TPL=[
  TX_('ಪ್ರಕಾಶ್ ಎಂ.',40,400,350,{font:'Baloo Tamma 2',weight:800,size:60,color:'#111111'}),
  TX_('ಸಾಫ್ಟ್‌ವೇರ್ ಡೆವಲಪರ್',40,490,350,{size:32,weight:700,color:'#2e46d6'}),
  TX_('ಸಂಪರ್ಕ',60,600,320,{font:'Baloo Tamma 2',weight:800,size:40,align:'left',color:'#111111'}),
- TX_('📞 98450 00000\n✉ prakash@example.com\n📍 ಮೈಸೂರು',60,660,340,{size:26,weight:400,align:'left',color:'#333333',lh:1.7}),
+ TX_('ಫೋನ್ 98450 00000\nಇಮೇಲ್ prakash@example.com\nಮೈಸೂರು',60,660,340,{size:26,weight:400,align:'left',color:'#333333',lh:1.7}),
  TX_('ಕೌಶಲಗಳು',60,860,320,{font:'Baloo Tamma 2',weight:800,size:40,align:'left',color:'#111111'}),
  TX_('• JavaScript, Python\n• ವೆಬ್ ಆ್ಯಪ್ ವಿನ್ಯಾಸ\n• ತಂಡ ನಿರ್ವಹಣೆ\n• ಗ್ರಾಹಕ ಸಂವಹನ',60,920,340,{size:28,weight:400,align:'left',color:'#333333',lh:1.7}),
  TX_('ಭಾಷೆಗಳು',60,1200,320,{font:'Baloo Tamma 2',weight:800,size:40,align:'left',color:'#111111'}),
@@ -498,7 +502,7 @@ const TPL=[
 ...[0,1,2].map(st=>({id:'quote'+st,cat:'quote',s:'portrait',kn:['ನುಡಿ ಚೀಟಿ','ಕಪ್ಪು ಚಿನ್ನ','ತಾಳೆಗರಿ'][st],en:['Sticky note','Black & gold','Palm leaf'][st],q:[4,6,0][st],b:qd=>quoteDoc(st,qd)})),
 /* thumbnails & banners */
 {id:'yt',cat:'thumb',s:'yt',kn:'ಯೂಟ್ಯೂಬ್ ಥಂಬ್‌ನೈಲ್',en:'YouTube thumbnail',b:()=>({bg:col('#ffd400'),els:[
- IM('img/p7.jpg',780,0,500,720),EM('😱',640,470,180,{rot:-10}),
+ IM('img/p7.jpg',780,0,500,720),EM('mega',640,470,180,{rot:-10}),
  R(50,60,330,80,{fill:'#d7261e',rot:-2}),TX_('ಹೊಸ ವಿಡಿಯೋ',50,70,330,{size:44,weight:900,color:'#ffffff',rot:-2}),
  TX_('ಬೆಂಗಳೂರು ಟ್ರಾಫಿಕ್ ಹ್ಯಾಕ್ಸ್!',50,190,740,{font:'Anek Kannada',weight:800,size:118,align:'left',color:'#111111',lh:1.05,sc:'#ffffff',sw:8})]})},
 {id:'welcome',cat:'thumb',s:'banner',kn:'ಸ್ವಾಗತ ಬ್ಯಾನರ್',en:'Welcome banner',b:()=>({bg:gr('#d7261e','#8b1a1a',90),els:[
@@ -509,7 +513,7 @@ function quoteDoc(st,q){
  q=q||QUOTES[0];
  const cr=`– ${q.a}`,src='ಮೂಲ: ವಚನ ಸಂಚಯ';
  if(st===0)return{bg:col('#fbf35a'),els:[
-  R(110,200,860,900,{fill:'#c9ec7a',rot:-2,shadow:1}),EM('📌',490,150,100),
+  R(110,200,860,900,{fill:'#c9ec7a',rot:-2,shadow:1}),SH('circle',515,165,50,50,{fill:'#d7261e'}),
   TX_(q.t,170,300,740,{font:'Noto Serif Kannada',weight:500,size:44,color:'#111111',lh:1.65,rot:-2}),
   TX_(cr,170,960,740,{font:'Baloo Tamma 2',weight:800,size:46,color:'#111111',align:'right',rot:-2}),
   C(src,1240,{size:26,weight:400,color:'#3d3a1e'})]};
@@ -526,7 +530,7 @@ function quoteDoc(st,q){
 const TI=Object.fromEntries(TPL.map(x=>[x.id,x]));
 function build(tp,q){const s=SI[tp.s];W=s.w;H=s.h;const r=tp.b(q!=null?QUOTES[q]:QUOTES[tp.q||0]);
  return norm({id:uid(),name:L(tp),cat:tp.cat,size:tp.s,w:W,h:H,bg:r.bg,els:r.els,assets:{}})}
-function norm(d){d.els=d.els.map(e=>({id:uid(),rot:0,op:1,...e}));return d}
+function norm(d){d.els=d.els.map(e=>e.type==='emoji'?{id:uid(),rot:0,op:1,...IM(xsrc(EMAP[e.ch]||'gift'),e.x,e.y,e.w,e.h,{mask:'circle',border:'#ffffff',bw:Math.round(e.w*.05),rot:e.rot||0,op:e.op??1})}:({id:uid(),rot:0,op:1,...e}));return d}
 function blank(sid){const s=SI[sid];return {id:uid(),name:t('untitled'),cat:'',size:sid,w:s.w,h:s.h,bg:col('#ffffff'),els:[],assets:{}}}
 
 /* ---------- images ---------- */
@@ -653,9 +657,9 @@ function openTedit(e){closeTedit();const ta=document.createElement('textarea');t
 function closeTedit(){if(!tedit)return;const t0=tedit;tedit=null;t0.ta.remove();commit();redraw();panel()}
 
 /* floating action bar */
-const IC={dup:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',del:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',fwd:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="1" fill="currentColor"/><path d="M4 15V5a1 1 0 0 1 1-1h10"/></svg>',back:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="11" height="11" rx="1"/><path d="M9 20h10a1 1 0 0 0 1-1V9" /></svg>',lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',center:'<svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><rect x="7" y="7" width="10" height="10"/></svg>',edit:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>'};
+const IC={};
 function fbar(){const e=sel(),b=$('#fbar');if(!e||drag&&drag.moved){b.hidden=true;return}b.hidden=false;
- b.innerHTML=(e.type==='text'&&!e.lock?`<button data-a="edit">${IC.edit}${t('edit')}</button>`:'')+['dup','del','fwd','back','lock'].map(k=>`<button data-a="${k}" aria-label="${t(k==='lock'&&e.lock?'unlock':k)}" title="${t(k==='lock'&&e.lock?'unlock':k)}"${k==='lock'&&e.lock?' style="background:#111;color:#fbf35a"':''}>${IC[k]}</button>`).join('')}
+ b.innerHTML=(e.type==='text'&&!e.lock?`<button data-a="edit">${t('edit')}</button>`:'')+['dup','del','fwd','back','lock'].map(k=>`<button data-a="${k}" aria-label="${t(k==='lock'&&e.lock?'unlock':k)}" title="${t(k==='lock'&&e.lock?'unlock':k)}"${k==='lock'&&e.lock?' style="background:#111;color:#fbf35a"':''}>${t(k==='lock'&&e.lock?'unlock':k)}</button>`).join('')}
 $('#fbar').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)act(b.dataset.a)});
 function act(a){const e=sel();if(!e)return;const i=doc.els.indexOf(e);
  if(a==='edit'){if(e.type==='text')openTedit(e);return}
@@ -684,11 +688,8 @@ $('#zIn').onclick=()=>{zoom=Math.min(4,zoom*1.25);layout()};$('#zOut').onclick=(
 $('#dname').addEventListener('change',ev=>{doc.name=ev.target.value.trim()||t('untitled');commit()});
 
 /* ---------- tools & panels ---------- */
-const TOOLS=[['tpl','<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="5"/><rect x="13" y="10" width="8" height="11"/><rect x="3" y="13" width="8" height="8"/></svg>'],
-['text','<svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>'],['photo','<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>'],
-['shape','<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="5"/><rect x="12" y="12" width="9" height="9"/></svg>'],['sticker','<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-8-8h8z"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01"/></svg>'],
-['bg','<svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M3 15l6-6 12 12M14 8h.01"/></svg>'],['layers','<svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>'],['size','<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M4 4l7 7M20 20l-7-7"/></svg>']];
-$('#tbar').innerHTML=TOOLS.map(([k,s])=>`<button data-tool="${k}" aria-pressed="false">${s}<span data-t="${k}">${t(k)}</span></button>`).join('');
+const TOOLS=[['tpl'],['text'],['photo'],['shape'],['sticker'],['bg'],['layers'],['size']];
+$('#tbar').innerHTML=TOOLS.map(([k,s])=>`<button data-tool="${k}" aria-pressed="false"><span data-t="${k}">${t(k)}</span></button>`).join('');
 $('#tbar').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const k=b.dataset.tool;if(tool===k&&!selId&&window.innerWidth<900){tool=null}else{tool=k;selId=null;redraw()}panel();tbarState()});
 function tbarState(){$$('#tbar button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tool===tool&&!selId)))}
 $('#shX').onclick=()=>{if(selId)select(null);tool=null;panel();tbarState()};
@@ -710,12 +711,12 @@ function pText(){return `<div class="addt"><button data-add="h" style="font:800 
  <div class="fonts">${[['ಶುಭಾಶಯ','Baloo Tamma 2',800,'#d7261e'],['ಆಮಂತ್ರಣ','Tiro Kannada',400,'#8b1a1a'],['ಭರ್ಜರಿ!','Anek Kannada',800,'#111'],['ಹಾರ್ದಿಕ','Hubballi',400,'#12706f'],['ದೀಪಾವಳಿ','Akaya Kanadaka',400,'#b8860b']].map((c,i)=>`<button data-combo="${i}" style="font:${c[2]} 24px/1.2 '${c[1]}';color:${c[3]}">${c[0]}</button>`).join('')}</div>
  <h3 class="lbl" style="font-size:15px">${t('machha')}</h3>${suggHtml()}<h3 class="lbl" style="font-size:15px">${t('lit')}</h3>${quoteHtml()}`}
 const COMBOS=[['ಶುಭಾಶಯ','Baloo Tamma 2',800,'#d7261e'],['ಆಮಂತ್ರಣ','Tiro Kannada',400,'#8b1a1a'],['ಭರ್ಜರಿ!','Anek Kannada',800,'#111111'],['ಹಾರ್ದಿಕ','Hubballi',400,'#12706f'],['ದೀಪಾವಳಿ','Akaya Kanadaka',400,'#b8860b']];
-function pPhoto(){return `<button class="btn p" data-upload="el">📷 ${t('upload')}</button><p class="lbl">${t('stock')}</p><div class="grid">${PHOTOS.map(p=>`<button class="gi ph" data-photo="${p}"><img src="${p}" alt="" loading="lazy"></button>`).join('')}</div><p class="note">Unsplash License</p>`}
+function pPhoto(){return `<button class="btn p" data-upload="el">${t('upload')}</button><p class="lbl">${t('stock')}</p><div class="grid">${PHOTOS.map(p=>`<button class="gi ph" data-photo="${p}"><img src="${p}" alt="" loading="lazy"></button>`).join('')}</div><p class="note">Unsplash License</p>`}
 function pShape(){return `<div class="grid">${SHAPES.map(s=>`<button class="gi" data-addshape="${s}" aria-label="${s}"><canvas data-shape="${s}" style="width:44px;height:44px"></canvas></button>`).join('')}</div>`}
-function pSticker(){return `<p class="lbl">${t('ornaments')}</p><div class="grid">${Object.keys(ART).map(k=>`<button class="gi" data-art="${k}" aria-label="${esc(ART[k].kn)}" title="${esc(ART[k].kn)}" style="background:${k==='kolam'?'#c2185b':'#fff'}"><img src="${artSrc(k,k==='kolam'?'#ffffff':null)}" alt=""></button>`).join('')}</div><p class="lbl">${t('emoji')}</p>${EMOJI.map(g=>`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(48px,1fr))">${g.map(e=>`<button class="gi" data-emoji="${e}" style="font-size:28px">${e}</button>`).join('')}</div>`).join('')}`}
+function pSticker(){return `<p class="lbl">${t('ornaments')}</p><div class="grid">${Object.keys(ART).map(k=>`<button class="gi" data-art="${k}" aria-label="${esc(ART[k].kn)}" title="${esc(ART[k].kn)}" style="background:${k==='kolam'?'#c2185b':'#fff'}"><img src="${artSrc(k,k==='kolam'?'#ffffff':null)}" alt=""></button>`).join('')}</div><p class="lbl">${t('emoji')}</p><div class="grid">${STK.map(k=>`<button class="gi ph" data-stk="${k}"><img src="${xsrc(k)}" alt="" loading="lazy" style="border-radius:50%"></button>`).join('')}</div>`}
 function pBg(){const b=doc.bg;return `<p class="lbl">${t('colour')}</p>${sw(b.type==='color'?b.c:'','bgc')}<p class="lbl">${t('grads')}</p><div class="grid">${GRADS.map((g,i)=>`<button class="gi" data-grad="${i}" style="background:linear-gradient(${g[2]}deg,${g[0]},${g[1]})" aria-label="gradient ${i+1}"></button>`).join('')}</div>
- <p class="lbl">${t('bgPhoto')}</p><div class="grid"><button class="gi" data-upload="bg" style="font-size:26px">📷</button>${PHOTOS.map(p=>`<button class="gi ph" data-bgphoto="${p}"><img src="${p}" alt="" loading="lazy"></button>`).join('')}</div>${b.type==='image'?rng(lang==='kn'?'ಕತ್ತಲು':'Darken','bgdim',b.dim||0,0,.8,.05):''}`}
-function pLayers(){if(!doc.els.length)return `<p class="note">${t('empty')}</p>`;return `<div class="layers">${doc.els.map((e,i)=>({e,i})).reverse().map(({e})=>`<div class="layer${e.id===selId?' on':''}"><i>${{text:'T',image:'🖼',shape:'◼',emoji:e.ch,art:'✿'}[e.type]}</i><button class="lt" data-lsel="${e.id}">${esc(e.type==='text'?e.text.split('\n')[0]:e.type==='art'?ART[e.k].kn:e.type==='shape'?e.shape:e.type==='emoji'?'':t('photo'))}</button><button class="ib" data-lhide="${e.id}" aria-label="Hide">${e.hide?'🙈':'👁'}</button><button class="ib" data-llock="${e.id}" aria-label="Lock">${e.lock?'🔒':'🔓'}</button><button class="ib" data-lup="${e.id}" aria-label="Up">▲</button><button class="ib" data-ldn="${e.id}" aria-label="Down">▼</button></div>`).join('')}</div>`}
+ <p class="lbl">${t('bgPhoto')}</p><div class="grid"><button class="gi" data-upload="bg" style="font-size:12px;font-weight:700">${t('upload')}</button>${PHOTOS.map(p=>`<button class="gi ph" data-bgphoto="${p}"><img src="${p}" alt="" loading="lazy"></button>`).join('')}</div>${b.type==='image'?rng(lang==='kn'?'ಕತ್ತಲು':'Darken','bgdim',b.dim||0,0,.8,.05):''}`}
+function pLayers(){if(!doc.els.length)return `<p class="note">${t('empty')}</p>`;return `<div class="layers">${doc.els.map((e,i)=>({e,i})).reverse().map(({e})=>`<div class="layer${e.id===selId?' on':''}"><button class="lt" data-lsel="${e.id}">${esc(e.type==='text'?e.text.split('\n')[0]:e.type==='art'?ART[e.k].kn:e.type==='shape'?e.shape:e.type==='emoji'?'':t('photo'))}</button><button class="ib" data-lhide="${e.id}" aria-label="Hide">${e.hide?t('show'):t('hide')}</button><button class="ib" data-llock="${e.id}" aria-label="Lock">${e.lock?t('unlock'):t('lock')}</button><button class="ib" data-lup="${e.id}" aria-label="Up">${t('up')}</button><button class="ib" data-ldn="${e.id}" aria-label="Down">${t('down')}</button></div>`).join('')}</div>`}
 function pSize(){return `<p class="note">${t('cur')}: ${doc.w} × ${doc.h}px</p><div class="sizes">${SIZES.map(s=>sizeBtn(s,'resize')).join('')}</div>`}
 function sizeBtn(s,a){const r=s.w/s.h,bw=r>=1?36:36*r,bh=r>=1?36/r:36;return `<button data-${a}="${s.id}"${doc&&a==='resize'&&doc.w===s.w&&doc.h===s.h?' style="background:#111;color:#fbf35a"':''}><i><span style="width:${bw}px;height:${bh}px"></span></i><span><b>${esc(L(s))}</b><small>${s.mm?s.mm.join('×')+' mm':s.w+'×'+s.h}</small></span></button>`}
 function acts(e){const B=(a,l,p)=>`<button data-a="${a}"${p?' aria-pressed="true"':''}>${IC[a]||''}${l}</button>`;return `<div class="acts">${B('dup',t('dup'))}${B('del',t('del'))}${B('fwd',t('fwd'))}${B('back',t('back'))}${B('center',t('center'))}${B('lock',e.lock?t('unlock'):t('lock'),e.lock)}</div>`}
@@ -723,7 +724,7 @@ function props(e){let h='';
  if(e.type==='text'){h+=`<textarea id="pText" aria-label="Text">${esc(e.text)}</textarea>
   <div><p class="lbl">${t('font')}</p><div class="fonts">${FONTS.map(f=>`<button data-font="${f.f}" aria-pressed="${f.f===e.font}" style="font-family:'${f.f}'"><span>ಕನ್ನಡ Aa</span><small>${esc(lang==='kn'?f.kn:f.f)}</small></button>`).join('')}</div></div>
   ${rng(t('fsize'),'size',e.size,8,300,1)}
-  <div class="row"><div class="seg">${['left','center','right'].map(a=>`<button data-align="${a}" aria-pressed="${(e.align||'center')===a}" aria-label="${a}">${{left:'⟸',center:'⟺',right:'⟹'}[a]}</button>`).join('')}</div><div class="seg"><button data-bold aria-pressed="${(e.weight||400)>=700}"><b>B</b> ${t('bold')}</button><button data-shadow aria-pressed="${!!e.shadow}">${t('shadow')}</button></div></div>
+  <div class="row"><div class="seg">${['left','center','right'].map(a=>`<button data-align="${a}" aria-pressed="${(e.align||'center')===a}" aria-label="${a}">${t({left:'aLeft',center:'aCenter',right:'aRight'}[a])}</button>`).join('')}</div><div class="seg"><button data-bold aria-pressed="${(e.weight||400)>=700}"><b>B</b> ${t('bold')}</button><button data-shadow aria-pressed="${!!e.shadow}">${t('shadow')}</button></div></div>
   <div><p class="lbl">${t('colour')}</p>${sw(e.color,'tc')}</div>
   ${rng(t('lh'),'lh',e.lh||1.3,.8,2.4,.05)}
   <div><p class="lbl">${t('outline')}</p>${sw(e.sc,'sc',`<button class="none" data-sc="" aria-label="${t('none')}" aria-pressed="${!e.sc}"></button>`)}</div>${e.sc?rng(t('sw'),'sw',e.sw||6,1,40,1):''}
@@ -731,18 +732,17 @@ function props(e){let h='';
   ${rng(t('op'),'op',e.op??1,.1,1,.05)}
   <h3 class="lbl" style="font-size:15px">${t('machha')}</h3>${suggHtml()}
   <details><summary class="lbl" style="font-size:15px;cursor:pointer">${t('lit')}</summary>${quoteHtml()}</details>`}
- if(e.type==='image'){h+=`<div class="row"><button class="btn" data-upload="replace">📷 ${t('replace')}</button><button class="btn" data-setbg>${t('setBg')}</button><button class="btn" data-flip>⇋ ${t('flip')}</button></div>
-  <div><p class="lbl">${t('mask')}</p><div class="seg">${['rect','circle','arch','heart'].map(m=>`<button data-mask="${m}" aria-pressed="${(e.mask||'rect')===m}">${{rect:'▭',circle:'◯',arch:'⌓',heart:'♡'}[m]}</button>`).join('')}</div></div>
+ if(e.type==='image'){h+=`<div class="row"><button class="btn" data-upload="replace">${t('replace')}</button><button class="btn" data-setbg>${t('setBg')}</button><button class="btn" data-flip>${t('flip')}</button></div>
+  <div><p class="lbl">${t('mask')}</p><div class="seg">${['rect','circle','arch','heart'].map(m=>`<button data-mask="${m}" aria-pressed="${(e.mask||'rect')===m}">${t({rect:'mRect',circle:'mCircle',arch:'mArch',heart:'mHeart'}[m])}</button>`).join('')}</div></div>
   ${(e.mask||'rect')==='rect'?rng(t('radius'),'radius',e.radius||0,0,Math.round(Math.min(e.w,e.h)/2),1):''}
-  ${rng(t('zoom'),'zoom',e.zoom||1,1,3,.05)}${(e.zoom||1)>1?rng('↔','ox',e.ox||0,-1,1,.02)+rng('↕','oy',e.oy||0,-1,1,.02):''}
+  ${rng(t('zoom'),'zoom',e.zoom||1,1,3,.05)}${(e.zoom||1)>1?rng(t('ox'),'ox',e.ox||0,-1,1,.02)+rng(t('oy'),'oy',e.oy||0,-1,1,.02):''}
   <div><p class="lbl">${t('border')}</p>${sw(e.border,'bc',`<button class="none" data-bc="" aria-label="${t('none')}" aria-pressed="${!e.border}"></button>`)}</div>${e.border?rng(t('sw'),'bw',e.bw||8,1,60,1):''}
   ${rng(t('op'),'op',e.op??1,.1,1,.05)}`}
  if(e.type==='shape'){h+=`<div><p class="lbl">${t('fill')}</p>${sw(e.fill,'fc',`<button class="none" data-fc="" aria-label="${t('none')}" aria-pressed="${!e.fill}"></button>`)}</div>
   <div><p class="lbl">${t('stroke')}</p>${sw(e.stroke,'stc',`<button class="none" data-stc="" aria-label="${t('none')}" aria-pressed="${!e.stroke}"></button>`)}</div>${e.stroke?rng(t('sw'),'ssw',e.sw||4,1,60,1):''}
   ${['rect','frame'].includes(e.shape)?rng(t('radius'),'radius',e.radius||0,0,Math.round(Math.min(e.w,e.h)/2),1):''}
   <div class="seg"><button data-shshadow aria-pressed="${!!e.shadow}">${t('shadow')}</button></div>${rng(t('op'),'op',e.op??1,.05,1,.05)}`}
- if(e.type==='art'){h+=`<div><p class="lbl">${t('colour')}</p>${sw(e.color,'ac')}</div><div class="row"><button class="btn" data-flip>⇋ ${t('flip')}</button></div>${rng(t('op'),'op',e.op??1,.05,1,.05)}`}
- if(e.type==='emoji'){h+=`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(44px,1fr))">${EMOJI.flat().map(x=>`<button class="gi" data-swapemoji="${x}" style="font-size:24px">${x}</button>`).join('')}</div>${rng(t('op'),'op',e.op??1,.05,1,.05)}`}
+ if(e.type==='art'){h+=`<div><p class="lbl">${t('colour')}</p>${sw(e.color,'ac')}</div><div class="row"><button class="btn" data-flip>${t('flip')}</button></div>${rng(t('op'),'op',e.op??1,.05,1,.05)}`}
  return acts(e)+h}
 
 /* panel events */
@@ -771,7 +771,7 @@ $('#shB').addEventListener('click',async ev=>{const b=ev.target.closest('button'
  if(d.upload){upMode=d.upload;$('#file').click();return}
  if(d.addshape){const s=d.addshape,m=Math.min(doc.w,doc.h)*.4;const w=s==='line'?m*1.4:s==='pill'?m*1.3:m,h=s==='line'?Math.max(4,m*.02):s==='pill'?m*.45:s==='arch'?m*1.2:m;add({type:'shape',shape:s,w,h,fill:s==='frame'?'':'#ff6b4a',stroke:s==='frame'?'#111111':'',sw:s==='frame'?Math.max(4,m*.02):0,radius:0});return}
  if(d.art){const k=d.art,a=ART[k],w=a.ar>=3?doc.w*.9:Math.min(doc.w,doc.h)*.35;add({type:'art',k,w,h:w/a.ar,color:a.c});return}
- if(d.emoji){const s=Math.min(doc.w,doc.h)*.18;add({type:'emoji',ch:d.emoji,w:s,h:s});return}
+ if(d.stk){const s=Math.round(Math.min(doc.w,doc.h)*.22);add(IM(xsrc(d.stk),0,0,s,s,{mask:'circle',border:'#ffffff',bw:Math.round(s*.05)}));return}
  if(d.swapemoji&&e){e.ch=d.swapemoji;commit();redraw();return}
  if(d.grad){const g=GRADS[+d.grad];doc.bg={type:'grad',c1:g[0],c2:g[1],a:g[2]};commit();redraw();return}
  if(d.bgphoto){doc.bg={type:'image',src:d.bgphoto,dim:0};await ready(doc);commit();redraw();panel();return}
@@ -817,11 +817,11 @@ function loadSaved(id){const d=store('lipi-design-'+id);if(!d)return null;d.id=i
 let dl=null;
 if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{if(d)dl=d}).catch(()=>{})}
 $('#bExport').onclick=()=>{closeTedit();const can=!!(navigator.canShare&&navigator.share);const s=SI[doc.size]||{};
- openModal(`<h3>${t('exH')}<button class="ib" data-close aria-label="Close">✕</button></h3>
+ openModal(`<h3>${t('exH')}<button class="ib tx" data-close>${t('close')}</button></h3>
  <div><p class="lbl">${t('fmt')}</p><div class="seg" id="exF"><button data-f="png" aria-pressed="true">PNG</button><button data-f="jpg" aria-pressed="false">JPG</button><button data-f="pdf" aria-pressed="false">PDF</button></div></div>
  <div><p class="lbl">${t('qual')}</p><div class="seg" id="exQ"><button data-q="1" aria-pressed="${!s.mm}">${t('std')}</button><button data-q="2" aria-pressed="${!!s.mm}">${t('hd')}</button></div></div>
  <p class="note">${t('pdfNote')}</p>
- <div class="row"><button class="btn p" data-go="dl">⬇ ${t('dl')}</button>${can?`<button class="btn" data-go="share">📤 ${t('share')}</button>`:''}</div>`)};
+ <div class="row"><button class="btn p" data-go="dl">${t('dl')}</button>${can?`<button class="btn" data-go="share">${t('share')}</button>`:''}</div>`)};
 function openModal(h){$('#modB').innerHTML=h;$('#mod').hidden=false;const f=$('#modB button');if(f)f.focus()}
 $('#mod').addEventListener('click',async ev=>{if(ev.target===$('#mod')||ev.target.closest('[data-close]')){$('#mod').hidden=true;return}const b=ev.target.closest('button');if(!b)return;
  if(b.dataset.f||b.dataset.q){b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));return}
@@ -846,12 +846,12 @@ function pdf(jpg,iw,ih,pw,ph){const enc=new TextEncoder();const parts=[];let len
 
 /* ---------- gallery ---------- */
 function renderGal(){$('#gMch').innerHTML=MCH+`<p>${esc(t('mHi'))}</p>`;
- $('#catChips').innerHTML=CATS.map(c=>`<a href="#cat-${c.id}">${c.e} ${esc(L(c))}</a>`).join('');
+ $('#catChips').innerHTML=CATS.map(c=>`<a href="#cat-${c.id}">${esc(L(c))}</a>`).join('');
  $('#sizes').innerHTML=SIZES.map(s=>sizeBtn(s,'newsize')).join('');
  const mine=store('lipi-designs')||[];$('#mineWrap').hidden=!mine.length;
- $('#mine').innerHTML=mine.map(m=>`<div class="tcard"><button data-open="${m.id}" style="border:0;background:none;padding:0;text-align:start;display:grid;gap:6px">${m.th?`<img src="${m.th}" alt="">`:'<canvas></canvas>'}<b>${esc(m.name)}</b><small>${m.w}×${m.h} · ${new Date(m.ts).toLocaleDateString(lang==='kn'?'kn-IN':'en-IN')}</small></button><button class="del" data-rm="${m.id}" aria-label="Delete">✕</button></div>`).join('');
+ $('#mine').innerHTML=mine.map(m=>`<div class="tcard"><button data-open="${m.id}" style="border:0;background:none;padding:0;text-align:start;display:grid;gap:6px">${m.th?`<img src="${m.th}" alt="">`:'<canvas></canvas>'}<b>${esc(m.name)}</b><small>${m.w}×${m.h} · ${new Date(m.ts).toLocaleDateString(lang==='kn'?'kn-IN':'en-IN')}</small></button><button class="del" data-rm="${m.id}" aria-label="Delete"></button></div>`).join('');
  $('#cats').innerHTML=CATS.map(c=>{const list=TPL.filter(x=>x.cat===c.id);const extra=c.id==='quote'?QUOTES.slice(0,6).map((q,i)=>({tp:TPL.find(x=>x.cat==='quote'&&x.id==='quote'+(i%3)),q:i})):[];
-  return `<section id="cat-${c.id}"><h2><em>${c.e}</em>${esc(L(c))}</h2><div class="rail">${list.map(x=>tcard(x)).join('')}${extra.map(o=>tcard(o.tp,o.q)).join('')}</div></section>`}).join('');
+  return `<section id="cat-${c.id}"><h2><img class="ci" src="${xsrc(c.e)}" alt="" loading="lazy">${esc(L(c))}</h2><div class="rail">${list.map(x=>tcard(x)).join('')}${extra.map(o=>tcard(o.tp,o.q)).join('')}</div></section>`}).join('');
  $$('#cats canvas[data-tpl]').forEach(c=>io.observe(c))}
 function tcard(x,q){return `<button class="tcard" data-new="${x.id}"${q!=null?` data-q="${q}"`:''}><canvas data-tpl="${x.id}"${q!=null?` data-q="${q}"`:''}></canvas><b>${esc(q!=null?(lang==='kn'?QUOTES[q].a:QUOTES[q].ae||QUOTES[q].a):L(x))}</b><small>${esc(L(SI[x.s]))}</small></button>`}
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);thumb(en.target,TI[en.target.dataset.tpl],en.target.dataset.q)}}),{rootMargin:'200px'});
@@ -869,7 +869,7 @@ $('#bBack').onclick=()=>{closeTedit();saveNow();doc=null;$('#ed').hidden=true;$(
 const unhex=h=>new TextDecoder().decode(new Uint8Array(h.match(/../g).map(x=>parseInt(x,16))));
 function fromApp(o){const tp=TI.bday;const d=build(tp);d.name=o.g||d.name;const T=d.els.filter(e=>e.type==='text');
  if(o.g)T[0].text=o.g;if(o.to)T[1].text=(lang==='kn'?'ಪ್ರೀತಿಯ ':'Dear ')+o.to;if(o.l)T[2].text=o.l;T[3].text=o.fr?'– '+o.fr:'';
- if(o.e){const em=d.els.find(e=>e.type==='emoji'&&e.ch==='🎂');if(em)em.ch=o.e}
+ if(o.e&&/^img\/x\/[a-z]+\.jpg$/.test(o.e)){const em=d.els.find(e=>e.type==='image'&&e.src===xsrc('cake'));if(em)em.src=o.e}
  if(o.q){const q=QUOTES.findIndex(x=>x.id===o.q);if(q>=0)return build(TI.quote0,q)}
  return d}
 

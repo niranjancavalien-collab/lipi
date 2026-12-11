@@ -36,3 +36,7 @@ npm run dev
 ## lipi Studio
 
 `/studio` (public/studio.html) is a Kannada-first design editor: 27 templates in 11 categories (wish posters, invitations, status and stories, social posts, flyers, visiting cards, certificates, menus, resumes, literature quotes, thumbnails and banners), a drag/resize/rotate canvas with text, photos, shapes, ornaments and emoji, layers, undo/redo, size presets, and PNG/JPG/PDF export. Designs are kept in the browser's localStorage; no backend is needed yet. The poster screen's "Edit in Studio" button opens the current wish in the editor.
+
+## Design rule: no emojis or icons
+
+lipi uses no emojis or icon glyphs anywhere in the UI or templates. Decorations are photos (`public/img/x/`, Pexels License, listed in CREDITS.md); buttons use words. Drawn ornaments and the Machha character stay as illustrations.
